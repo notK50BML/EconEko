@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T08:23:09.863Z",
+  "generatedAt": "2026-12-08T08:24:55.848Z",
   "lastUpdated": "2026-12-08",
   "live": true,
   "usingSample": false,
@@ -363,23 +363,23 @@
       "text": "Real GDP growth was 6.1% year on year in 3Q 2026. Consumer-price inflation was 1.9% year on year in Oct 2026. The unemployment rate was 2.0% in 3Q 2026. Merchandise exports rose 55.8% year on year in Oct 2026. Services exports rose 14.9% year on year in 3Q 2026. Retail sales fell 2.1% year on year in Oct 2026. Industrial production rose 6.1% year on year in Oct 2026. Total merchandise trade was S$199.2 billion in Oct 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-08T08:23:09.952Z",
+      "generatedAt": "2026-12-08T08:24:56.011Z",
       "inputHash": "3f8c76d9ec287487a01f8fa78f358bcdb58365463b9bd57b3d93782d751bc03f"
     },
     "us": {
       "text": "U.S. real GDP grew at a 2.5% annualised pace in Q3 2026. U.S. consumer-price inflation was 2.8% year on year in Oct 2026. Core PCE inflation was 2.5% year on year in Oct 2026. The unemployment rate was 4.1% in Nov 2026. Nonfarm payrolls changed by 184K jobs in Nov 2026. The federal funds rate was 4.50% in Dec 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-08T08:23:09.952Z",
+      "generatedAt": "2026-12-08T08:24:56.012Z",
       "inputHash": "9cc81696f3ea853bc0272dc57e717a24cf5751cfcda958b0b74e5b37f51e44cd"
     },
     "both": {
       "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 1.9% in Oct 2026, merchandise exports rose 55.8%, unemployment was 2.0%. In the United States, real GDP grew at a 2.5% annualised pace in Q3 2026, consumer-price inflation was 2.8% in Oct 2026, unemployment was 4.1%, the federal funds rate was 4.50%.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-08T08:23:09.953Z",
+      "generatedAt": "2026-12-08T08:24:56.012Z",
       "inputHash": "81178b48aad213dc1ca80a7642ee43933265e827e0da5a72534933eba5a4a3f9"
     },
-    "generatedAt": "2026-12-08T08:23:09.953Z"
+    "generatedAt": "2026-12-08T08:24:56.012Z"
   }
 }
