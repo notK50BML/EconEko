@@ -94,7 +94,7 @@ node scripts/send-email.mjs --frequency=weekly --dry-run --force
 
 Preview files are written to `out/`.
 
-Node 20 or newer is required (the scripts use the built-in `fetch`).
+Node 22 or newer is required (the scripts use the built-in `fetch`).
 
 ---
 
