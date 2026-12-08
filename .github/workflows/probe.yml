@@ -1,0 +1,34 @@
+name: Probe sources
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: FRED CSV
+        run: |
+          for id in CPIAUCSL GDPC1 PCEPILFE; do
+            echo "== $id =="
+            curl -sS -o "/tmp/$id.csv" \
+              -w "http=%{http_code} time=%{time_total} size=%{size_download}\n" \
+              --max-time 60 -A "Mozilla/5.0" \
+              "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id&cosd=2025-01-01" \
+              || echo "curl exit $?"
+            tail -3 "/tmp/$id.csv" 2>/dev/null || true
+          done
+
+      - name: BLS
+        run: |
+          curl -sS --max-time 30 -X POST \
+            -H 'Content-Type: application/json' \
+            -d '{"seriesid":["CUUR0000SA0"],"startyear":"2025","endyear":"2026"}' \
+            https://api.bls.gov/publicAPI/v1/timeseries/data/ | head -c 400
+          echo
+
+      - name: NY Fed
+        run: |
+          curl -sS --max-time 30 \
+            https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json | head -c 400
+          echo
