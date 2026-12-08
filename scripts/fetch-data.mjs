@@ -424,6 +424,7 @@ function buildUnitedStates({ fred, sample }) {
 async function main() {
   const sample = await loadSample();
   const fredKey = (process.env.FRED_API_KEY || "").trim();
+  const previousLive = await readJson(path.join(DATA_DIR, "live.json"), null);
 
   console.log("[fetch-data] Fetching sources…");
 
@@ -445,11 +446,27 @@ async function main() {
   const us = buildUnitedStates({ fred, sample });
 
   const liveTableCount = Object.values(tables).filter(Boolean).length;
+
+  // If every source for a region failed, keep the previous good snapshot
+  // instead of regressing the live site to curated sample figures.
+  let singaporeResult = singapore;
+  if (!meti && !datagov && liveTableCount === 0 && previousLive?.singapore?.live) {
+    singaporeResult = { ...previousLive.singapore, cached: true };
+    console.log("[fetch-data] Singapore sources unavailable — reusing last good snapshot.");
+  }
+
+  let usResult = us;
+  if (!fred && previousLive?.us?.live) {
+    usResult = { ...previousLive.us, cached: true };
+    console.log("[fetch-data] FRED unavailable — reusing last good U.S. snapshot.");
+  }
+
+  const singaporeCached = singaporeResult !== singapore;
   const sourceStatus = {
-    meti: meti ? "live" : "error",
-    singstat: liveTableCount ? "live" : "error",
-    datagovsg: datagov ? "live" : "error",
-    fred: fred ? "live" : "error"
+    meti: meti ? "live" : singaporeCached ? "cached" : "error",
+    singstat: liveTableCount ? "live" : singaporeCached ? "cached" : "error",
+    datagovsg: datagov ? "live" : singaporeCached ? "cached" : "error",
+    fred: fred ? "live" : usResult !== us ? "cached" : "error"
   };
 
   const generatedAt = new Date().toISOString();
@@ -462,21 +479,21 @@ async function main() {
     usingSample,
     sourceStatus,
     sources: sample.sources,
-    singapore,
-    us,
+    singapore: singaporeResult,
+    us: usResult,
     ai: {}
   };
 
   // Release signature: changes when a tracked value or period changes.
   const signaturePayload = {
     singapore: Object.fromEntries(
-      Object.entries(singapore.summary).map(([key, item]) => [
+      Object.entries(singaporeResult.summary).map(([key, item]) => [
         key,
         item ? `${item.value}|${item.unit}|${item.period}` : null
       ])
     ),
     us: Object.fromEntries(
-      Object.entries(us.summary).map(([key, item]) => [
+      Object.entries(usResult.summary).map(([key, item]) => [
         key,
         item ? `${item.value}|${item.unit}|${item.period}` : null
       ])
@@ -514,8 +531,8 @@ async function main() {
   const history = await readJson(historyPath, []);
   history.push({
     generatedAt,
-    singapore: snapshot(singapore),
-    us: snapshot(us)
+    singapore: snapshot(singaporeResult),
+    us: snapshot(usResult)
   });
 
   await writeJson(path.join(DATA_DIR, "live.json"), live);

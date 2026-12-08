@@ -10,6 +10,11 @@ import { pct, trend } from "./periods.mjs";
 const BASE = "https://api.stlouisfed.org/fred/series/observations";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+// FRED tarpits some browser-like User-Agent strings from cloud IPs. Use a
+// short, honest UA for FRED requests instead of the shared browser UA.
+const FRED_USER_AGENT =
+  process.env.FRED_USER_AGENT || "EconEko/1.0 (+https://github.com/notK50BML/EconEko)";
+
 function formatPeriod(date, frequency) {
   const d = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return date;
@@ -31,7 +36,7 @@ async function fetchSeries(seriesId, apiKey, limit) {
     `&api_key=${encodeURIComponent(apiKey)}` +
     `&file_type=json&sort_order=desc&limit=${limit}`;
 
-  const json = await fetchJson(url);
+  const json = await fetchJson(url, { headers: { "User-Agent": FRED_USER_AGENT } });
   const observations = (json?.observations || [])
     .filter((obs) => obs.value !== ".")
     .map((obs) => ({ date: obs.date, value: Number(obs.value) }))
@@ -51,7 +56,7 @@ async function fetchSeriesCsv(seriesId, limit) {
 
   const text = await fetchText(
     url,
-    { headers: { Accept: "text/csv,*/*" } },
+    { headers: { "User-Agent": FRED_USER_AGENT, Accept: "text/csv,*/*" } },
     { retries: 1, timeout: 15000 }
   );
 
