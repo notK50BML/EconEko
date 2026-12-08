@@ -13,6 +13,7 @@ on:
   workflow_run:
     workflows: ["Update economic data"]
     types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
