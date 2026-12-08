@@ -1,0 +1,226 @@
+# EconEko
+
+An easy-to-read dashboard for the latest Singapore and U.S. economic data.
+
+EconEko pulls figures from **METI** (Economic Survey of Singapore), **SingStat**
+(Table Builder), **data.gov.sg** and **FRED** (Federal Reserve Bank of St. Louis),
+normalises them into one snapshot, and renders them as colour-coded cards, tables
+and charts. Plain-language summaries are generated with a free OpenRouter model
+(with a deterministic template fallback), and subscribers can receive automated
+email updates through MailerLite.
+
+The site itself is plain HTML, CSS and JavaScript — no build step. A scheduled
+GitHub Actions workflow keeps `data/live.json` fresh every six hours.
+
+---
+
+## How it works
+
+```
+GitHub Actions (every 6 hours)
+  ├── scripts/fetch-data.mjs      → data/live.json, data/history.json, data/release.json
+  ├── scripts/ai-summary.mjs      → adds ai.singapore / ai.us / ai.both to data/live.json
+  └── scripts/send-email.mjs      → sends campaigns when a frequency is due
+                │
+                ▼
+        static site (GitHub Pages / Netlify)
+          index.html · singapore.html · us.html · sources.html · about.html
+          config.js · js/*.js · data/live.json
+```
+
+API keys never reach the browser. The browser only reads `data/live.json`.
+If the snapshot is missing or a source fails, the curated fallback in
+`data/sample-data.js` is displayed and labelled as such.
+
+### Refresh cadence
+
+- Data pipeline: every 6 hours (`0 */6 * * *`).
+- Newsletter job: daily at 00:00 UTC (08:00 Singapore), plus immediately after
+  each successful data update (release alerts only).
+- Open tabs re-check `data/live.json` every 6 hours.
+
+---
+
+## Project layout
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Dashboard: key indicators, summaries, both charts |
+| `singapore.html` | Singapore detail page |
+| `us.html` | United States detail page |
+| `sources.html` | Sources, methods and configuration |
+| `about.html` | About the project |
+| `config.js` | **Public** config (no secrets) |
+| `js/data-fetchers.js` | Loads and merges `data/live.json` with the fallback |
+| `js/ui.js` | Cards, tables, notices, summaries |
+| `js/app.js` | Page bootstrap, refresh, charts |
+| `js/charts.js` | Chart.js line chart wrapper |
+| `js/ai-summary.js` | Uses pre-generated summaries, template fallback |
+| `js/email.js` | MailerLite signup form (hidden iframe submit) |
+| `data/sample-data.js` | Curated fallback figures |
+| `data/live.json` | Generated snapshot (committed by CI) |
+| `scripts/fetch-data.mjs` | Data pipeline entry point |
+| `scripts/ai-summary.mjs` | Summary generation entry point |
+| `scripts/send-email.mjs` | Newsletter sender |
+| `scripts/lib/*.mjs` | Source clients and helpers |
+| `.github/workflows/*.yml` | Scheduled pipeline and newsletter |
+
+---
+
+## Local development
+
+Serve the folder over HTTP (opening `index.html` from disk blocks `fetch`):
+
+```powershell
+python -m http.server 8765
+# then open http://localhost:8765/
+```
+
+Run the pipeline locally:
+
+```powershell
+# Optional: use the official FRED API (otherwise the public CSV export is used)
+$env:FRED_API_KEY = "your-free-fred-key"
+node scripts/fetch-data.mjs
+
+# Optional: AI summaries
+$env:OPENROUTER_API_KEY = "sk-or-..."
+$env:AI_MODEL = "meta-llama/llama-3.3-70b-instruct:free"
+node scripts/ai-summary.mjs
+
+# Preview an email without sending
+node scripts/send-email.mjs --frequency=weekly --dry-run --force
+```
+
+Preview files are written to `out/`.
+
+Node 20 or newer is required (the scripts use the built-in `fetch`).
+
+---
+
+## Configuration
+
+### Public (`config.js`)
+
+Safe to commit. Edit these values:
+
+```js
+window.EconEkoConfig = {
+  dataUrl: "data/live.json",
+  refreshInterval: 6 * 60 * 60 * 1000,
+  emailForms: {
+    daily: "https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe",
+    weekly: "…",
+    monthly: "…",
+    release: "…"
+  },
+  emailFormAction: "",   // fallback form for any frequency
+  siteUrl: "https://your-site.example"
+};
+```
+
+### Secrets (GitHub → Settings → Secrets and variables → Actions)
+
+| Type | Name | Notes |
+| --- | --- | --- |
+| Secret | `FRED_API_KEY` | Optional. Free: https://fred.stlouisfed.org/docs/api/api_key.html. Without it the pipeline uses FRED's public CSV export. |
+| Secret | `OPENROUTER_API_KEY` | Free models: https://openrouter.ai/models?max_price=0 |
+| Secret | `MAILERLITE_API_KEY` | MailerLite → Integrations → API |
+| Variable | `AI_MODEL` | e.g. a currently-free OpenRouter model ID |
+| Variable | `AI_MODEL_FALLBACKS` | Comma-separated alternatives |
+| Variable | `SITE_URL` | Public site URL used in emails |
+| Variable | `EMAIL_FROM` | Verified sender address |
+| Variable | `EMAIL_FROM_NAME` | Defaults to `EconEko` |
+| Variable | `MAILERLITE_GROUP_DAILY` | Group ID |
+| Variable | `MAILERLITE_GROUP_WEEKLY` | Group ID |
+| Variable | `MAILERLITE_GROUP_MONTHLY` | Group ID |
+| Variable | `MAILERLITE_GROUP_RELEASE` | Group ID |
+
+`.env.example` documents the same names for local use.
+
+---
+
+## Email setup (MailerLite)
+
+MailerLite’s free tier covers **1,000 subscribers / 12,000 emails per month**,
+which is ample for the expected 100–150 subscribers, and it handles double
+opt-in, unsubscribe links and delivery compliance.
+
+1. Create an account and verify your sender domain/address.
+2. Create four **groups**: `daily`, `weekly`, `monthly`, `release`.
+3. Create four **embedded forms**, one per group. Copy each form’s action URL
+   (`https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe`) into
+   the matching `emailForms` entry in `config.js`.
+4. Add custom fields `frequency` and `regions` (text) so preferences are stored
+   on the subscriber.
+5. Add the group IDs and API key to GitHub as shown above.
+
+The signup form posts to the form endpoint through a hidden iframe, so there is
+no CORS problem and the visitor stays on the page. Without a configured form the
+site runs in demo mode and stores signups in `localStorage` only.
+
+Sending logic in `scripts/send-email.mjs`:
+
+- `daily` — once per day.
+- `weekly` — Mondays.
+- `monthly` — the 1st.
+- `release` — whenever `data/release.json` records a changed signature.
+- Skips sending if the snapshot is older than 36 hours, marked as sample, or if
+  either region is still on curated fallback data (for example, a source fetch
+  failed). Pass `--force` to override for a preview.
+
+If `MAILERLITE_API_KEY` is not configured, the newsletter workflow exits
+cleanly instead of failing.
+
+---
+
+## Data notes
+
+- **METI**: headline year-on-year rates parsed from the Key Economic Indicators
+  page (requires a browser User-Agent).
+- **SingStat**: Table Builder API, no key required (also requires a browser
+  User-Agent). Tables used: `M015631` (GDP), `M213751` (CPI), `M182342`
+  (unemployment), `M602201` (retail sales), `M355411` (industrial production),
+  `M451031`/`M451001` (trade).
+- **data.gov.sg**: GDP year-on-year dataset, used as a cross-check/fallback.
+- **FRED**: `GDPC1` (real GDP, q/q annualised), `CPIAUCSL` (CPI y/y),
+  `PCEPILFE` (core PCE y/y), `UNRATE`, `PAYEMS` (monthly change), `FEDFUNDS`.
+  Uses the official API when `FRED_API_KEY` is set, otherwise the public CSV
+  export. Year-on-year changes are matched by calendar date, so a missing month
+  (for example, a delayed CPI release) is skipped rather than mis-paired.
+
+All figures are shown with their period and source. Values may be revised by the
+originating agencies. EconEko is not affiliated with METI, SingStat, the St.
+Louis Fed or data.gov.sg, and nothing here is financial advice.
+
+---
+
+## Deployment
+
+### GitHub Pages
+
+1. Push the repository to GitHub.
+2. Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/`.
+3. Add the secrets/variables above.
+4. Run **Actions → Update economic data → Run workflow** once to create
+   `data/live.json`.
+
+`.nojekyll` is included so files are served as-is.
+
+### Netlify (alternative)
+
+- Build command: none.
+- Publish directory: repository root.
+- The scheduled GitHub Actions workflows still handle data and email.
+
+---
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| Banner says “curated fallback figures” | Run `node scripts/fetch-data.mjs` or the **Update economic data** workflow |
+| U.S. cards show sample values | FRED API/CSV unavailable; set `FRED_API_KEY` for the official API |
+| Summaries say “Generated from the latest figures” | No `OPENROUTER_API_KEY`/`AI_MODEL`, or the model output failed validation |
+| Signup says “Demo mode” | `emailForms` in `config.js` is empty |
+| Newsletter job sends nothing | Check `data/email-state.json`, the 36-hour staleness guard, and that both regions are live |

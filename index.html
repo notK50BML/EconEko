@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EconEko — Economic data, easy to read</title>
+  <meta name="description" content="Aggregating economic data from METI (Singapore), SingStat, FRED (US) and data.gov.sg into an easy-to-read dashboard." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="mark">E</div>
+        <span>Econ<span style="color:var(--primary)">Eko</span></span>
+      </a>
+      <div class="nav-spacer"></div>
+      <nav class="nav">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="singapore.html">Singapore</a>
+        <a href="us.html">United States</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sample-notice"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>Economic data, made easy to read.</h1>
+        <p class="lead">EconEko aggregates the latest figures from Singapore’s METI and SingStat, the U.S. Federal Reserve (FRED), and data.gov.sg — so you can see how the economy is doing at a glance, without digging through reports.</p>
+        <div class="hero-actions">
+          <a href="singapore.html" class="btn btn-primary">Singapore economy</a>
+          <a href="us.html" class="btn btn-outline">U.S. economy (FRED)</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <div>
+            <div class="num" id="stat-sg">—</div>
+            <div class="label">Singapore indicators</div>
+          </div>
+          <span class="tag singapore">SG</span>
+        </div>
+        <div class="stat-pill">
+          <div>
+            <div class="num" id="stat-us">—</div>
+            <div class="label">U.S. indicators (FRED)</div>
+          </div>
+          <span class="tag us">US</span>
+        </div>
+        <div class="stat-pill">
+          <div>
+            <div class="num" id="stat-sources">4</div>
+            <div class="label">Data sources</div>
+          </div>
+          <span class="tag source">Sources</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="section" id="at-a-glance">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2><span class="section-icon">📊</span>At a glance</h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">Latest readings across the tracked economies.</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="cards-grid">
+        <!-- injected by JS -->
+      </div>
+      <div id="global-updated" style="margin-top:1rem;text-align:right;"></div>
+
+      <!-- AI summary -->
+      <section class="mt-2">
+        <div id="ai-summary"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Singapore -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2><span class="section-icon">🇸🇬</span><span id="sg-title">Singapore economy</span></h2>
+          <p id="sg-source" style="margin:0;color:var(--text-secondary);font-size:0.9rem;"></p>
+        </div>
+      </div>
+      <div class="region-grid">
+        <div class="region-card">
+          <span class="region-badge sg">Singapore</span>
+          <div class="region-title">Key indicators</div>
+          <div class="region-sub">Latest figures from METI’s Economic Survey of Singapore, SingStat and data.gov.sg.</div>
+          <div class="table-wrap">
+            <table id="sg-table">
+              <!-- injected by JS -->
+            </table>
+          </div>
+          <p style="margin:0;font-size:0.8rem;color:var(--muted);">Table sorted by latest period. “pp” = percentage points.</p>
+        </div>
+        <div class="region-card chart-wrap">
+          <h3 id="chart-label-sg">Singapore indicator trend</h3>
+          <div class="chart-container">
+            <canvas id="chart-trend" aria-label="Singapore trend chart" role="img"></canvas>
+          </div>
+          <p style="margin:0.5rem 0 0;font-size:0.8rem;color:var(--muted);">Chart uses the latest available series from SingStat / METI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- United States (FRED) -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2><span class="section-icon">🇺🇸</span><span id="us-title">United States economy</span></h2>
+          <p id="us-source" style="margin:0;color:var(--text-secondary);font-size:0.9rem;"></p>
+        </div>
+      </div>
+      <div class="region-grid">
+        <div class="region-card chart-wrap" style="order:-1;">
+          <h3 id="chart-label-us">U.S. indicator trend</h3>
+          <div class="chart-container">
+            <canvas id="chart-trend-us" aria-label="U.S. trend chart" role="img"></canvas>
+          </div>
+          <p style="margin:0.5rem 0 0;font-size:0.8rem;color:var(--muted);">Chart uses the latest available series from FRED.</p>
+        </div>
+        <div class="region-card">
+          <span class="region-badge us">United States</span>
+          <div class="region-title">Key indicators</div>
+          <div class="region-sub">Latest figures from the Federal Reserve Bank of St. Louis (FRED).</div>
+          <div class="table-wrap">
+            <table id="us-table">
+              <!-- injected by JS -->
+            </table>
+          </div>
+          <p style="margin:0;font-size:0.8rem;color:var(--muted);">FRED series: GDPC1, CPIAUCSL, UNRATE, FEDFUNDS, PAYEMS, PCEPILFE.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email signup -->
+  <section class="section">
+    <div class="container">
+      <div id="email-signup"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="text-decoration:none;">
+          <div class="mark" style="background:var(--border-soft);color:var(--text);box-shadow:none;">E</div>
+          <span>Econ<span style="color:var(--primary)">Eko</span></span>
+        </a>
+        <p>Aggregating economic data from METI, SingStat, FRED and data.gov.sg into an easy-to-read format. Not financial advice.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Data</h4>
+        <ul>
+          <li><a href="https://www.meti.gov.sg/resources/economic-survey-of-singapore/" target="_blank" rel="noopener">METI — Economic Survey of Singapore</a></li>
+          <li><a href="https://www.singstat.gov.sg/infographics/singapore-economy" target="_blank" rel="noopener">SingStat — Singapore economy</a></li>
+          <li><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED — U.S. economic data</a></li>
+          <li><a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg — Singapore open data</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="sources.html">Sources &amp; methods</a></li>
+          <li><a href="about.html">About EconEko</a></li>
+          <li><a href="index.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-disclaimer">
+        Data is presented for informational purposes and reflects the latest publicly available figures at time of publishing.
+        Figures may be revised by the originating agencies. EconEko is not affiliated with METI, SingStat, the St. Louis Fed, or data.gov.sg.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="js/data-fetchers.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ai-summary.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

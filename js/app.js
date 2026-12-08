@@ -1,0 +1,166 @@
+/* ==========================================================================
+   EconEko — application bootstrap
+   ========================================================================== */
+
+(() => {
+  const initCharts = (state) => {
+    if (!window.EconEkoCharts || typeof window.Chart === "undefined") return;
+    EconEkoCharts.destroyAll();
+
+    const draw = (id, chart, color) => {
+      if (!chart) return;
+      EconEkoCharts.renderLine({
+        id,
+        labels: chart.labels,
+        data: chart.data,
+        label: chart.label,
+        color
+      });
+    };
+
+    // Dashboard has a dedicated U.S. canvas.
+    if (document.getElementById("chart-trend-us")) {
+      draw("chart-trend-us", state.us?.chart, "#1d4ed8");
+    }
+
+    // Detail pages share one canvas; pick the region that page is about.
+    if (document.getElementById("chart-trend")) {
+      const isUsPage =
+        document.getElementById("chart-label-us") &&
+        !document.getElementById("chart-label-sg");
+      if (isUsPage) {
+        draw("chart-trend", state.us?.chart, "#1d4ed8");
+      } else {
+        draw("chart-trend", state.singapore?.chart, "#0e7490");
+      }
+    }
+  };
+
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  const renderPage = (state) => {
+    EconEkoUI.renderUpdated("global-updated", state.lastUpdated);
+    EconEkoUI.setSampleNotice("sample-notice", state.usingSample);
+
+    // Hero counters
+    setText("stat-sg", Object.keys(state.singapore?.summary || {}).length);
+    setText("stat-us", Object.keys(state.us?.summary || {}).length);
+    setText(
+      "stat-sources",
+      Object.values(state.liveSources || {}).filter(Boolean).length || 4
+    );
+
+    // At a glance — detail pages show only their own region.
+    const pageRegion = document.getElementById("ai-summary-sg")
+      ? "singapore"
+      : document.getElementById("ai-summary-us")
+        ? "us"
+        : "both";
+    const cards =
+      pageRegion === "both"
+        ? [
+            ...EconEkoUI.regionSummaryCards(state.singapore || {}),
+            ...EconEkoUI.regionSummaryCards(state.us || {})
+          ]
+        : EconEkoUI.regionSummaryCards(state[pageRegion] || {});
+    EconEkoUI.renderCards("cards-grid", cards);
+
+    // Summaries
+    if (document.getElementById("ai-summary")) {
+      EconEkoUI.renderSummary("ai-summary", state);
+    }
+    if (document.getElementById("ai-summary-sg")) {
+      EconEkoUI.renderSummary("ai-summary-sg", state, "singapore");
+    }
+    if (document.getElementById("ai-summary-us")) {
+      EconEkoUI.renderSummary("ai-summary-us", state, "us");
+    }
+
+    // Email signup
+    if (document.getElementById("email-signup") && window.EconEkoEmail) {
+      EconEkoEmail.renderSignup("email-signup");
+    }
+
+    // Singapore
+    if (document.getElementById("sg-table")) {
+      EconEkoUI.renderTable("sg-table", state.singapore?.table || []);
+    }
+    if (document.getElementById("sg-title")) {
+      setText("sg-title", state.singapore?.region || "Singapore");
+    }
+    if (document.getElementById("sg-source")) {
+      document.getElementById("sg-source").innerHTML =
+        `<strong>Sources:</strong> ${state.singapore?.source || "METI / SingStat / data.gov.sg"}`;
+    }
+
+    // United States
+    if (document.getElementById("us-table")) {
+      EconEkoUI.renderTable("us-table", state.us?.table || []);
+    }
+    if (document.getElementById("us-title")) {
+      setText("us-title", state.us?.region || "United States");
+    }
+    if (document.getElementById("us-source")) {
+      const url = state.us?.sourceUrl || state.sources?.fred || "https://fred.stlouisfed.org/";
+      document.getElementById("us-source").innerHTML =
+        `<strong>Source:</strong> <a href="${url}" target="_blank" rel="noopener">${state.us?.source || "FRED"}</a>`;
+    }
+
+    // Chart titles
+    if (document.getElementById("chart-label-sg") && state.singapore?.chart) {
+      setText("chart-label-sg", state.singapore.chart.label);
+    }
+    if (document.getElementById("chart-label-us") && state.us?.chart) {
+      setText("chart-label-us", state.us.chart.label);
+    }
+
+    initCharts(state);
+  };
+
+  const refresh = async (button) => {
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Refreshing…";
+    }
+
+    try {
+      const state = await EconEkoData.refresh();
+      renderPage(state);
+      EconEkoUI.showToast(
+        state.usingSample ? "Still showing fallback data." : "Data refreshed.",
+        state.usingSample ? "warn" : "info"
+      );
+    } catch (err) {
+      EconEkoUI.showToast("Refresh failed. Please try again.", "error");
+    }
+  };
+
+  const init = async () => {
+    try {
+      const state = await EconEkoData.load();
+      renderPage(state);
+    } catch (err) {
+      console.error("[EconEko] Initialization failed:", err);
+      EconEkoUI.showToast("Failed to load economic data. Please refresh.", "error");
+    }
+
+    // Delegated so the button keeps working after re-renders.
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("#refresh-data");
+      if (!button) return;
+      event.preventDefault();
+      refresh(button);
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.EconEkoApp = { renderPage, getState: () => EconEkoData.get() };
+})();

@@ -1,0 +1,86 @@
+name: Send newsletter
+
+on:
+  schedule:
+    # 08:00 Singapore time (00:00 UTC). Auto mode decides what is due.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      frequency:
+        description: "auto, daily, weekly, monthly, release, or all"
+        required: false
+        default: "auto"
+  workflow_run:
+    workflows: ["Update economic data"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: econeko-newsletter
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check MailerLite configuration
+        id: config
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+        run: |
+          if [ -n "$MAILERLITE_API_KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::MAILERLITE_API_KEY is not set; skipping newsletter."
+          fi
+
+      - name: Send email
+        if: steps.config.outputs.configured == 'true'
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            node scripts/send-email.mjs --frequency=release
+          else
+            node scripts/send-email.mjs --frequency=${{ github.event.inputs.frequency || 'auto' }}
+          fi
+        env:
+          EMAIL_PROVIDER: mailerlite
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+          MAILERLITE_GROUP_DAILY: ${{ vars.MAILERLITE_GROUP_DAILY }}
+          MAILERLITE_GROUP_WEEKLY: ${{ vars.MAILERLITE_GROUP_WEEKLY }}
+          MAILERLITE_GROUP_MONTHLY: ${{ vars.MAILERLITE_GROUP_MONTHLY }}
+          MAILERLITE_GROUP_RELEASE: ${{ vars.MAILERLITE_GROUP_RELEASE }}
+          EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          EMAIL_FROM_NAME: ${{ vars.EMAIL_FROM_NAME }}
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Commit send state
+        if: steps.config.outputs.configured == 'true'
+        run: |
+          if [ ! -f data/email-state.json ]; then
+            echo "No send state to commit."
+            exit 0
+          fi
+          git config user.name "econeko-bot"
+          git config user.email "econeko-bot@users.noreply.github.com"
+          git add data/email-state.json
+          if git diff --staged --quiet; then
+            echo "No state changes."
+          else
+            git commit -m "chore: update email send state"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

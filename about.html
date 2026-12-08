@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About EconEko</title>
+  <meta name="description" content="About EconEko — an easy-to-read economic data dashboard aggregating METI (Singapore), SingStat, FRED (U.S.) and data.gov.sg." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="mark">E</div>
+        <span>Econ<span style="color:var(--primary)">Eko</span></span>
+      </a>
+      <div class="nav-spacer"></div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="singapore.html">Singapore</a>
+        <a href="us.html">United States</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html" class="active">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="background:linear-gradient(135deg,#ffffff 0%,#f1f5f9 100%);border-bottom:1px solid var(--border);padding:3rem 0 2rem;">
+    <div class="container" style="max-width:720px;">
+      <h1 style="font-size:2.5rem;">About EconEko</h1>
+      <p class="lead" style="font-size:1.1rem;">Economic data should be easy to read. EconEko pulls the latest figures from Singapore’s METI and SingStat, the U.S. Federal Reserve (FRED), and data.gov.sg — and presents them in one clear dashboard.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size:1.5rem;margin-bottom:1rem;">The idea</h2>
+      <p>Government statistical agencies publish excellent data, but it’s often spread across multiple websites, PDFs and dashboards. EconEko aggregates the most-watched economic indicators into a single, mobile-friendly page so you can answer “how is the economy doing?” at a glance.</p>
+      <p>Inspired by <a href="https://econvitals.org/" target="_blank" rel="noopener">Econvitals</a> (U.S.), EconEko applies the same “one page, latest data” approach with a Singapore-first focus plus U.S. context from FRED.</p>
+
+      <h2 style="font-size:1.5rem;margin-top:2.5rem;margin-bottom:1rem;">Data sources</h2>
+      <ul style="color:var(--text-secondary);margin:0.5rem 0 0;padding-left:1.25rem;line-height:1.8;">
+        <li><a href="https://www.meti.gov.sg/resources/economic-survey-of-singapore/" target="_blank" rel="noopener">METI — Economic Survey of Singapore</a></li>
+        <li><a href="https://www.singstat.gov.sg/infographics/singapore-economy" target="_blank" rel="noopener">SingStat — Singapore economy</a></li>
+        <li><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED — U.S. economic data</a></li>
+        <li><a href="https://data.gov.sg/" target="_blank" rel="noopener">data.gov.sg — Singapore open data</a></li>
+      </ul>
+
+      <h2 style="font-size:1.5rem;margin-top:2.5rem;margin-bottom:1rem;">Available now</h2>
+      <ul style="color:var(--text-secondary);margin:0.5rem 0 0;padding-left:1.25rem;line-height:1.8;">
+        <li>Plain-language summaries generated from the latest figures, with a free OpenRouter model and a template fallback.</li>
+        <li>Automated email updates when new figures are published — sign up below.</li>
+        <li>More economies and indicators coming soon.</li>
+      </ul>
+
+      <div id="email-signup"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="text-decoration:none;">
+          <div class="mark" style="background:var(--border-soft);color:var(--text);box-shadow:none;">E</div>
+          <span>Econ<span style="color:var(--primary)">Eko</span></span>
+        </a>
+        <p style="font-size:0.8rem;">Aggregating economic data from METI, SingStat, FRED and data.gov.sg into an easy-to-read format.</p>
+      </div>
+      <div class="footer-disclaimer" style="font-size:0.75rem;">Not financial advice. EconEko is not affiliated with METI, SingStat, the St. Louis Fed, or data.gov.sg.</div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="js/data-fetchers.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/email.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const state = EconEkoData.get();
+      if (!state.loaded) {
+        EconEkoData.load().then((s) => {
+          EconEkoUI.setSampleNotice("sample-notice", s.usingSample);
+          EconEkoEmail.renderSignup("email-signup");
+        });
+      } else {
+        EconEkoUI.setSampleNotice("sample-notice", state.usingSample);
+        EconEkoEmail.renderSignup("email-signup");
+      }
+    });
+  </script>
+</body>
+</html>

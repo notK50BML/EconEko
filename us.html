@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>United States economy | EconEko</title>
+  <meta name="description" content="U.S. economic indicators from FRED (Federal Reserve Bank of St. Louis) — GDP, CPI, unemployment, Fed funds rate, payrolls and PCE." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="mark">E</div>
+        <span>Econ<span style="color:var(--primary)">Eko</span></span>
+      </a>
+      <div class="nav-spacer"></div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="singapore.html">Singapore</a>
+        <a href="us.html" class="active">United States</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sample-notice"></div>
+
+  <section class="hero" style="background:var(--bg);border-bottom:none;padding:2rem 0 1rem;">
+    <div class="container">
+      <div style="max-width:720px;">
+        <h1 style="font-size:2rem;">United States economy</h1>
+        <p class="lead" style="font-size:1rem;">Key U.S. indicators from the Federal Reserve Bank of St. Louis (FRED) — GDP, inflation, employment, interest rates and PCE.</p>
+        <div id="global-updated" style="margin-top:1rem;text-align:left;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2><span class="section-icon">🇺🇸</span>At a glance — United States</h2>
+        </div>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+      <div id="ai-summary-us" class="mt-2"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2><span class="section-icon">📋</span>Key indicators table</h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;" id="us-source"></p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="us-table"></table>
+      </div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">FRED series: GDPC1, CPIAUCSL, PCEPILFE, UNRATE, PAYEMS, FEDFUNDS. Figures may be revised by the source agency.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2><span class="section-icon">📈</span>Indicator trends</h2>
+        </div>
+      </div>
+      <div class="region-grid" style="grid-template-columns: 1fr;">
+        <div class="chart-wrap">
+          <h3 id="chart-label-us">U.S. indicator trend</h3>
+          <div class="chart-container">
+            <canvas id="chart-trend"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div id="email-signup"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="text-decoration:none;">
+          <div class="mark" style="background:var(--border-soft);color:var(--text);box-shadow:none;">E</div>
+          <span>Econ<span style="color:var(--primary)">Eko</span></span>
+        </a>
+        <p style="font-size:0.8rem;">U.S. data via FRED, Federal Reserve Bank of St. Louis.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Sources</h4>
+        <ul>
+          <li><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED — U.S. economic data</a></li>
+          <li><a href="https://fred.stlouisfed.org/docs/api/fred" target="_blank" rel="noopener">FRED API documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-disclaimer" style="font-size:0.75rem;">Not financial advice. Figures may be revised by the source agency. EconEko is not affiliated with the Federal Reserve Bank of St. Louis.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="js/data-fetchers.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ai-summary.js"></script>
+  <script src="js/email.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

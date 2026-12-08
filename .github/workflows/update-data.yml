@@ -1,0 +1,54 @@
+name: Update economic data
+
+on:
+  schedule:
+    # Every 6 hours, on the hour (UTC).
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: econeko-data-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch data from METI, SingStat, data.gov.sg and FRED
+        run: node scripts/fetch-data.mjs
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+
+      - name: Generate AI summaries
+        run: node scripts/ai-summary.mjs
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_MODEL_FALLBACKS: ${{ vars.AI_MODEL_FALLBACKS }}
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Commit updated snapshot
+        run: |
+          git config user.name "econeko-bot"
+          git config user.email "econeko-bot@users.noreply.github.com"
+          git add data/live.json data/history.json data/release.json
+          if git diff --staged --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "chore: update economic data"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

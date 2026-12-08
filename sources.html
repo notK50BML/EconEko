@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sources &amp; methods | EconEko</title>
+  <meta name="description" content="Where EconEko gets its economic data: METI (Singapore), SingStat, FRED (U.S.) and data.gov.sg." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="mark">E</div>
+        <span>Econ<span style="color:var(--primary)">Eko</span></span>
+      </a>
+      <div class="nav-spacer"></div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="singapore.html">Singapore</a>
+        <a href="us.html">United States</a>
+        <a href="sources.html" class="active">Sources</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="sample-notice"></div>
+
+  <section class="section">
+    <div class="container">
+      <h1 style="font-size:2rem;margin-bottom:0.5rem;">Sources &amp; methods</h1>
+      <p style="color:var(--text-secondary);margin-bottom:2rem;">EconEko aggregates publicly available economic data from four official sources. Every figure links back to its originating agency, and the latest release is refreshed automatically.</p>
+
+      <div class="sources-grid">
+        <div class="source-card">
+          <h4 style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="width:28px;height:28px;background:var(--border-soft);color:var(--text);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">1</span>
+            METI — Economic Survey of Singapore
+          </h4>
+          <p>Ministry of Energy, Trade and Industry (Singapore). Publishes the Economic Survey of Singapore and Key Economic Indicators covering national accounts, the labour market, industrial production, retail sales, CPI and merchandise trade.</p>
+          <a href="https://www.meti.gov.sg/resources/economic-survey-of-singapore/" target="_blank" rel="noopener">Visit METI →</a>
+        </div>
+
+        <div class="source-card">
+          <h4 style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="width:28px;height:28px;background:var(--border-soft);color:var(--text);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">2</span>
+            SingStat — Singapore Department of Statistics
+          </h4>
+          <p>Official statistics on the Singapore economy: CPI, national accounts, labour, employment, wages, productivity, industrial production, retail sales and trade.</p>
+          <a href="https://www.singstat.gov.sg/infographics/singapore-economy" target="_blank" rel="noopener">Visit SingStat →</a>
+        </div>
+
+        <div class="source-card">
+          <h4 style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="width:28px;height:28px;background:var(--border-soft);color:var(--text);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">3</span>
+            FRED — Federal Reserve Bank of St. Louis (U.S.)
+          </h4>
+          <p>U.S. economic data since 1991: GDP, CPI, PCE, unemployment, nonfarm payrolls, federal funds rate and tens of thousands of other series. EconEko uses the FRED API where a key is configured.</p>
+          <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">Visit FRED →</a>
+        </div>
+
+        <div class="source-card">
+          <h4 style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="width:28px;height:28px;background:var(--border-soft);color:var(--text);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;">4</span>
+            data.gov.sg — Singapore open data
+          </h4>
+          <p>Singapore’s open data portal with 4,500+ datasets from 70+ government agencies, including economy, trade and business statistics available via API.</p>
+          <a href="https://data.gov.sg/" target="_blank" rel="noopener">Visit data.gov.sg →</a>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:3rem;">
+        <h2><span class="section-icon">📖</span>Methods</h2>
+      </div>
+
+      <div style="display:grid;gap:1.5rem;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
+          <h3 style="margin-top:0;font-size:1.1rem;">How data is shown</h3>
+          <ul style="margin:0.5rem 0 0;padding-left:1.25rem;color:var(--text-secondary);">
+            <li>Each indicator shows the latest published value, period, and change versus the previous period.</li>
+            <li>“pp” = percentage points (e.g., unemployment moving from 1.9% to 2.0% is +0.1 pp).</li>
+            <li>Trend arrows: ▲ up, ▼ down, ▸ flat/neutral.</li>
+            <li>Figures reflect the latest release at time of publishing and may be revised by source agencies.</li>
+          </ul>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
+          <h3 style="margin-top:0;font-size:1.1rem;">How the live data is built</h3>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">A scheduled GitHub Actions workflow runs every six hours. It fetches each source, normalises the figures, and commits a single <code>data/live.json</code> snapshot that the static site reads. API keys stay in GitHub Secrets — nothing sensitive reaches the browser.</p>
+          <ul style="margin:0.5rem 0 0;padding-left:1.25rem;color:var(--text-secondary);">
+            <li><strong>Singapore:</strong> METI Key Economic Indicators (headline y/y rates) plus SingStat Table Builder (GDP, CPI, unemployment, retail sales, industrial production, trade) and data.gov.sg.</li>
+            <li><strong>United States:</strong> FRED series <code>GDPC1</code>, <code>CPIAUCSL</code>, <code>PCEPILFE</code>, <code>UNRATE</code>, <code>PAYEMS</code> and <code>FEDFUNDS</code>.</li>
+            <li>U.S. GDP is the quarter-on-quarter annualised rate; CPI and core PCE are 12-month changes; payrolls are the monthly change in thousands.</li>
+            <li>If a source is unavailable the last good snapshot (or the curated fallback) is shown, clearly labelled.</li>
+          </ul>
+          <p style="margin:0.75rem 0 0;color:var(--text-secondary);font-size:0.9rem;">To run the pipeline yourself: <code>node scripts/fetch-data.mjs</code>. A <code>FRED_API_KEY</code> is optional — without one the pipeline uses FRED’s public CSV export.</p>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
+          <h3 style="margin-top:0;font-size:1.1rem;">AI summaries &amp; email updates</h3>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">Summaries are generated by <code>scripts/ai-summary.mjs</code> using a free OpenRouter model (or any OpenAI-compatible endpoint). Every number in a generated summary is checked against the underlying data; if the model is unavailable or returns an ungrounded figure, a deterministic template is used instead.</p>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">Email campaigns are sent by <code>scripts/send-email.mjs</code> through MailerLite, with daily, weekly, monthly and “on new release” groups. Subscribers choose their frequency and regions in the signup form; unsubscribes are handled by MailerLite.</p>
+          <pre style="background:#f1f5f9;border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin:0.5rem 0 0;font-size:0.85rem;overflow:auto;">// config.js — public, safe to commit
+window.EconEkoConfig = {
+  dataUrl: "data/live.json",
+  refreshInterval: 6 * 60 * 60 * 1000,
+  emailForms: {
+    daily: "https://assets.mailerlite.com/jsonp/…/subscribe",
+    weekly: "…",
+    monthly: "…",
+    release: "…"
+  },
+  siteUrl: "https://your-site.example"
+};</pre>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:0.5rem;">Secrets (FRED, OpenRouter, MailerLite) live in the repository’s GitHub Actions settings. See <code>README.md</code> and <code>.env.example</code> for the full list.</p>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
+          <h3 style="margin-top:0;font-size:1.1rem;">Attribution &amp; disclaimer</h3>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);font-size:0.9rem;">EconEko is not affiliated with METI, SingStat, the Federal Reserve Bank of St. Louis, or data.gov.sg. All trademarks belong to their respective owners. Data is for informational purposes only and is not financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="text-decoration:none;">
+          <div class="mark" style="background:var(--border-soft);color:var(--text);box-shadow:none;">E</div>
+          <span>Econ<span style="color:var(--primary)">Eko</span></span>
+        </a>
+        <p style="font-size:0.8rem;">Aggregating economic data from METI, SingStat, FRED and data.gov.sg.</p>
+      </div>
+      <div class="footer-disclaimer" style="font-size:0.75rem;">Not financial advice. Figures may be revised by source agencies. EconEko is not affiliated with METI, SingStat, the St. Louis Fed, or data.gov.sg.</div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data/sample-data.js"></script>
+  <script src="js/data-fetchers.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const state = EconEkoData.get();
+      if (state.loaded) {
+        document.getElementById("sample-notice") && EconEkoUI.setSampleNotice("sample-notice", state.usingSample);
+      } else {
+        EconEkoData.load().then((s) => EconEkoUI.setSampleNotice("sample-notice", s.usingSample));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+{
+  "generatedAt": "2026-12-08T03:21:33.276Z",
+  "lastUpdated": "2026-12-08",
+  "live": true,
+  "usingSample": false,
+  "sourceStatus": {
+    "meti": "live",
+    "singstat": "live",
+    "datagovsg": "live",
+    "fred": "live"
+  },
+  "sources": {
+    "meti": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/",
+    "metiKei": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
+    "singstat": "https://www.singstat.gov.sg/infographics/singapore-economy",
+    "fred": "https://fred.stlouisfed.org/",
+    "datagovsg": "https://data.gov.sg/"
+  },
+  "singapore": {
+    "region": "Singapore",
+    "regionLabel": "SG",
+    "source": "METI • Economic Survey of Singapore / SingStat / data.gov.sg",
+    "sourceUrls": {
+      "meti": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/",
+      "metiKei": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
+      "singstat": "https://www.singstat.gov.sg/infographics/singapore-economy",
+      "datagovsg": "https://data.gov.sg/"
+    },
+    "lastUpdated": "2026-12-08",
+    "summary": {
+      "gdp": {
+        "value": "+6.1",
+        "unit": "% y/y",
+        "label": "Real GDP",
+        "change": "-0.3",
+        "changeLabel": "pp vs prev. qtr",
+        "trend": "down",
+        "source": "METI • Key Economic Indicators / SingStat",
+        "period": "3Q 2026",
+        "live": true
+      },
+      "cpi": {
+        "value": "+1.9",
+        "unit": "% y/y",
+        "label": "CPI inflation",
+        "change": "-0.3",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "down",
+        "source": "METI • Key Economic Indicators / SingStat",
+        "period": "Oct 2026",
+        "live": true
+      },
+      "unemployment": {
+        "value": "2.0",
+        "unit": "%",
+        "label": "Unemployment",
+        "change": "+0.1",
+        "changeLabel": "pp vs prev. qtr",
+        "trend": "up",
+        "source": "SingStat • Unemployment rate (SA)",
+        "period": "3Q 2026",
+        "live": true
+      },
+      "merchandiseExports": {
+        "value": "+55.8",
+        "unit": "% y/y",
+        "label": "Merchandise exports",
+        "change": "+4.3",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "up",
+        "source": "METI • Key Economic Indicators / SingStat",
+        "period": "Oct 2026",
+        "live": true
+      },
+      "servicesExports": {
+        "value": "+14.9",
+        "unit": "% y/y",
+        "label": "Services exports",
+        "change": null,
+        "changeLabel": null,
+        "trend": "neutral",
+        "source": "METI • Key Economic Indicators",
+        "period": "3Q 2026",
+        "live": true
+      },
+      "retailSales": {
+        "value": "-2.1",
+        "unit": "% y/y",
+        "label": "Retail sales",
+        "change": "+0.4",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "up",
+        "source": "SingStat • Retail Sales Index",
+        "period": "Oct 2026",
+        "live": true
+      },
+      "industrialProduction": {
+        "value": "+6.1",
+        "unit": "% y/y",
+        "label": "Industrial production",
+        "change": "+1.1",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "up",
+        "source": "SingStat • Industrial Production",
+        "period": "Oct 2026",
+        "live": true
+      },
+      "totalTrade": {
+        "value": "199.2",
+        "unit": "S$B",
+        "label": "Total trade (monthly)",
+        "change": "+50.7",
+        "changeLabel": "% y/y",
+        "trend": "up",
+        "source": "SingStat • Merchandise trade",
+        "period": "Oct 2026",
+        "live": true
+      }
+    },
+    "table": [
+      {
+        "indicator": "Real GDP (y/y)",
+        "value": "+6.1%",
+        "period": "3Q 2026",
+        "change": "-0.3",
+        "trend": "down",
+        "source": "METI • Key Economic Indicators / SingStat"
+      },
+      {
+        "indicator": "Consumer Price Index (y/y)",
+        "value": "+1.9%",
+        "period": "Oct 2026",
+        "change": "-0.3",
+        "trend": "down",
+        "source": "METI • Key Economic Indicators / SingStat"
+      },
+      {
+        "indicator": "Unemployment rate (SA)",
+        "value": "2.0%",
+        "period": "3Q 2026",
+        "change": "+0.1",
+        "trend": "up",
+        "source": "SingStat • Unemployment rate (SA)"
+      },
+      {
+        "indicator": "Merchandise exports (y/y)",
+        "value": "+55.8%",
+        "period": "Oct 2026",
+        "change": "+4.3",
+        "trend": "up",
+        "source": "METI • Key Economic Indicators / SingStat"
+      },
+      {
+        "indicator": "Services exports (y/y)",
+        "value": "+14.9%",
+        "period": "3Q 2026",
+        "change": null,
+        "trend": "neutral",
+        "source": "METI • Key Economic Indicators"
+      },
+      {
+        "indicator": "Retail sales (y/y)",
+        "value": "-2.1%",
+        "period": "Oct 2026",
+        "change": "+0.4",
+        "trend": "up",
+        "source": "SingStat • Retail Sales Index"
+      },
+      {
+        "indicator": "Industrial production (y/y)",
+        "value": "+6.1%",
+        "period": "Oct 2026",
+        "change": "+1.1",
+        "trend": "up",
+        "source": "SingStat • Industrial Production"
+      },
+      {
+        "indicator": "Total merchandise trade (monthly)",
+        "value": "S$199.2B",
+        "period": "Oct 2026",
+        "change": "+50.7",
+        "trend": "up",
+        "source": "SingStat • Merchandise trade"
+      }
+    ],
+    "chart": {
+      "label": "Singapore Real GDP Growth (y/y, %)",
+      "labels": [
+        "Q4 24",
+        "Q1 25",
+        "Q2 25",
+        "Q3 25",
+        "Q4 25",
+        "Q1 26",
+        "Q2 26",
+        "Q3 26"
+      ],
+      "data": [
+        5.3,
+        4.5,
+        5.4,
+        4.5,
+        5.7,
+        6.3,
+        6.4,
+        6.1
+      ]
+    },
+    "live": true
+  },
+  "us": {
+    "region": "United States",
+    "regionLabel": "US",
+    "source": "FRED (Federal Reserve Bank of St. Louis)",
+    "sourceUrl": "https://fred.stlouisfed.org/",
+    "lastUpdated": "2026-11-01",
+    "summary": {
+      "gdp": {
+        "value": "4.3",
+        "unit": "% q/q annualized",
+        "label": "Real GDP",
+        "change": "+2.1",
+        "changeLabel": "pp vs prev. qtr",
+        "trend": "up",
+        "source": "FRED / BEA",
+        "period": "3Q 2026",
+        "live": true
+      },
+      "cpi": {
+        "value": "3.7",
+        "unit": "% y/y",
+        "label": "CPI inflation",
+        "change": "+0.4",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "up",
+        "source": "FRED / BLS",
+        "period": "Sep 2026",
+        "live": true
+      },
+      "unemployment": {
+        "value": "4.0",
+        "unit": "%",
+        "label": "Unemployment",
+        "change": "-0.1",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "down",
+        "source": "FRED / BLS",
+        "period": "Nov 2026",
+        "live": true
+      },
+      "fedFunds": {
+        "value": "3.88",
+        "unit": "%",
+        "label": "Fed funds rate",
+        "change": "0.00",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "neutral",
+        "source": "FRED / Federal Reserve",
+        "period": "Nov 2026",
+        "live": true
+      },
+      "nonfarmPayrolls": {
+        "value": "-6",
+        "unit": "K jobs",
+        "label": "Nonfarm payrolls",
+        "change": "-150K",
+        "changeLabel": "vs prev. mth",
+        "trend": "down",
+        "source": "FRED / BLS",
+        "period": "Nov 2026",
+        "live": true
+      },
+      "pce": {
+        "value": "3.3",
+        "unit": "% y/y",
+        "label": "Core PCE",
+        "change": "+0.1",
+        "changeLabel": "pp vs prev. mth",
+        "trend": "up",
+        "source": "FRED / BEA",
+        "period": "Oct 2026",
+        "live": true
+      }
+    },
+    "table": [
+      {
+        "indicator": "Real GDP (q/q annualized)",
+        "value": "4.3%",
+        "period": "3Q 2026",
+        "change": "+2.1",
+        "trend": "up",
+        "source": "FRED / BEA"
+      },
+      {
+        "indicator": "CPI (all items, y/y)",
+        "value": "3.7%",
+        "period": "Sep 2026",
+        "change": "+0.4",
+        "trend": "up",
+        "source": "FRED / BLS"
+      },
+      {
+        "indicator": "Core PCE (y/y)",
+        "value": "3.3%",
+        "period": "Oct 2026",
+        "change": "+0.1",
+        "trend": "up",
+        "source": "FRED / BEA"
+      },
+      {
+        "indicator": "Unemployment rate",
+        "value": "4.0%",
+        "period": "Nov 2026",
+        "change": "-0.1",
+        "trend": "down",
+        "source": "FRED / BLS"
+      },
+      {
+        "indicator": "Nonfarm payrolls",
+        "value": "-6K",
+        "period": "Nov 2026",
+        "change": "-150K",
+        "trend": "down",
+        "source": "FRED / BLS"
+      },
+      {
+        "indicator": "Federal funds rate",
+        "value": "3.88%",
+        "period": "Nov 2026",
+        "change": "0.00",
+        "trend": "neutral",
+        "source": "FRED / Federal Reserve"
+      }
+    ],
+    "chart": {
+      "label": "US CPI Inflation (y/y, %)",
+      "labels": [
+        "Mar 26",
+        "Apr 26",
+        "May 26",
+        "Jun 26",
+        "Jul 26",
+        "Aug 26",
+        "Sep 26"
+      ],
+      "data": [
+        3.3,
+        3.8,
+        4.2,
+        3.5,
+        3.3,
+        3.4,
+        3.7
+      ]
+    },
+    "live": true
+  },
+  "ai": {
+    "singapore": {
+      "text": "Real GDP growth was 6.1% year on year in 3Q 2026. Consumer-price inflation was 1.9% year on year in Oct 2026. The unemployment rate was 2.0% in 3Q 2026. Merchandise exports rose 55.8% year on year in Oct 2026. Services exports rose 14.9% year on year in 3Q 2026. Retail sales fell 2.1% year on year in Oct 2026. Industrial production rose 6.1% year on year in Oct 2026. Total merchandise trade was S$199.2 billion in Oct 2026.",
+      "source": "template",
+      "model": null,
+      "generatedAt": "2026-12-08T03:26:48.602Z",
+      "inputHash": "3f8c76d9ec287487a01f8fa78f358bcdb58365463b9bd57b3d93782d751bc03f"
+    },
+    "us": {
+      "text": "U.S. real GDP grew at a 4.3% annualised pace in 3Q 2026. U.S. consumer-price inflation was 3.7% year on year in Sep 2026. Core PCE inflation was 3.3% year on year in Oct 2026. The unemployment rate was 4.0% in Nov 2026. Nonfarm payrolls changed by -6K jobs in Nov 2026. The federal funds rate was 3.88% in Nov 2026.",
+      "source": "template",
+      "model": null,
+      "generatedAt": "2026-12-08T03:26:48.604Z",
+      "inputHash": "b9de85a34c0cd45985119df2efc036de75ff50cd991c792047e460445ae253dd"
+    },
+    "both": {
+      "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 1.9% in Oct 2026, merchandise exports rose 55.8%, unemployment was 2.0%. In the United States, real GDP grew at a 4.3% annualised pace in 3Q 2026, consumer-price inflation was 3.7% in Sep 2026, unemployment was 4.0%, the federal funds rate was 3.88%.",
+      "source": "template",
+      "model": null,
+      "generatedAt": "2026-12-08T03:26:48.604Z",
+      "inputHash": "4f5c944822fab50fea9182932abd0280ac9446a0392fd4fc487ffbe16c5f9abf"
+    },
+    "generatedAt": "2026-12-08T03:26:48.604Z"
+  }
+}
