@@ -7,28 +7,49 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: FRED CSV
+      - name: FRED curl HTTP/1.1
         run: |
-          for id in CPIAUCSL GDPC1 PCEPILFE; do
-            echo "== $id =="
-            curl -sS -o "/tmp/$id.csv" \
+          for id in CPIAUCSL GDPC1; do
+            echo "== $id http1.1 =="
+            curl --http1.1 -sS -o "/tmp/$id.csv" \
               -w "http=%{http_code} time=%{time_total} size=%{size_download}\n" \
-              --max-time 60 -A "Mozilla/5.0" \
+              --max-time 45 -A "Mozilla/5.0" \
               "https://fred.stlouisfed.org/graph/fredgraph.csv?id=$id&cosd=2025-01-01" \
               || echo "curl exit $?"
-            tail -3 "/tmp/$id.csv" 2>/dev/null || true
+            tail -2 "/tmp/$id.csv" 2>/dev/null || true
           done
 
-      - name: BLS
+      - name: FRED Node fetch
         run: |
-          curl -sS --max-time 30 -X POST \
-            -H 'Content-Type: application/json' \
-            -d '{"seriesid":["CUUR0000SA0"],"startyear":"2025","endyear":"2026"}' \
-            https://api.bls.gov/publicAPI/v1/timeseries/data/ | head -c 400
-          echo
+          node -e '
+            const urls = [
+              "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL&cosd=2025-01-01"
+            ];
+            (async () => {
+              for (const url of urls) {
+                const started = Date.now();
+                try {
+                  const res = await fetch(url, {
+                    headers: { "User-Agent": "Mozilla/5.0" },
+                    signal: AbortSignal.timeout(60000)
+                  });
+                  const text = await res.text();
+                  console.log("node", res.status, Date.now() - started, "ms", text.length, "bytes");
+                  console.log(text.trim().split(/\r?\n/).slice(-2).join(" | "));
+                } catch (err) {
+                  console.log("node error after", Date.now() - started, "ms:", err.name, err.message, err.cause?.code || "");
+                }
+              }
+            })();
+          '
 
-      - name: NY Fed
+      - name: FRED with minimal headers
         run: |
-          curl -sS --max-time 30 \
-            https://markets.newyorkfed.org/api/rates/unsecured/effr/last/1.json | head -c 400
-          echo
+          echo "== no UA =="
+          curl --http1.1 -sS -o /dev/null -w "http=%{http_code} time=%{time_total}\n" --max-time 30 \
+            "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL" || echo "curl exit $?"
+          echo "== browser UA + accept =="
+          curl --http1.1 -sS -o /dev/null -w "http=%{http_code} time=%{time_total}\n" --max-time 30 \
+            -H "Accept: text/csv,*/*" -H "Accept-Language: en-US,en;q=0.9" \
+            -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
+            "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL" || echo "curl exit $?"
