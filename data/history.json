@@ -124,5 +124,26 @@
       "nonfarmPayrolls": "-6 K jobs (Nov 2026)",
       "pce": "3.3 % y/y (Oct 2026)"
     }
+  },
+  {
+    "generatedAt": "2026-12-08T08:23:09.863Z",
+    "singapore": {
+      "gdp": "+6.1 % y/y (3Q 2026)",
+      "cpi": "+1.9 % y/y (Oct 2026)",
+      "unemployment": "2.0 % (3Q 2026)",
+      "merchandiseExports": "+55.8 % y/y (Oct 2026)",
+      "servicesExports": "+14.9 % y/y (3Q 2026)",
+      "retailSales": "-2.1 % y/y (Oct 2026)",
+      "industrialProduction": "+6.1 % y/y (Oct 2026)",
+      "totalTrade": "199.2 S$B (Oct 2026)"
+    },
+    "us": {
+      "gdp": "2.5 % annualized (Q3 2026)",
+      "cpi": "2.8 % y/y (Oct 2026)",
+      "unemployment": "4.1 % (Nov 2026)",
+      "fedFunds": "4.50 % (Dec 2026)",
+      "nonfarmPayrolls": "+184K jobs (Nov 2026)",
+      "pce": "2.5 % y/y (Oct 2026)"
+    }
   }
 ]

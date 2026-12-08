@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T03:21:33.276Z",
+  "generatedAt": "2026-12-08T08:23:09.863Z",
   "lastUpdated": "2026-12-08",
   "live": true,
   "usingSample": false,
@@ -7,7 +7,7 @@
     "meti": "live",
     "singstat": "live",
     "datagovsg": "live",
-    "fred": "live"
+    "fred": "error"
   },
   "sources": {
     "meti": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/",
@@ -211,172 +211,175 @@
   "us": {
     "region": "United States",
     "regionLabel": "US",
-    "source": "FRED (Federal Reserve Bank of St. Louis)",
+    "source": "FRED (public CSV export — add FRED_API_KEY for the official API)",
     "sourceUrl": "https://fred.stlouisfed.org/",
-    "lastUpdated": "2026-11-01",
+    "lastUpdated": "2026-12-07",
     "summary": {
       "gdp": {
-        "value": "4.3",
-        "unit": "% q/q annualized",
+        "value": "2.5",
+        "unit": "% annualized",
         "label": "Real GDP",
-        "change": "+2.1",
-        "changeLabel": "pp vs prev. qtr",
+        "change": "+0.4",
+        "changeLabel": "vs prev. qtr",
         "trend": "up",
-        "source": "FRED / BEA",
-        "period": "3Q 2026",
-        "live": true
+        "source": "FRED / U.S. Bureau of Economic Analysis",
+        "period": "Q3 2026"
       },
       "cpi": {
-        "value": "3.7",
+        "value": "2.8",
         "unit": "% y/y",
         "label": "CPI inflation",
-        "change": "+0.4",
-        "changeLabel": "pp vs prev. mth",
-        "trend": "up",
-        "source": "FRED / BLS",
-        "period": "Sep 2026",
-        "live": true
-      },
-      "unemployment": {
-        "value": "4.0",
-        "unit": "%",
-        "label": "Unemployment",
         "change": "-0.1",
-        "changeLabel": "pp vs prev. mth",
-        "trend": "down",
-        "source": "FRED / BLS",
-        "period": "Nov 2026",
-        "live": true
-      },
-      "fedFunds": {
-        "value": "3.88",
-        "unit": "%",
-        "label": "Fed funds rate",
-        "change": "0.00",
-        "changeLabel": "pp vs prev. mth",
-        "trend": "neutral",
-        "source": "FRED / Federal Reserve",
-        "period": "Nov 2026",
-        "live": true
-      },
-      "nonfarmPayrolls": {
-        "value": "-6",
-        "unit": "K jobs",
-        "label": "Nonfarm payrolls",
-        "change": "-150K",
         "changeLabel": "vs prev. mth",
         "trend": "down",
-        "source": "FRED / BLS",
-        "period": "Nov 2026",
-        "live": true
+        "source": "FRED / U.S. Bureau of Labor Statistics",
+        "period": "Oct 2026"
+      },
+      "unemployment": {
+        "value": "4.1",
+        "unit": "%",
+        "label": "Unemployment",
+        "change": "+0.1",
+        "changeLabel": "vs prev. mth",
+        "trend": "up",
+        "source": "FRED / U.S. Bureau of Labor Statistics",
+        "period": "Nov 2026"
+      },
+      "fedFunds": {
+        "value": "4.50",
+        "unit": "%",
+        "label": "Fed funds rate",
+        "change": "-0.25",
+        "changeLabel": "latest cut",
+        "trend": "down",
+        "source": "FRED / Board of Governors",
+        "period": "Dec 2026"
+      },
+      "nonfarmPayrolls": {
+        "value": "+184K",
+        "unit": "jobs",
+        "label": "Nonfarm payrolls",
+        "change": "+24K",
+        "changeLabel": "vs prev. mth",
+        "trend": "up",
+        "source": "FRED / U.S. Bureau of Labor Statistics",
+        "period": "Nov 2026"
       },
       "pce": {
-        "value": "3.3",
+        "value": "2.5",
         "unit": "% y/y",
         "label": "Core PCE",
-        "change": "+0.1",
-        "changeLabel": "pp vs prev. mth",
-        "trend": "up",
-        "source": "FRED / BEA",
-        "period": "Oct 2026",
-        "live": true
+        "change": "0.0",
+        "changeLabel": "vs prev. mth",
+        "trend": "neutral",
+        "source": "FRED / U.S. Bureau of Economic Analysis",
+        "period": "Oct 2026"
       }
     },
     "table": [
       {
         "indicator": "Real GDP (q/q annualized)",
-        "value": "4.3%",
-        "period": "3Q 2026",
-        "change": "+2.1",
+        "value": "2.5%",
+        "period": "Q3 2026",
+        "change": "+0.4 pp",
         "trend": "up",
-        "source": "FRED / BEA"
+        "source": "FRED • U.S. Bureau of Economic Analysis"
       },
       {
         "indicator": "CPI (all items, y/y)",
-        "value": "3.7%",
-        "period": "Sep 2026",
-        "change": "+0.4",
-        "trend": "up",
-        "source": "FRED / BLS"
+        "value": "2.8%",
+        "period": "Oct 2026",
+        "change": "-0.1 pp",
+        "trend": "down",
+        "source": "FRED / U.S. Bureau of Labor Statistics"
       },
       {
         "indicator": "Core PCE (y/y)",
-        "value": "3.3%",
+        "value": "2.5%",
         "period": "Oct 2026",
-        "change": "+0.1",
-        "trend": "up",
-        "source": "FRED / BEA"
+        "change": "0.0 pp",
+        "trend": "neutral",
+        "source": "FRED / U.S. Bureau of Economic Analysis"
       },
       {
         "indicator": "Unemployment rate",
-        "value": "4.0%",
+        "value": "4.1%",
         "period": "Nov 2026",
-        "change": "-0.1",
-        "trend": "down",
-        "source": "FRED / BLS"
+        "change": "+0.1 pp",
+        "trend": "up",
+        "source": "FRED / U.S. Bureau of Labor Statistics"
       },
       {
         "indicator": "Nonfarm payrolls",
-        "value": "-6K",
+        "value": "+184K",
         "period": "Nov 2026",
-        "change": "-150K",
-        "trend": "down",
-        "source": "FRED / BLS"
+        "change": "+24K",
+        "trend": "up",
+        "source": "FRED / U.S. Bureau of Labor Statistics"
       },
       {
-        "indicator": "Federal funds rate",
-        "value": "3.88%",
-        "period": "Nov 2026",
-        "change": "0.00",
-        "trend": "neutral",
-        "source": "FRED / Federal Reserve"
+        "indicator": "Federal funds rate (target)",
+        "value": "4.50%",
+        "period": "Dec 2026",
+        "change": "-0.25 pp",
+        "trend": "down",
+        "source": "FRED • Board of Governors"
+      },
+      {
+        "indicator": "10-Year Treasury yield",
+        "value": "4.12%",
+        "period": "Dec 2026",
+        "change": "-0.06 pp",
+        "trend": "down",
+        "source": "FRED • U.S. Department of the Treasury"
       }
     ],
     "chart": {
       "label": "US CPI Inflation (y/y, %)",
       "labels": [
-        "Mar 26",
-        "Apr 26",
-        "May 26",
-        "Jun 26",
-        "Jul 26",
-        "Aug 26",
-        "Sep 26"
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct"
       ],
       "data": [
-        3.3,
-        3.8,
-        4.2,
-        3.5,
-        3.3,
-        3.4,
-        3.7
+        3,
+        2.9,
+        2.8,
+        2.7,
+        2.8,
+        2.7,
+        2.8
       ]
     },
-    "live": true
+    "live": false,
+    "fallback": true
   },
   "ai": {
     "singapore": {
       "text": "Real GDP growth was 6.1% year on year in 3Q 2026. Consumer-price inflation was 1.9% year on year in Oct 2026. The unemployment rate was 2.0% in 3Q 2026. Merchandise exports rose 55.8% year on year in Oct 2026. Services exports rose 14.9% year on year in 3Q 2026. Retail sales fell 2.1% year on year in Oct 2026. Industrial production rose 6.1% year on year in Oct 2026. Total merchandise trade was S$199.2 billion in Oct 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-08T03:26:48.602Z",
+      "generatedAt": "2026-12-08T08:23:09.952Z",
       "inputHash": "3f8c76d9ec287487a01f8fa78f358bcdb58365463b9bd57b3d93782d751bc03f"
     },
     "us": {
-      "text": "U.S. real GDP grew at a 4.3% annualised pace in 3Q 2026. U.S. consumer-price inflation was 3.7% year on year in Sep 2026. Core PCE inflation was 3.3% year on year in Oct 2026. The unemployment rate was 4.0% in Nov 2026. Nonfarm payrolls changed by -6K jobs in Nov 2026. The federal funds rate was 3.88% in Nov 2026.",
+      "text": "U.S. real GDP grew at a 2.5% annualised pace in Q3 2026. U.S. consumer-price inflation was 2.8% year on year in Oct 2026. Core PCE inflation was 2.5% year on year in Oct 2026. The unemployment rate was 4.1% in Nov 2026. Nonfarm payrolls changed by 184K jobs in Nov 2026. The federal funds rate was 4.50% in Dec 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-08T03:26:48.604Z",
-      "inputHash": "b9de85a34c0cd45985119df2efc036de75ff50cd991c792047e460445ae253dd"
+      "generatedAt": "2026-12-08T08:23:09.952Z",
+      "inputHash": "9cc81696f3ea853bc0272dc57e717a24cf5751cfcda958b0b74e5b37f51e44cd"
     },
     "both": {
-      "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 1.9% in Oct 2026, merchandise exports rose 55.8%, unemployment was 2.0%. In the United States, real GDP grew at a 4.3% annualised pace in 3Q 2026, consumer-price inflation was 3.7% in Sep 2026, unemployment was 4.0%, the federal funds rate was 3.88%.",
+      "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 1.9% in Oct 2026, merchandise exports rose 55.8%, unemployment was 2.0%. In the United States, real GDP grew at a 2.5% annualised pace in Q3 2026, consumer-price inflation was 2.8% in Oct 2026, unemployment was 4.1%, the federal funds rate was 4.50%.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-08T03:26:48.604Z",
-      "inputHash": "4f5c944822fab50fea9182932abd0280ac9446a0392fd4fc487ffbe16c5f9abf"
+      "generatedAt": "2026-12-08T08:23:09.953Z",
+      "inputHash": "81178b48aad213dc1ca80a7642ee43933265e827e0da5a72534933eba5a4a3f9"
     },
-    "generatedAt": "2026-12-08T03:26:48.604Z"
+    "generatedAt": "2026-12-08T08:23:09.953Z"
   }
 }
