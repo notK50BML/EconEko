@@ -100,7 +100,7 @@ const EconEkoEmail = (() => {
       return {
         ok: true,
         demo: false,
-        message: "Almost there — check your inbox to confirm your subscription."
+        message: "Thanks — you're on the list. Check your inbox for a confirmation or welcome email."
       };
     }
 
