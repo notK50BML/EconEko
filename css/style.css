@@ -32,6 +32,18 @@
   --transition: all 0.25s ease;
 }
 
+html.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --muted: #94a3b8;
+  --border: #334155;
+  --border-soft: #1e293b;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+}
+
 /* ---- Reset & base ---- */
 *,
 *::before,
@@ -126,16 +138,17 @@ ul, ol { margin: 0 0 1rem 1.25rem; }
 }
 
 .section-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--primary);
-  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: inherit;
 }
 
 /* ---- Header / Nav ---- */
@@ -1095,3 +1108,69 @@ tr:hover td { background: var(--border-soft); }
   display: none;
   z-index: 9999;
 }
+
+/* ---- Dark mode overrides ---- */
+html.dark .site-header {
+  background: rgba(15, 23, 42, 0.85);
+  border-bottom-color: var(--border);
+}
+
+html.dark .hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+html.dark .alert-info {
+  background: #0c4a6e;
+  border-color: #1e3a5f;
+  color: #bae6fd;
+}
+
+html.dark .alert-warn {
+  background: #78350f;
+  border-color: #a16207;
+  color: #fcd34d;
+}
+
+html.dark .alert-error {
+  background: #7f1d1d;
+  border-color: #991b1b;
+  color: #fecaca;
+}
+
+html.dark .stat-pill {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.dark .stat-pill .num { color: var(--accent); }
+html.dark .stat-pill .label { color: var(--text-secondary); }
+
+html.dark .email-signup-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html.dark .email-input {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.dark .email-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(14, 116, 144, 0.25);
+}
+
+html.dark .email-pref-label { color: var(--text-secondary); }
+html.dark .email-select {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+html.dark .email-checkboxes label { color: var(--text-secondary); }
+
+html.dark .card-source { color: var(--muted); }
+html.dark .td-source { color: var(--muted); }
+html.dark .region-sub { color: var(--text-secondary); }
+html.dark .summary-foot { border-top-color: var(--border-soft); color: var(--muted); }

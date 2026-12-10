@@ -24,6 +24,9 @@
         <a href="sources.html">Sources</a>
         <a href="about.html" class="active">About</a>
       </nav>
+      <button class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
     </div>
   </header>
 
@@ -77,6 +80,7 @@
   <script src="js/data-fetchers.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/email.js"></script>
+  <script src="js/theme.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const state = EconEkoData.get();
