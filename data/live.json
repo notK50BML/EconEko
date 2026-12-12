@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-11T14:36:13.913Z",
-  "lastUpdated": "2026-12-11",
+  "generatedAt": "2026-12-12T09:19:29.642Z",
+  "lastUpdated": "2026-12-12",
   "live": true,
   "usingSample": false,
   "sourceStatus": {
@@ -26,7 +26,7 @@
       "singstat": "https://www.singstat.gov.sg/infographics/singapore-economy",
       "datagovsg": "https://data.gov.sg/"
     },
-    "lastUpdated": "2026-12-11",
+    "lastUpdated": "2026-12-12",
     "summary": {
       "gdp": {
         "value": "+6.1",
@@ -360,23 +360,23 @@
       "text": "Real GDP growth was 6.1% year on year in 3Q 2026. Consumer-price inflation was 1.9% year on year in Oct 2026. The unemployment rate was 2.0% in 3Q 2026. Merchandise exports rose 55.8% year on year in Oct 2026. Services exports rose 14.9% year on year in 3Q 2026. Retail sales fell 2.1% year on year in Oct 2026. Industrial production rose 6.1% year on year in Oct 2026. Total merchandise trade was S$199.2 billion in Oct 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-11T14:36:13.974Z",
+      "generatedAt": "2026-12-12T09:19:29.689Z",
       "inputHash": "3f8c76d9ec287487a01f8fa78f358bcdb58365463b9bd57b3d93782d751bc03f"
     },
     "us": {
       "text": "U.S. real GDP grew at a 4.3% annualised pace in 3Q 2026. U.S. consumer-price inflation was 3.7% year on year in Nov 2026. Core PCE inflation was 3.3% year on year in Oct 2026. The unemployment rate was 4.0% in Nov 2026. Nonfarm payrolls changed by -6K jobs in Nov 2026. The federal funds rate was 3.88% in Nov 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-11T14:36:13.974Z",
+      "generatedAt": "2026-12-12T09:19:29.690Z",
       "inputHash": "e5ffc6fea2f45958d06dd22e654fe26f3aa1ba2dcd3d9fac751c971172e85422"
     },
     "both": {
       "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 1.9% in Oct 2026, merchandise exports rose 55.8%, unemployment was 2.0%. In the United States, real GDP grew at a 4.3% annualised pace in 3Q 2026, consumer-price inflation was 3.7% in Nov 2026, unemployment was 4.0%, the federal funds rate was 3.88%.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-11T14:36:13.974Z",
+      "generatedAt": "2026-12-12T09:19:29.690Z",
       "inputHash": "956e718a226bf4c5781fd7960bc2aafd2a77d865d5d278d390baaee51857f9b2"
     },
-    "generatedAt": "2026-12-11T14:36:13.974Z"
+    "generatedAt": "2026-12-12T09:19:29.690Z"
   }
 }
