@@ -147,6 +147,100 @@
       EconEkoUI.showToast("Failed to load economic data. Please refresh.", "error");
     }
 
+    // AI settings dialog
+    const dialog = document.getElementById("ai-settings-dialog");
+    const openBtn = document.getElementById("ai-settings-open");
+    const cancelBtn = document.getElementById("ai-settings-cancel");
+    const saveBtn = document.getElementById("ai-settings-save");
+
+    const regionFromPage = () =>
+      document.getElementById("ai-summary-sg")
+        ? "singapore"
+        : document.getElementById("ai-summary-us")
+          ? "us"
+          : "both";
+
+    const regionLabelFromPage = () =>
+      document.getElementById("ai-summary-sg")
+        ? "Singapore"
+        : document.getElementById("ai-summary-us")
+          ? "the United States"
+          : "Singapore and the United States";
+
+    const containerId = () =>
+      document.getElementById("ai-summary-sg") ? "ai-summary-sg"
+        : document.getElementById("ai-summary-us") ? "ai-summary-us"
+        : "ai-summary";
+
+    if (dialog && openBtn && cancelBtn && saveBtn) {
+      openBtn.addEventListener("click", () => {
+        dialog.showModal();
+      });
+
+      cancelBtn.addEventListener("click", () => {
+        dialog.close();
+      });
+
+      saveBtn.addEventListener("click", async () => {
+        const apiKey = document.getElementById("ai-api-key").value;
+        const baseUrl = document.getElementById("ai-base-url").value;
+        const model = document.getElementById("ai-model").value;
+
+        EconEkoAIClient.setConfig({ apiKey, baseUrl, model });
+        dialog.close();
+
+        const btnText = saveBtn.textContent;
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Generating…";
+
+        try {
+          const state = EconEkoData.get();
+          const region = regionFromPage();
+          const result = await EconEkoAIClient.generate({
+            live: state,
+            region,
+            regionLabel: regionLabelFromPage(),
+            config: EconEkoAIClient.getConfig()
+          });
+
+          const textEl = document.getElementById("summary-text");
+          const footEl = document.getElementById("summary-foot");
+
+          // Re-render summary container with standard structure if needed
+          const summaryEl = document.getElementById(containerId());
+          if (!textEl || !footEl) {
+            summaryEl.innerHTML = `
+              <div class="summary-card">
+                <div class="summary-head">
+                  <span class="summary-icon">✨</span>
+                  <h3>${
+                    region === "singapore"
+                      ? "What the numbers mean — Singapore"
+                      : region === "us"
+                        ? "What the numbers mean — United States"
+                        : "What the numbers mean"
+                  }</h3>
+                </div>
+                <div class="summary-body" id="summary-text"></div>
+                <div class="summary-foot" id="summary-foot"></div>
+              </div>
+            `;
+          }
+
+          document.getElementById("summary-text").textContent = result.text;
+          document.getElementById("summary-foot").innerHTML =
+            `<span class="summary-source">AI-generated with ${result.model}</span>`;
+
+          EconEkoUI.showToast("AI summary generated.", "info");
+        } catch (err) {
+          EconEkoUI.showToast(`AI summary failed: ${err.message}`, "error");
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = btnText;
+        }
+      });
+    }
+
     // Delegated so the button keeps working after re-renders.
     document.addEventListener("click", (event) => {
       const button = event.target.closest("#refresh-data");

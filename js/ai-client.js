@@ -1,0 +1,169 @@
+/* ==========================================================================
+   EconEko — client-side AI summaries
+   Lets a visitor paste their own API key and generate summaries in the
+   browser. Keys are kept in sessionStorage only (cleared when the tab
+   closes) and are never sent to EconEko's server.
+   ========================================================================== */
+
+const EconEkoAIClient = (() => {
+  const STORAGE_KEY = "econeko_ai_client";
+  const DEFAULT_BASE_URL = "https://openrouter.ai/api/v1";
+  const DEFAULT_MODEL = "meta-llama/llama-3.1-8b-instruct:free";
+
+  const getConfig = () => {
+    try {
+      return JSON.parse(sessionStorage.getItem(STORAGE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  };
+
+  const setConfig = (cfg) => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+    } catch {}
+  };
+
+  const clearConfig = () => {
+    try {
+      sessionStorage.removeItem(STORAGE_KEY);
+    } catch {}
+  };
+
+  const isNegative = (value) => String(value || "").trim().startsWith("-");
+  const asNumber = (value) => {
+    const n = Number(String(value ?? "").replace(/[^0-9.+-]/g, ""));
+    return Number.isFinite(n) ? n : null;
+  };
+
+  const indicatorList = (region) =>
+    Object.entries(region.summary || {})
+      .filter(([, item]) => item)
+      .map(([key, item]) => ({
+        key,
+        label: item.label,
+        value: item.value,
+        unit: item.unit,
+        period: item.period,
+        change: item.change,
+        changeLabel: item.changeLabel,
+        source: item.source
+      }));
+
+  const allowedNumbers = (live) => {
+    const allowed = new Set();
+    const add = (value) => {
+      const n = asNumber(value);
+      if (n != null) allowed.add(Number(n.toFixed(2)));
+    };
+    for (const region of [live.singapore, live.us]) {
+      for (const item of Object.values(region.summary || {})) {
+        if (!item) continue;
+        add(item.value);
+        add(item.change);
+        const years = String(item.period || "").match(/20\d{2}/g) || [];
+        years.forEach(add);
+      }
+    }
+    for (let i = 0; i <= 12; i++) allowed.add(i);
+    [20, 25, 50, 100].forEach(add);
+    return allowed;
+  };
+
+  const numbersAreGrounded = (text, live) => {
+    const allowed = allowedNumbers(live);
+    const found = text.match(/-?\d+(?:\.\d+)?/g) || [];
+    for (const raw of found) {
+      const value = Number(raw);
+      if (!Number.isFinite(value)) continue;
+      if (value >= 1900 && value <= 2100) continue;
+      const tolerance = Math.abs(value) < 20 ? 0.15 : 1;
+      let matched = false;
+      for (const candidate of allowed) {
+        if (Math.abs(candidate - value) <= tolerance) {
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) return false;
+    }
+    return true;
+  };
+
+  const buildMessages = (live, regionLabel, indicators) => [
+    {
+      role: "system",
+      content:
+        "You are an economic analyst writing for a general audience. Use ONLY the figures in the supplied JSON. " +
+        "Never invent, estimate, or extrapolate numbers. Keep the tone neutral and factual. Do not give investment advice. " +
+        "Return plain text only: 3 to 4 sentences, 70 to 110 words, no headings, no bullet points, no markdown."
+    },
+    {
+      role: "user",
+      content:
+        `Write a short update on ${regionLabel} using the data below. Mention the period for each figure you cite. ` +
+        `If a figure is unchanged, say so plainly.\n\nDATA:\n${JSON.stringify(
+          { asOf: live.generatedAt, region: regionLabel, indicators },
+          null,
+          2
+        )}`
+    }
+  ];
+
+  const generate = async ({ live, region, regionLabel, config }) => {
+    const apiKey = (config.apiKey || "").trim();
+    const baseUrl = (config.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
+    const model = (config.model || DEFAULT_MODEL).trim();
+
+    if (!apiKey || !baseUrl || !model) {
+      throw new Error("Missing API key, base URL, or model.");
+    }
+
+    const indicators = indicatorList(live[region] || {});
+    const messages = buildMessages(live, regionLabel, indicators);
+
+    const res = await fetch(`${baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.4,
+        max_tokens: 420
+      })
+    });
+
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      throw new Error(`HTTP ${res.status}: ${body.slice(0, 200)}`);
+    }
+
+    const json = await res.json();
+    const text = String(json?.choices?.[0]?.message?.content || "").trim();
+
+    const clean = text.trim();
+    if (clean.length < 60 || clean.length > 1500) {
+      throw new Error("Summary length failed validation.");
+    }
+    if (/\bas an ai\b|\bi cannot\b|\bi'm sorry\b/i.test(clean)) {
+      throw new Error("Model refused or disclaimed.");
+    }
+    if (!numbersAreGrounded(clean, live)) {
+      throw new Error("Ungrounded numbers detected.");
+    }
+
+    return {
+      text: clean,
+      source: "ai",
+      model,
+      generatedAt: new Date().toISOString()
+    };
+  };
+
+  return { getConfig, setConfig, clearConfig, generate };
+})();
+
+window.EconEkoAIClient = EconEkoAIClient;

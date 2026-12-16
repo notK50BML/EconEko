@@ -2,19 +2,24 @@
 /* ==========================================================================
    EconEko — AI summaries
    Generates a short plain-language summary for Singapore, the U.S. and the
-   combined dashboard. Uses any OpenAI-compatible endpoint (OpenRouter by
-   default). If no key/model is configured — or the model returns a number
-   that is not in the data — it falls back to a deterministic template.
+   combined dashboard. Uses any OpenAI-compatible chat-completions endpoint
+   (OpenRouter, NVIDIA NIM, DeepSeek, Groq, OpenAI, Gemini-compatible, etc.).
+   If no key/model is configured — or the model returns a number that is not
+   in the data — it falls back to a deterministic template.
 
    Usage:
      node scripts/ai-summary.mjs [--force]
 
    Environment:
-     OPENROUTER_API_KEY / AI_API_KEY   API key (required for AI summaries)
-     AI_BASE_URL                       default https://openrouter.ai/api/v1
-     AI_MODEL                          e.g. meta-llama/llama-3.3-70b-instruct:free
+     AI_API_KEY / OPENROUTER_API_KEY   API key (required for AI summaries)
+     AI_BASE_URL                       base URL of the provider, e.g.
+                                       https://openrouter.ai/api/v1
+                                       https://integrate.api.nvidia.com/v1
+                                       https://api.deepseek.com/v1
+                                       https://api.openai.com/v1
+                                       https://generativelanguage.googleapis.com/v1beta/openai/
+     AI_MODEL                          model ID for that provider
      AI_MODEL_FALLBACKS                comma-separated fallback model IDs
-     SITE_URL                          used for OpenRouter attribution headers
    ========================================================================== */
 
 import fs from "node:fs/promises";
@@ -276,9 +281,7 @@ async function callModel(messages, model) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${API_KEY}`,
-          "HTTP-Referer": process.env.SITE_URL || "https://github.com/econeko",
-          "X-Title": "EconEko"
+          Authorization: `Bearer ${API_KEY}`
         },
         body: JSON.stringify({
           model,
