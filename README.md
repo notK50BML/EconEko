@@ -1,13 +1,17 @@
 # EconEko
 
+**Live site:** https://notk50bml.github.io/EconEko/  
+**FedSpeak intelligence:** https://notk50bml.github.io/EconEko/fedspeak.html
+
 An easy-to-read dashboard for the latest Singapore and U.S. economic data.
 
 EconEko pulls figures from **METI** (Economic Survey of Singapore), **SingStat**
 (Table Builder), **data.gov.sg** and **FRED** (Federal Reserve Bank of St. Louis),
 normalises them into one snapshot, and renders them as colour-coded cards, tables
-and charts. Plain-language summaries are generated with a free OpenRouter model
-(with a deterministic template fallback), and subscribers can receive automated
-email updates through MailerLite.
+and charts. Plain-language summaries can use any OpenAI-compatible model (with a
+deterministic template fallback), evidence-grounded analysis links back to
+official releases, and subscribers can receive automated email updates through
+MailerLite.
 
 The site itself is plain HTML, CSS and JavaScript — no build step. A scheduled
 GitHub Actions workflow keeps `data/live.json` fresh every six hours.
