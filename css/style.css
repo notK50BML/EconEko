@@ -1482,3 +1482,269 @@ html.dark .summary-foot { border-top-color: var(--border-soft); color: var(--mut
   .analysis-documents { margin-right: 1.25rem; margin-left: 1.25rem; }
   .analysis-footer { padding-right: 1.25rem; padding-left: 1.25rem; }
 }
+
+/* ==========================================================================
+   Professional research interface and FedSpeak
+   ========================================================================== */
+:root {
+  --primary: #155e75;
+  --primary-dark: #0f3d4d;
+  --accent: #b7892e;
+  --navy: #102a43;
+  --gold: #d9b968;
+  --hawk: #b42318;
+  --dove: #175cd3;
+  --bg: #f5f7fa;
+  --radius: 12px;
+  --font-sans: Inter, "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body { letter-spacing: -0.006em; }
+.icon-svg {
+  width: 1.2em;
+  height: 1.2em;
+  display: inline-block;
+  flex: none;
+  vertical-align: -0.2em;
+}
+.icon-inline { width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
+.section-glyph { width: 26px; height: 26px; color: var(--primary); }
+.section-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.section-compact { padding: 2.5rem 0; }
+.section-header p { color: var(--text-secondary); font-size: 0.92rem; }
+.muted { color: var(--muted); }
+
+.site-header { background: rgba(255,255,255,0.94); }
+html.dark .site-header { background: rgba(15,23,42,0.94); }
+.header-inner { height: 68px; }
+.logo .mark { background: var(--navy); color: var(--gold); border-radius: 7px; }
+.nav { gap: 0.2rem; }
+.nav a { padding: 0.48rem 0.8rem; font-size: 0.9rem; }
+.nav a.active { background: var(--navy); color: #fff; }
+.nav a.active:hover { background: var(--primary-dark); }
+.theme-toggle { margin-left: 0.6rem; padding: 0.5rem 0.65rem; }
+
+.hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(21,94,117,0.38), transparent 38%),
+    linear-gradient(125deg, #0b2033 0%, #102a43 58%, #123d50 100%);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+.hero h1 { color: #fff; letter-spacing: -0.04em; }
+.hero p.lead { color: #cbd5e1; }
+.hero .btn-primary { background: var(--gold); color: var(--navy); }
+.hero .btn-primary:hover { background: #e6c979; }
+.hero .btn-outline { color: #e2e8f0; border-color: rgba(255,255,255,0.25); }
+.hero .btn-outline:hover { color: #fff; border-color: var(--gold); }
+.hero .stat-pill { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); box-shadow: none; }
+.hero .stat-pill .num { color: var(--gold); }
+.hero .stat-pill .label { color: #cbd5e1; }
+.hero .stat-pill .tag { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+
+.section-icon {
+  width: auto;
+  height: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+.flag-svg {
+  display: block;
+  width: 38px;
+  height: 26px;
+  object-fit: cover;
+  border: 1px solid rgba(15,23,42,0.12);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.12);
+}
+.section-header h2 { font-size: 1.45rem; letter-spacing: -0.025em; }
+
+.card,
+.card.gdp,
+.card.inflation,
+.card.labour,
+.card.trade,
+.card.rates,
+.card.general {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top-width: 3px;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(15,23,42,0.035);
+}
+.card::before { display: none; }
+.card.gdp { border-top-color: var(--primary); }
+.card.inflation { border-top-color: #b54708; }
+.card.labour { border-top-color: #6941c6; }
+.card.trade { border-top-color: #067647; }
+.card.rates { border-top-color: #b42318; }
+.card.general { border-top-color: #64748b; }
+.card-value { font-size: 1.8rem; letter-spacing: -0.035em; }
+.card-kicker { font-size: 0.82rem; }
+.card-source { font-size: 0.68rem; }
+.trend-glyph { width: 1.15em; height: 1.15em; }
+.trend-legend { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
+
+.region-card,
+.chart-wrap,
+.summary-card,
+.analysis-card,
+.method-panel {
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+}
+.region-badge { border-radius: 6px; }
+.summary-icon,
+.email-signup-icon { display: inline-flex; color: var(--primary); }
+.analysis-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); }
+.analysis-tab,
+.analysis-export { border-radius: 7px; }
+.analysis-export { display: inline-flex; align-items: center; gap: 0.3rem; }
+
+/* FedSpeak */
+.fedspeak-hero {
+  padding: 3.5rem 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(217,185,104,0.13), transparent 35%),
+    linear-gradient(120deg, #0b2033, #102a43 60%, #123d50);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.fedspeak-hero-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; }
+.fedspeak-hero h1 { margin: 0.4rem 0 1rem; color: #fff; font-size: 2.65rem; letter-spacing: -0.045em; }
+.fedspeak-hero p { max-width: 760px; margin: 0; color: #cbd5e1; font-size: 1.06rem; line-height: 1.75; }
+.hero-kicker { display: flex; align-items: center; gap: 0.45rem; color: var(--gold); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
+.fedspeak-hero-mark { width: 96px; height: 96px; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.18)); }
+
+.committee-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem 2rem;
+  padding: 1.75rem;
+  color: #fff;
+  background: var(--navy);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(15,23,42,0.12);
+}
+.committee-copy h2 { margin: 0.2rem 0 0.6rem; color: #fff; font-size: 1.8rem; }
+.committee-copy p { margin: 0; color: #cbd5e1; }
+.committee-copy .section-kicker { color: var(--gold); }
+.committee-score { text-align: right; }
+.committee-score span { display: block; color: var(--gold); font-size: 3rem; font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
+.committee-score small { color: #94a3b8; }
+.committee-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; color: #94a3b8; font-size: 0.75rem; }
+.stance-spectrum { grid-column: 1 / -1; }
+.spectrum-labels { display: flex; justify-content: space-between; margin-bottom: 0.4rem; color: #94a3b8; font-size: 0.72rem; }
+.spectrum-track { position: relative; height: 8px; border-radius: 99px; background: linear-gradient(90deg, #2e6fbd, #64748b 50%, #c34a36); }
+.spectrum-midpoint { position: absolute; left: 50%; top: -3px; width: 1px; height: 14px; background: rgba(255,255,255,0.5); }
+.spectrum-marker { position: absolute; top: 50%; width: 16px; height: 16px; background: #fff; border: 3px solid var(--gold); border-radius: 50%; transform: translate(-50%,-50%); }
+
+.scorecard-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.scorecard-table { min-width: 950px; }
+.scorecard-table th { padding: 0.85rem 1rem; background: var(--border-soft); }
+.scorecard-table td { padding: 0.85rem 1rem; vertical-align: middle; }
+.member-identity { display: flex; align-items: center; gap: 0.75rem; min-width: 230px; }
+.member-photo { width: 42px; height: 52px; object-fit: cover; object-position: top; border-radius: 6px; background: var(--navy); }
+.member-identity strong { display: block; font-size: 0.9rem; }
+.member-identity span { display: block; color: var(--muted); font-size: 0.72rem; }
+.member-score { display: flex; align-items: baseline; gap: 0.45rem; white-space: nowrap; }
+.member-score strong { font-size: 1.05rem; }
+.member-score span { font-size: 0.75rem; }
+.hawk { color: var(--hawk); }
+.dove { color: var(--dove); }
+.balanced { color: var(--text-secondary); }
+.relative-score { font-weight: 700; }
+.sparkline { width: 100px; height: 26px; }
+.spark-baseline { stroke: var(--border); stroke-width: 0.7; stroke-dasharray: 2 2; }
+.spark-line { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.latest-document { max-width: 340px; font-size: 0.8rem; }
+.latest-document span { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.72rem; }
+.no-evidence { color: var(--muted); font-size: 0.76rem; font-weight: 500; }
+
+.fedspeak-filters { display: grid; grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(140px, 1fr)); gap: 0.65rem; margin-bottom: 0.6rem; }
+.fedspeak-filters input,
+.fedspeak-filters select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.fedspeak-filters input:focus,
+.fedspeak-filters select:focus { outline: 2px solid rgba(21,94,117,0.18); border-color: var(--primary); }
+.fedspeak-result-count { margin: 0.75rem 0; color: var(--muted); font-size: 0.78rem; }
+.fedspeak-documents { display: grid; gap: 0.75rem; }
+.document-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.document-main { min-width: 0; }
+.document-meta { display: flex; align-items: center; gap: 0.65rem; color: var(--muted); font-size: 0.72rem; }
+.document-type { padding: 0.18rem 0.45rem; color: var(--primary); background: var(--border-soft); border-radius: 4px; font-weight: 700; }
+.document-card h3 { margin: 0.55rem 0 0.35rem; font-size: 1rem; line-height: 1.45; }
+.document-speaker { margin: 0; color: var(--text); font-size: 0.86rem; font-weight: 650; }
+.document-venue { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.76rem; }
+.document-rationale { margin: 0.65rem 0 0; color: var(--text-secondary); font-size: 0.8rem; }
+.document-score { min-width: 115px; padding-left: 1rem; text-align: right; }
+.document-score strong { display: block; font-size: 1.35rem; }
+.document-score span { display: block; font-size: 0.72rem; }
+.document-evidence { margin-top: 0.75rem; font-size: 0.8rem; }
+.document-evidence summary { color: var(--primary); font-weight: 700; cursor: pointer; }
+.document-evidence blockquote { margin: 0.75rem 0 0; padding: 0.75rem 0.9rem; color: var(--text-secondary); background: var(--border-soft); border-left: 3px solid var(--primary); }
+.document-evidence blockquote span { display: block; margin-bottom: 0.3rem; color: var(--muted); font-size: 0.7rem; }
+
+.method-panel { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); }
+.method-panel h2 { display: flex; align-items: center; gap: 0.5rem; font-size: 1.3rem; }
+.method-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.method-grid h3 { margin: 0 0 0.3rem; font-size: 0.9rem; }
+.method-grid p { margin: 0; color: var(--text-secondary); font-size: 0.85rem; }
+
+html.dark .card,
+html.dark .region-card,
+html.dark .chart-wrap,
+html.dark .summary-card,
+html.dark .analysis-card,
+html.dark .method-panel { box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+html.dark .hero { background: linear-gradient(125deg, #080f1a, #0f172a 60%, #102a43); }
+html.dark .member-score.hawk,
+html.dark .document-score.hawk { color: #fda29b; }
+html.dark .member-score.dove,
+html.dark .document-score.dove { color: #84adff; }
+
+@media (max-width: 900px) {
+  .fedspeak-filters { grid-template-columns: 1fr 1fr; }
+  .method-grid { grid-template-columns: 1fr; }
+  .header-inner { height: auto; min-height: 68px; flex-wrap: wrap; padding-top: 0.6rem; padding-bottom: 0.6rem; }
+  .nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 0.2rem; }
+}
+@media (max-width: 650px) {
+  .fedspeak-hero { padding: 2.5rem 0; }
+  .fedspeak-hero h1 { font-size: 2rem; }
+  .fedspeak-hero-mark { width: 64px; height: 64px; }
+  .committee-card { grid-template-columns: 1fr; padding: 1.25rem; }
+  .committee-score { text-align: left; }
+  .document-card { flex-direction: column; }
+  .document-score { padding-left: 0; text-align: left; }
+  .fedspeak-filters { grid-template-columns: 1fr; }
+  .analysis-explorer-toolbar { flex-direction: column; }
+  .analysis-export { margin-left: 0; }
+}

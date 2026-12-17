@@ -21,11 +21,12 @@
         <a href="index.html">Dashboard</a>
         <a href="singapore.html">Singapore</a>
         <a href="us.html">United States</a>
+        <a href="fedspeak.html">FedSpeak</a>
         <a href="sources.html" class="active">Sources</a>
         <a href="about.html">About</a>
       </nav>
       <button class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
-        <span class="theme-icon">🌙</span>
+        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
       </button>
     </div>
   </header>
@@ -44,7 +45,7 @@
             METI — Economic Survey of Singapore
           </h4>
           <p>Ministry of Energy, Trade and Industry (Singapore). Publishes the Economic Survey of Singapore and Key Economic Indicators covering national accounts, the labour market, industrial production, retail sales, CPI and merchandise trade.</p>
-          <a href="https://www.meti.gov.sg/resources/economic-survey-of-singapore/" target="_blank" rel="noopener">Visit METI →</a>
+          <a href="https://www.meti.gov.sg/resources/economic-survey-of-singapore/" target="_blank" rel="noopener">Visit METI <svg class="icon-svg icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
         </div>
 
         <div class="source-card">
@@ -53,7 +54,7 @@
             SingStat — Singapore Department of Statistics
           </h4>
           <p>Official statistics on the Singapore economy: CPI, national accounts, labour, employment, wages, productivity, industrial production, retail sales and trade.</p>
-          <a href="https://www.singstat.gov.sg/infographics/singapore-economy" target="_blank" rel="noopener">Visit SingStat →</a>
+          <a href="https://www.singstat.gov.sg/infographics/singapore-economy" target="_blank" rel="noopener">Visit SingStat <svg class="icon-svg icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
         </div>
 
         <div class="source-card">
@@ -62,7 +63,7 @@
             FRED — Federal Reserve Bank of St. Louis (U.S.)
           </h4>
           <p>U.S. economic data since 1991: GDP, CPI, PCE, unemployment, nonfarm payrolls, federal funds rate and tens of thousands of other series. EconEko uses the FRED API where a key is configured.</p>
-          <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">Visit FRED →</a>
+          <a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">Visit FRED <svg class="icon-svg icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
         </div>
 
         <div class="source-card">
@@ -71,12 +72,12 @@
             data.gov.sg — Singapore open data
           </h4>
           <p>Singapore’s open data portal with 4,500+ datasets from 70+ government agencies, including economy, trade and business statistics available via API.</p>
-          <a href="https://data.gov.sg/" target="_blank" rel="noopener">Visit data.gov.sg →</a>
+          <a href="https://data.gov.sg/" target="_blank" rel="noopener">Visit data.gov.sg <svg class="icon-svg icon-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#external"></use></svg></a>
         </div>
       </div>
 
       <div class="section-header" style="margin-top:3rem;">
-        <h2><span class="section-icon">📖</span>Methods</h2>
+        <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#book"></use></svg>Methods</h2>
       </div>
 
       <div style="display:grid;gap:1.5rem;">
@@ -85,7 +86,7 @@
           <ul style="margin:0.5rem 0 0;padding-left:1.25rem;color:var(--text-secondary);">
             <li>Each indicator shows the latest published value, period, and change versus the previous period.</li>
             <li>“pp” = percentage points (e.g., unemployment moving from 1.9% to 2.0% is +0.1 pp).</li>
-            <li>Trend arrows: ▲ up, ▼ down, ▸ flat/neutral.</li>
+            <li class="trend-legend">Trend indicators: <svg class="icon-svg trend-glyph" viewBox="0 0 24 24" aria-label="Up"><use href="assets/icons.svg#trend-up"></use></svg> up, <svg class="icon-svg trend-glyph" viewBox="0 0 24 24" aria-label="Down"><use href="assets/icons.svg#trend-down"></use></svg> down, <svg class="icon-svg trend-glyph" viewBox="0 0 24 24" aria-label="Flat"><use href="assets/icons.svg#trend-neutral"></use></svg> flat/neutral.</li>
             <li>Figures reflect the latest release at time of publishing and may be revised by source agencies.</li>
           </ul>
         </div>
@@ -133,6 +134,12 @@ window.EconEkoConfig = {
         </div>
 
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
+          <h3 style="margin-top:0;font-size:1.1rem;">FedSpeak methodology</h3>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">The <a href="fedspeak.html">FedSpeak intelligence page</a> uses official Federal Reserve Board speeches and FOMC statements. A fixed <code>rules-v1</code> rubric scores directional policy phrases from −3 (strongly dovish) to +3 (strongly hawkish), normalizes them by macro-relevant sentence count, excludes negations, and stores supporting excerpts.</p>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">Non-policy documents are not scored. Missing regional-bank evidence is labelled “No recent rated communication,” never treated as neutral. Scores describe a document’s language, not a policymaker’s permanent views or a prediction of future decisions.</p>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
           <h3 style="margin-top:0;font-size:1.1rem;">Attribution &amp; disclaimer</h3>
           <p style="margin:0.5rem 0 0;color:var(--text-secondary);font-size:0.9rem;">EconEko is not affiliated with METI, SingStat, the Federal Reserve Bank of St. Louis, or data.gov.sg. All trademarks belong to their respective owners. Data is for informational purposes only and is not financial advice.</p>
         </div>
@@ -156,6 +163,7 @@ window.EconEkoConfig = {
   <script src="config.js"></script>
   <script src="data/sample-data.js"></script>
   <script src="js/data-fetchers.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/theme.js"></script>
   <script>

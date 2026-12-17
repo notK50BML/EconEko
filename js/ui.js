@@ -6,11 +6,8 @@
 
 const EconEkoUI = (() => {
   const trendIcon = (t) => {
-    switch (t) {
-      case "up": return '<span class="icon">&#9650;</span>';
-      case "down": return '<span class="icon">&#9660;</span>';
-      default: return '<span class="icon">&#9658;</span>';
-    }
+    const name = t === "up" ? "trend-up" : t === "down" ? "trend-down" : "trend-neutral";
+    return EconEkoIcons.svg(name, "icon-svg trend-glyph");
   };
 
   const changeClass = (t) => (t === "up" ? "up" : t === "down" ? "down" : "neutral");
@@ -241,7 +238,7 @@ const EconEkoUI = (() => {
     el.innerHTML = `
       <div class="summary-card">
         <div class="summary-head">
-          <span class="summary-icon">✨</span>
+          <span class="summary-icon">${EconEkoIcons.svg("sparkles")}</span>
           <h3>${title}</h3>
         </div>
         <div class="summary-body" id="summary-text">Loading summary…</div>

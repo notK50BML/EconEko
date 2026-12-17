@@ -212,7 +212,7 @@
             summaryEl.innerHTML = `
               <div class="summary-card">
                 <div class="summary-head">
-                  <span class="summary-icon">✨</span>
+                  <span class="summary-icon">${EconEkoIcons.svg("sparkles")}</span>
                   <h3>${
                     region === "singapore"
                       ? "What the numbers mean — Singapore"

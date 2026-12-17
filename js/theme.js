@@ -47,14 +47,14 @@ const EconEkoTheme = (() => {
 
     const btn = document.getElementById("theme-toggle");
     if (btn) {
-      const icon = btn.querySelector(".theme-icon");
+      const use = btn.querySelector(".theme-icon use");
       const updateIcon = () => {
-        icon.textContent = html.classList.contains("dark") ? "☀️" : "🌙";
+        use.setAttribute("href", `assets/icons.svg#${html.classList.contains("dark") ? "sun" : "moon"}`);
       };
       updateIcon();
       btn.addEventListener("click", () => {
-        const nowDark = toggle();
-        icon.textContent = nowDark ? "☀️" : "🌙";
+        toggle();
+        updateIcon();
       });
     }
   };

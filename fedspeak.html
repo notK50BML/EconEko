@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FedSpeak intelligence | EconEko</title>
+  <meta name="description" content="Evidence-linked hawk/dove analysis of Federal Reserve communications, with FOMC member scorecards and an official speech library." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="fedspeak-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="mark">E</div>
+        <span>Econ<span style="color:var(--primary)">Eko</span></span>
+      </a>
+      <div class="nav-spacer"></div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Dashboard</a>
+        <a href="singapore.html">Singapore</a>
+        <a href="us.html">United States</a>
+        <a href="fedspeak.html" class="active">FedSpeak</a>
+        <a href="sources.html">Sources</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
+        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="fedspeak-hero">
+    <div class="container fedspeak-hero-grid">
+      <div>
+        <div class="hero-kicker"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#landmark"></use></svg> Central bank research</div>
+        <h1>FedSpeak intelligence</h1>
+        <p>Track the Federal Reserve’s policy language through official speeches and FOMC statements. Every hawk/dove score is reproducible, dated, and linked to the exact supporting text.</p>
+      </div>
+      <img class="fedspeak-hero-mark" src="assets/fed-mark.svg" alt="Federal Reserve research marker">
+    </div>
+  </section>
+
+  <main>
+    <section class="section section-compact">
+      <div class="container">
+        <div id="fedspeak-overview" class="fedspeak-overview" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Committee monitor</span>
+            <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#chart-bar"></use></svg>FOMC scorecard</h2>
+            <p>Recent communication weighted toward the latest releases. “Relative” compares each member with the current committee average.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" id="fedspeak-export" type="button">
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>Download data
+          </button>
+        </div>
+        <div id="fedspeak-members"></div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Official record</span>
+            <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#book"></use></svg>Speech and statement library</h2>
+            <p>Open the evidence panel on any document to inspect the language behind its score.</p>
+          </div>
+        </div>
+        <div class="fedspeak-filters" id="fedspeak-filters">
+          <label class="filter-search"><span class="sr-only">Search documents</span><input id="fedspeak-search" type="search" placeholder="Search title, speaker, venue, or evidence"></label>
+          <label><span class="sr-only">Member</span><select id="fedspeak-member"><option value="">All speakers</option></select></label>
+          <label><span class="sr-only">Document type</span><select id="fedspeak-type"><option value="">All document types</option><option value="Speech">Speeches</option><option value="FOMC statement">FOMC statements</option></select></label>
+          <label><span class="sr-only">Policy stance</span><select id="fedspeak-stance"><option value="">All stances</option><option value="hawk">Hawkish</option><option value="balanced">Balanced</option><option value="dove">Dovish</option><option value="unscored">Not policy-scored</option></select></label>
+        </div>
+        <div class="fedspeak-result-count" id="fedspeak-result-count"></div>
+        <div id="fedspeak-documents" class="fedspeak-documents"></div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="method-panel">
+          <span class="section-kicker">Method and limitations</span>
+          <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#clipboard"></use></svg>How the scores work</h2>
+          <div id="fedspeak-method"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><div class="mark">E</div><span>Econ<span style="color:var(--primary)">Eko</span></span></a>
+        <p>FedSpeak analysis built from the public Federal Reserve record. Textual indicators only; not investment advice.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Official sources</h4>
+        <ul>
+          <li><a href="https://www.federalreserve.gov/newsevents/speeches.htm" target="_blank" rel="noopener">Federal Reserve speeches</a></li>
+          <li><a href="https://www.federalreserve.gov/monetarypolicy/fomc.htm" target="_blank" rel="noopener">FOMC membership and statements</a></li>
+        </ul>
+      </div>
+      <div class="footer-disclaimer">Scores describe language in a specific document, not a policymaker’s permanent views or a prediction of future decisions. EconEko is not affiliated with the Federal Reserve.</div>
+    </div>
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/fedspeak.js"></script>
+</body>
+</html>

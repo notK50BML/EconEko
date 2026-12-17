@@ -130,7 +130,7 @@ const EconEkoEmail = (() => {
     el.innerHTML = `
       <div class="email-signup-card">
         <div class="email-signup-head">
-          <span class="email-signup-icon">📧</span>
+          <span class="email-signup-icon">${EconEkoIcons.svg("mail")}</span>
           <h3>Get economic updates by email</h3>
         </div>
         <p class="email-signup-desc">Free summaries of Singapore and U.S. economic data, written from the latest official figures. Choose how often you want them.</p>

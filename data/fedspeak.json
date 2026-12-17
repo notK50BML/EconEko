@@ -1,0 +1,1532 @@
+{
+  "generatedAt": "2026-12-17T11:50:39.171Z",
+  "sourceCoverage": "Federal Reserve Board speeches and FOMC statements. Regional-bank communications are included only when present in these indexes.",
+  "rubric": {
+    "version": "rules-v1",
+    "scale": "-3 strongly dovish to +3 strongly hawkish",
+    "method": "Directional policy phrases are counted once per document, weighted, normalized by macro-relevant sentence count, and clamped to the scale. Negated phrases are excluded. Non-policy documents are not scored.",
+    "limitation": "This is a reproducible textual indicator, not a forecast or an assessment of a policymaker's permanent views."
+  },
+  "committee": {
+    "score": 0.4,
+    "label": "Mildly hawkish",
+    "change": 0.03,
+    "documentsConsidered": 12
+  },
+  "members": [
+    {
+      "id": "warsh",
+      "name": "Kevin Warsh",
+      "shortName": "Warsh",
+      "role": "Chairman",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/warsh.htm",
+      "aliases": [
+        "kevin warsh"
+      ],
+      "boardProfile": true,
+      "documentCount": 1,
+      "latest": {
+        "id": "speech-warsh20261116a",
+        "type": "Speech",
+        "title": "Opening Remarks",
+        "speaker": "Chairman Kevin Warsh",
+        "role": "Chairman",
+        "venue": "At the Productivity and Jobs Task Force Conference, hosted by the Federal Reserve Board and the Federal Reserve Bank of San Francisco, San Francisco, California",
+        "date": "2026-11-16",
+        "url": "https://www.federalreserve.gov/newsevents/speech/warsh20261116a.htm",
+        "relevant": true,
+        "score": 0,
+        "label": "Balanced",
+        "macroSentences": 14,
+        "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+        "evidence": [],
+        "rubricVersion": "rules-v1",
+        "textHash": "6bc206c2a074a52958763a626eb31dac8bce7f553cfa59131e48cec84a2b8c72",
+        "fetchedAt": "2026-12-17T11:04:48.075Z",
+        "memberId": "warsh",
+        "reused": true
+      },
+      "averageScore": 0,
+      "label": "Balanced",
+      "relativeScore": -0.4,
+      "change": null,
+      "history": [
+        {
+          "date": "2026-11-16",
+          "score": 0
+        }
+      ],
+      "imageUrl": "assets/fedspeak/warsh.png"
+    },
+    {
+      "id": "williams",
+      "name": "John C. Williams",
+      "shortName": "Williams",
+      "role": "Vice Chair",
+      "bank": "New York Fed",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/federal-reserve-system-new-york.htm",
+      "aliases": [
+        "john c. williams",
+        "john williams"
+      ],
+      "documentCount": 0,
+      "latest": null,
+      "averageScore": null,
+      "label": "No recent rated communication",
+      "relativeScore": null,
+      "change": null,
+      "history": [],
+      "imageUrl": "assets/fed-mark.svg"
+    },
+    {
+      "id": "barr",
+      "name": "Michael S. Barr",
+      "shortName": "Barr",
+      "role": "Governor",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/barr.htm",
+      "aliases": [
+        "michael s. barr",
+        "michael barr"
+      ],
+      "boardProfile": true,
+      "documentCount": 4,
+      "latest": {
+        "id": "speech-barr20261118a",
+        "type": "Speech",
+        "title": "Investing in America’s Underserved Communities",
+        "speaker": "Governor Michael S. Barr",
+        "role": "Governor Michael",
+        "venue": "At Making Missing Markets: Catalyzing Capital and Igniting Innovation, Federal Reserve Bank of New York, New York, New York",
+        "date": "2026-11-18",
+        "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
+        "relevant": true,
+        "score": 0.88,
+        "label": "Moderately hawkish",
+        "macroSentences": 12,
+        "rationale": "3 hawkish and 0 dovish policy signals across 12 macro-relevant sentences.",
+        "evidence": [
+          {
+            "phrase": "inflation is too high",
+            "weight": 1.1,
+            "excerpt": "But inflation is too high, making it hard for American families to make ends meet."
+          },
+          {
+            "phrase": "robust",
+            "weight": 0.25,
+            "excerpt": "Overall, the economy is strong, with low unemployment, solid consumer spending, and robust business investment."
+          },
+          {
+            "phrase": "resilient",
+            "weight": 0.25,
+            "excerpt": "When hard times hit resilient communities, people can weather the storm and bounce back in part because they believe that they and their communities will bounce back—that jobs and opportunities will return."
+          }
+        ],
+        "rubricVersion": "rules-v1",
+        "textHash": "b449b006c84b6bbc1163fb0cc5c9283e9217e0a659679077686ac66bacc3d4be",
+        "fetchedAt": "2026-12-17T11:04:47.778Z",
+        "memberId": "barr",
+        "reused": true
+      },
+      "averageScore": 0.35,
+      "label": "Mildly hawkish",
+      "relativeScore": -0.05,
+      "change": null,
+      "history": [
+        {
+          "date": "2026-09-29",
+          "score": 0.61
+        },
+        {
+          "date": "2026-11-12",
+          "score": 0
+        },
+        {
+          "date": "2026-11-16",
+          "score": 0
+        },
+        {
+          "date": "2026-11-18",
+          "score": 0.88
+        }
+      ],
+      "imageUrl": "assets/fedspeak/barr.png"
+    },
+    {
+      "id": "bowman",
+      "name": "Michelle W. Bowman",
+      "shortName": "Bowman",
+      "role": "Vice Chair for Supervision",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/bowman.htm",
+      "aliases": [
+        "michelle w. bowman",
+        "michelle bowman"
+      ],
+      "boardProfile": true,
+      "documentCount": 7,
+      "latest": {
+        "id": "speech-bowman20261216a",
+        "type": "Speech",
+        "title": "Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
+        "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+        "role": "Vice Chair for Supervision Michelle",
+        "venue": "At \"Balancing Innovation with Ideals and Integrity: Evolution and Revolution with Lessons from Legacies\" Yale CEO Summit hosted by the Chief Executive Leadership Institute, Yale School of Management, New York, New York",
+        "date": "2026-12-16",
+        "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+        "relevant": true,
+        "score": 0.85,
+        "label": "Moderately hawkish",
+        "macroSentences": 68,
+        "rationale": "5 hawkish and 0 dovish policy signals across 68 macro-relevant sentences.",
+        "evidence": [
+          {
+            "phrase": "raise the target range",
+            "weight": 1.2,
+            "excerpt": "Update on the Most Recent FOMC Meeting Beginning with the decision at last week's FOMC meeting, the Committee voted to raise the target range for the federal funds rate by 1/4 percentage point, bringing it to 4 to 4-1/4 percent, which I supported."
+          },
+          {
+            "phrase": "inflation remains elevated",
+            "weight": 1,
+            "excerpt": "As I mentioned at the outset of my remarks, the labor market has improved since last year, but inflation remains elevated and more persistent than I expected."
+          },
+          {
+            "phrase": "upside risks to inflation",
+            "weight": 0.9,
+            "excerpt": "On risks to the outlook, with an improved labor market since last year, I am more focused on upside risks to inflation."
+          },
+          {
+            "phrase": "price stability",
+            "weight": 0.35,
+            "excerpt": "But I am also watching developments on energy prices and super intelligence—which I will refer to as SI—and how each will influence the risks to achieving the Federal Reserve's maximum employment and price stability mandates."
+          },
+          {
+            "phrase": "robust",
+            "weight": 0.25,
+            "excerpt": "economic growth has strengthened this year, driven by robust investment demand, largely related to SI, and solid consumer spending."
+          }
+        ],
+        "rubricVersion": "rules-v1",
+        "textHash": "f120f61c762f43d98f4fc8cf3e5d91f0d28e5801bc1a7651d237906833699128",
+        "fetchedAt": "2026-12-17T11:04:47.433Z",
+        "memberId": "bowman",
+        "reused": true
+      },
+      "averageScore": 0.24,
+      "label": "Balanced",
+      "relativeScore": -0.16,
+      "change": 0.1,
+      "history": [
+        {
+          "date": "2026-10-01",
+          "score": 0.3
+        },
+        {
+          "date": "2026-10-06",
+          "score": 0
+        },
+        {
+          "date": "2026-10-14",
+          "score": 0
+        },
+        {
+          "date": "2026-11-10",
+          "score": 0
+        },
+        {
+          "date": "2026-11-25",
+          "score": 0
+        },
+        {
+          "date": "2026-12-15",
+          "score": 0
+        },
+        {
+          "date": "2026-12-16",
+          "score": 0.85
+        }
+      ],
+      "imageUrl": "assets/fedspeak/bowman.png"
+    },
+    {
+      "id": "cook",
+      "name": "Lisa D. Cook",
+      "shortName": "Cook",
+      "role": "Governor",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/cook.htm",
+      "aliases": [
+        "lisa d. cook",
+        "lisa cook"
+      ],
+      "boardProfile": true,
+      "documentCount": 4,
+      "latest": {
+        "id": "speech-cook20261211a",
+        "type": "Speech",
+        "title": "Continuous Improvement in Financial Stability Analysis",
+        "speaker": "Governor Lisa D. Cook",
+        "role": "Governor Lisa",
+        "venue": "At the New York Association for Business Economics, New York, New York",
+        "date": "2026-12-11",
+        "url": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+        "relevant": true,
+        "score": 0,
+        "label": "Balanced",
+        "macroSentences": 8,
+        "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+        "evidence": [],
+        "rubricVersion": "rules-v1",
+        "textHash": "e93fa49f5973a76eb9b986e18b6ee61971c18a2458b7eea53bb35db31cc34dee",
+        "fetchedAt": "2026-12-17T11:04:47.444Z",
+        "memberId": "cook",
+        "reused": true
+      },
+      "averageScore": 0.09,
+      "label": "Balanced",
+      "relativeScore": -0.31,
+      "change": null,
+      "history": [
+        {
+          "date": "2026-09-28",
+          "score": 0.04
+        },
+        {
+          "date": "2026-09-30",
+          "score": 0
+        },
+        {
+          "date": "2026-11-20",
+          "score": 0.29
+        },
+        {
+          "date": "2026-12-11",
+          "score": 0
+        }
+      ],
+      "imageUrl": "assets/fedspeak/cook.png"
+    },
+    {
+      "id": "hammack",
+      "name": "Beth M. Hammack",
+      "shortName": "Hammack",
+      "role": "President",
+      "bank": "Cleveland Fed",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/federal-reserve-system-cleveland.htm",
+      "aliases": [
+        "beth m. hammack",
+        "beth hammack"
+      ],
+      "documentCount": 0,
+      "latest": null,
+      "averageScore": null,
+      "label": "No recent rated communication",
+      "relativeScore": null,
+      "change": null,
+      "history": [],
+      "imageUrl": "assets/fed-mark.svg"
+    },
+    {
+      "id": "jefferson",
+      "name": "Philip N. Jefferson",
+      "shortName": "Jefferson",
+      "role": "Vice Chair",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/jefferson.htm",
+      "aliases": [
+        "philip n. jefferson",
+        "philip jefferson"
+      ],
+      "boardProfile": true,
+      "documentCount": 3,
+      "latest": {
+        "id": "speech-jefferson20261119a",
+        "type": "Speech",
+        "title": "Monetary Policy amid Frequent and Complex Shocks",
+        "speaker": "Vice Chair Philip N. Jefferson",
+        "role": "Vice Chair Philip",
+        "venue": "At the International Monetary Fund and Central Bank of Brazil Conference “A Quarter Century of Inflation Targeting in Latin America: Progress, Challenges, and the Road Ahead,” Brasília, Brazil",
+        "date": "2026-11-19",
+        "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261119a.htm",
+        "relevant": true,
+        "score": -0.23,
+        "label": "Balanced",
+        "macroSentences": 21,
+        "rationale": "1 hawkish and 1 dovish policy signals across 21 macro-relevant sentences.",
+        "evidence": [
+          {
+            "phrase": "downside risks to employment",
+            "weight": -0.9,
+            "excerpt": "If price pressures are contained, it may be prudent to prioritize downside risks to employment."
+          },
+          {
+            "phrase": "price stability",
+            "weight": 0.35,
+            "excerpt": "economy, my goal is to restore price stability while maintaining a solid labor market."
+          }
+        ],
+        "rubricVersion": "rules-v1",
+        "textHash": "bdbbd69fddddc358458347a2913b183cbbece58b8cfe2339c647ed9dda4ae66a",
+        "fetchedAt": "2026-12-17T11:04:47.744Z",
+        "memberId": "jefferson",
+        "reused": true
+      },
+      "averageScore": 0.1,
+      "label": "Balanced",
+      "relativeScore": -0.3,
+      "change": null,
+      "history": [
+        {
+          "date": "2026-10-01",
+          "score": 0.76
+        },
+        {
+          "date": "2026-11-13",
+          "score": 0.15
+        },
+        {
+          "date": "2026-11-19",
+          "score": -0.23
+        }
+      ],
+      "imageUrl": "assets/fedspeak/jefferson.png"
+    },
+    {
+      "id": "kashkari",
+      "name": "Neel Kashkari",
+      "shortName": "Kashkari",
+      "role": "President",
+      "bank": "Minneapolis Fed",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/federal-reserve-system-minneapolis.htm",
+      "aliases": [
+        "neel kashkari"
+      ],
+      "documentCount": 0,
+      "latest": null,
+      "averageScore": null,
+      "label": "No recent rated communication",
+      "relativeScore": null,
+      "change": null,
+      "history": [],
+      "imageUrl": "assets/fed-mark.svg"
+    },
+    {
+      "id": "logan",
+      "name": "Lorie K. Logan",
+      "shortName": "Logan",
+      "role": "President",
+      "bank": "Dallas Fed",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/federal-reserve-system-dallas.htm",
+      "aliases": [
+        "lorie k. logan",
+        "lorie logan"
+      ],
+      "documentCount": 0,
+      "latest": null,
+      "averageScore": null,
+      "label": "No recent rated communication",
+      "relativeScore": null,
+      "change": null,
+      "history": [],
+      "imageUrl": "assets/fed-mark.svg"
+    },
+    {
+      "id": "paulson",
+      "name": "Anna Paulson",
+      "shortName": "Paulson",
+      "role": "President",
+      "bank": "Philadelphia Fed",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/federal-reserve-system-philadelphia.htm",
+      "aliases": [
+        "anna paulson"
+      ],
+      "documentCount": 0,
+      "latest": null,
+      "averageScore": null,
+      "label": "No recent rated communication",
+      "relativeScore": null,
+      "change": null,
+      "history": [],
+      "imageUrl": "assets/fed-mark.svg"
+    },
+    {
+      "id": "powell",
+      "name": "Jerome H. Powell",
+      "shortName": "Powell",
+      "role": "Governor",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/powell.htm",
+      "aliases": [
+        "jerome h. powell",
+        "jerome powell"
+      ],
+      "boardProfile": true,
+      "documentCount": 0,
+      "latest": null,
+      "averageScore": null,
+      "label": "No recent rated communication",
+      "relativeScore": null,
+      "change": null,
+      "history": [],
+      "imageUrl": "assets/fedspeak/powell.png"
+    },
+    {
+      "id": "waller",
+      "name": "Christopher J. Waller",
+      "shortName": "Waller",
+      "role": "Governor",
+      "bank": "Board of Governors",
+      "profileUrl": "https://www.federalreserve.gov/aboutthefed/bios/board/waller.htm",
+      "aliases": [
+        "christopher j. waller",
+        "christopher waller"
+      ],
+      "boardProfile": true,
+      "documentCount": 3,
+      "latest": {
+        "id": "speech-waller20261120a",
+        "type": "Speech",
+        "title": "Opening Remarks",
+        "speaker": "Governor Christopher J. Waller",
+        "role": "Governor Christopher",
+        "venue": "At the 2026 College Fed Challenge Finals, Board of Governors of the Federal Reserve System, Washington, D.C.",
+        "date": "2026-11-20",
+        "url": "https://www.federalreserve.gov/newsevents/speech/waller20261120a.htm",
+        "relevant": true,
+        "score": 0,
+        "label": "Balanced",
+        "macroSentences": 8,
+        "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+        "evidence": [],
+        "rubricVersion": "rules-v1",
+        "textHash": "f3c1d326c40efcdd3f66c8d821cd4b2bb923cf9a0c7bb7ccae22f572e82280ee",
+        "fetchedAt": "2026-12-17T11:04:47.746Z",
+        "memberId": "waller",
+        "reused": true
+      },
+      "averageScore": 0.21,
+      "label": "Balanced",
+      "relativeScore": -0.19,
+      "change": null,
+      "history": [
+        {
+          "date": "2026-10-08",
+          "score": 0.08
+        },
+        {
+          "date": "2026-11-10",
+          "score": 0.52
+        },
+        {
+          "date": "2026-11-20",
+          "score": 0
+        }
+      ],
+      "imageUrl": "assets/fedspeak/waller.png"
+    }
+  ],
+  "documents": [
+    {
+      "id": "speech-bowman20261216a",
+      "type": "Speech",
+      "title": "Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At \"Balancing Innovation with Ideals and Integrity: Evolution and Revolution with Lessons from Legacies\" Yale CEO Summit hosted by the Chief Executive Leadership Institute, Yale School of Management, New York, New York",
+      "date": "2026-12-16",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+      "relevant": true,
+      "score": 0.85,
+      "label": "Moderately hawkish",
+      "macroSentences": 68,
+      "rationale": "5 hawkish and 0 dovish policy signals across 68 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise the target range",
+          "weight": 1.2,
+          "excerpt": "Update on the Most Recent FOMC Meeting Beginning with the decision at last week's FOMC meeting, the Committee voted to raise the target range for the federal funds rate by 1/4 percentage point, bringing it to 4 to 4-1/4 percent, which I supported."
+        },
+        {
+          "phrase": "inflation remains elevated",
+          "weight": 1,
+          "excerpt": "As I mentioned at the outset of my remarks, the labor market has improved since last year, but inflation remains elevated and more persistent than I expected."
+        },
+        {
+          "phrase": "upside risks to inflation",
+          "weight": 0.9,
+          "excerpt": "On risks to the outlook, with an improved labor market since last year, I am more focused on upside risks to inflation."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "But I am also watching developments on energy prices and super intelligence—which I will refer to as SI—and how each will influence the risks to achieving the Federal Reserve's maximum employment and price stability mandates."
+        },
+        {
+          "phrase": "robust",
+          "weight": 0.25,
+          "excerpt": "economic growth has strengthened this year, driven by robust investment demand, largely related to SI, and solid consumer spending."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "f120f61c762f43d98f4fc8cf3e5d91f0d28e5801bc1a7651d237906833699128",
+      "fetchedAt": "2026-12-17T11:04:47.433Z",
+      "memberId": "bowman",
+      "reused": true
+    },
+    {
+      "id": "speech-bowman20261215a",
+      "type": "Speech",
+      "title": "Introductory Remarks",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the Financial Stability Board Virtual Outreach Event on the Consultation Report for Regulatory and Supervisory Modernisation (via pre-recorded video)",
+      "date": "2026-12-15",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 3,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "91dde75d650aca81d1442571806b3a346f5b3994d3e192772cb56619a3aacfae",
+      "fetchedAt": "2026-12-17T11:04:47.423Z",
+      "memberId": "bowman",
+      "reused": true
+    },
+    {
+      "id": "speech-cook20261211a",
+      "type": "Speech",
+      "title": "Continuous Improvement in Financial Stability Analysis",
+      "speaker": "Governor Lisa D. Cook",
+      "role": "Governor Lisa",
+      "venue": "At the New York Association for Business Economics, New York, New York",
+      "date": "2026-12-11",
+      "url": "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 8,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "e93fa49f5973a76eb9b986e18b6ee61971c18a2458b7eea53bb35db31cc34dee",
+      "fetchedAt": "2026-12-17T11:04:47.444Z",
+      "memberId": "cook",
+      "reused": true
+    },
+    {
+      "id": "fomc-20261209",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-12-09",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "relevant": true,
+      "score": 2.25,
+      "label": "Strongly hawkish",
+      "macroSentences": 6,
+      "rationale": "4 hawkish and 0 dovish policy signals across 6 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise the target range",
+          "weight": 1.2,
+          "excerpt": "EST Share --> --> --> --> --> --> The Federal Open Market Committee approved the following statement for release by a 12-0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate."
+        },
+        {
+          "phrase": "inflation remains elevated",
+          "weight": 1,
+          "excerpt": "Inflation remains elevated."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "The Committee will deliver price stability."
+        },
+        {
+          "phrase": "strong pace",
+          "weight": 0.35,
+          "excerpt": "Economic activity is expanding at a strong pace."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "acbdd2aca9747a7f16f9b17b5fa5a9ca6a993ad51f3ae608aeb27a36b1cece4b",
+      "fetchedAt": "2026-12-17T11:04:48.487Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "speech-bowman20261125a",
+      "type": "Speech",
+      "title": "Modernizing Banking Supervision: A Shared Agenda for the Americas",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the ASBA–BCBS–FSI High-Level Meeting for the Americas on Banking Supervision, Brasília, Brazil (via pre-recorded video)",
+      "date": "2026-11-25",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261125a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 5,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "ee75b5f2fb34ae20c427fc330be952b2ede1a187b20b8d63ea49cf1c01b328c7",
+      "fetchedAt": "2026-12-17T11:04:47.447Z",
+      "memberId": "bowman",
+      "reused": true
+    },
+    {
+      "id": "speech-cook20261120a",
+      "type": "Speech",
+      "title": "The U.S. Economy in Global Context",
+      "speaker": "Governor Lisa D. Cook",
+      "role": "Governor Lisa",
+      "venue": "At the XXIX Annual Conference of the Central Bank of Chile, Santiago, Chile",
+      "date": "2026-11-20",
+      "url": "https://www.federalreserve.gov/newsevents/speech/cook20261120a.htm",
+      "relevant": true,
+      "score": 0.29,
+      "label": "Mildly hawkish",
+      "macroSentences": 67,
+      "rationale": "4 hawkish and 2 dovish policy signals across 67 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise rates",
+          "weight": 1.2,
+          "excerpt": "I said then that I was prepared to raise rates if disinflation did not appear in a timely manner."
+        },
+        {
+          "phrase": "inflation is declining",
+          "weight": -0.6,
+          "excerpt": "has been steadily above 3 percent for much of this year, and, thus far, there is little evidence inflation is declining."
+        },
+        {
+          "phrase": "above our 2 percent goal",
+          "weight": 0.5,
+          "excerpt": "In a February speech, I discussed my frustration that inflation appeared to have stalled stubbornly above our 2 percent goal."
+        },
+        {
+          "phrase": "disinflation",
+          "weight": -0.45,
+          "excerpt": "I said then that I was prepared to raise rates if disinflation did not appear in a timely manner."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "As a member of the Federal Reserve Board of Governors, my mandate is domestic—to promote maximum employment and price stability in the United States."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "f50b00ebe55787a83bfd54f314db23e6848b0664362c420b608b95f0a7f12ad2",
+      "fetchedAt": "2026-12-17T11:04:47.770Z",
+      "memberId": "cook",
+      "reused": true
+    },
+    {
+      "id": "speech-waller20261120a",
+      "type": "Speech",
+      "title": "Opening Remarks",
+      "speaker": "Governor Christopher J. Waller",
+      "role": "Governor Christopher",
+      "venue": "At the 2026 College Fed Challenge Finals, Board of Governors of the Federal Reserve System, Washington, D.C.",
+      "date": "2026-11-20",
+      "url": "https://www.federalreserve.gov/newsevents/speech/waller20261120a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 8,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "f3c1d326c40efcdd3f66c8d821cd4b2bb923cf9a0c7bb7ccae22f572e82280ee",
+      "fetchedAt": "2026-12-17T11:04:47.746Z",
+      "memberId": "waller",
+      "reused": true
+    },
+    {
+      "id": "speech-jefferson20261119a",
+      "type": "Speech",
+      "title": "Monetary Policy amid Frequent and Complex Shocks",
+      "speaker": "Vice Chair Philip N. Jefferson",
+      "role": "Vice Chair Philip",
+      "venue": "At the International Monetary Fund and Central Bank of Brazil Conference “A Quarter Century of Inflation Targeting in Latin America: Progress, Challenges, and the Road Ahead,” Brasília, Brazil",
+      "date": "2026-11-19",
+      "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261119a.htm",
+      "relevant": true,
+      "score": -0.23,
+      "label": "Balanced",
+      "macroSentences": 21,
+      "rationale": "1 hawkish and 1 dovish policy signals across 21 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "downside risks to employment",
+          "weight": -0.9,
+          "excerpt": "If price pressures are contained, it may be prudent to prioritize downside risks to employment."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "economy, my goal is to restore price stability while maintaining a solid labor market."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "bdbbd69fddddc358458347a2913b183cbbece58b8cfe2339c647ed9dda4ae66a",
+      "fetchedAt": "2026-12-17T11:04:47.744Z",
+      "memberId": "jefferson",
+      "reused": true
+    },
+    {
+      "id": "speech-barr20261118a",
+      "type": "Speech",
+      "title": "Investing in America’s Underserved Communities",
+      "speaker": "Governor Michael S. Barr",
+      "role": "Governor Michael",
+      "venue": "At Making Missing Markets: Catalyzing Capital and Igniting Innovation, Federal Reserve Bank of New York, New York, New York",
+      "date": "2026-11-18",
+      "url": "https://www.federalreserve.gov/newsevents/speech/barr20261118a.htm",
+      "relevant": true,
+      "score": 0.88,
+      "label": "Moderately hawkish",
+      "macroSentences": 12,
+      "rationale": "3 hawkish and 0 dovish policy signals across 12 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "inflation is too high",
+          "weight": 1.1,
+          "excerpt": "But inflation is too high, making it hard for American families to make ends meet."
+        },
+        {
+          "phrase": "robust",
+          "weight": 0.25,
+          "excerpt": "Overall, the economy is strong, with low unemployment, solid consumer spending, and robust business investment."
+        },
+        {
+          "phrase": "resilient",
+          "weight": 0.25,
+          "excerpt": "When hard times hit resilient communities, people can weather the storm and bounce back in part because they believe that they and their communities will bounce back—that jobs and opportunities will return."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "b449b006c84b6bbc1163fb0cc5c9283e9217e0a659679077686ac66bacc3d4be",
+      "fetchedAt": "2026-12-17T11:04:47.778Z",
+      "memberId": "barr",
+      "reused": true
+    },
+    {
+      "id": "speech-waller20261117a",
+      "type": "Speech",
+      "title": "Considerations at the Intersection of Payments and Tokenized Markets",
+      "speaker": "Governor Christopher J. Waller",
+      "role": "Governor Christopher",
+      "venue": "At “Navigating the Future of Banking and Payments,” The Clearing House Annual Conference 2026, New York, New York",
+      "date": "2026-11-17",
+      "url": "https://www.federalreserve.gov/newsevents/speech/waller20261117a.htm",
+      "relevant": false,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 1,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "403faab90ba70c872c9e2a28c4fd5d4c47db281c1c979b0f4cb9b5df906eeca6",
+      "fetchedAt": "2026-12-17T11:04:48.078Z",
+      "memberId": "waller",
+      "reused": true
+    },
+    {
+      "id": "speech-warsh20261116a",
+      "type": "Speech",
+      "title": "Opening Remarks",
+      "speaker": "Chairman Kevin Warsh",
+      "role": "Chairman",
+      "venue": "At the Productivity and Jobs Task Force Conference, hosted by the Federal Reserve Board and the Federal Reserve Bank of San Francisco, San Francisco, California",
+      "date": "2026-11-16",
+      "url": "https://www.federalreserve.gov/newsevents/speech/warsh20261116a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 14,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "6bc206c2a074a52958763a626eb31dac8bce7f553cfa59131e48cec84a2b8c72",
+      "fetchedAt": "2026-12-17T11:04:48.075Z",
+      "memberId": "warsh",
+      "reused": true
+    },
+    {
+      "id": "speech-barr20261116a",
+      "type": "Speech",
+      "title": "Some Potential Financial Stability Implications of Artificial Intelligence",
+      "speaker": "Governor Michael S. Barr",
+      "role": "Governor Michael",
+      "venue": "At the Seventh Annual Association for Computing Machinery International Conference on Artificial Intelligence in Finance, Milan, Italy",
+      "date": "2026-11-16",
+      "url": "https://www.federalreserve.gov/newsevents/speech/barr20261116a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 8,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "1c40da36bdb465d1f9cd33840ae802b4c0fb3fa0c58bf5195d0a9f1ef8e84d8b",
+      "fetchedAt": "2026-12-17T11:04:48.105Z",
+      "memberId": "barr",
+      "reused": true
+    },
+    {
+      "id": "speech-jefferson20261113a",
+      "type": "Speech",
+      "title": "New Technology, Old Questions: Productivity Puzzles and the Macroeconomy",
+      "speaker": "Vice Chair Philip N. Jefferson",
+      "role": "Vice Chair Philip",
+      "venue": "At the University of California, San Diego Economic Roundtable, San Diego, California",
+      "date": "2026-11-13",
+      "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261113a.htm",
+      "relevant": true,
+      "score": 0.15,
+      "label": "Balanced",
+      "macroSentences": 55,
+      "rationale": "2 hawkish and 0 dovish policy signals across 55 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "Deliver on the dual mandate given to us by Congress: maximum employment and price stability."
+        },
+        {
+          "phrase": "resilient",
+          "weight": 0.25,
+          "excerpt": "Consumer spending has remained resilient."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "fb7d17d47e8816fa66af99da7044319787d6587cf03e008a6f8354417bf317aa",
+      "fetchedAt": "2026-12-17T11:04:48.086Z",
+      "memberId": "jefferson",
+      "reused": true
+    },
+    {
+      "id": "speech-barr20261112a",
+      "type": "Speech",
+      "title": "American Inequality and the Future of AI",
+      "speaker": "Governor Michael S. Barr",
+      "role": "Governor Michael",
+      "venue": "At Yale University, New Haven, Connecticut",
+      "date": "2026-11-12",
+      "url": "https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 57,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "e79fcc4c0969a9ee88a61478384caa643602ce8b56301df49d974ad4019c0464",
+      "fetchedAt": "2026-12-17T11:04:48.425Z",
+      "memberId": "barr",
+      "reused": true
+    },
+    {
+      "id": "speech-bowman20261110a",
+      "type": "Speech",
+      "title": "The U.S. Economy and Considerations for Monetary Policy",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "A View from the Federal Reserve Board (virtual)",
+      "date": "2026-11-10",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261110a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 84,
+      "rationale": "3 hawkish and 1 dovish policy signals across 84 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "rate cuts",
+          "weight": -0.85,
+          "excerpt": "These outcomes suggest that the policy rate cuts toward the end of last year helped to address some labor market weakness."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "The Federal Reserve's monetary policy goals are to achieve maximum employment and price stability."
+        },
+        {
+          "phrase": "robust",
+          "weight": 0.25,
+          "excerpt": "1 Economic growth has gained momentum this year, driven by robust investment demand and solid consumer spending, and the labor market now appears to have stabilized."
+        },
+        {
+          "phrase": "resilient",
+          "weight": 0.25,
+          "excerpt": "Despite these challenges, increased investment in and use of artificial intelligence (AI), or super intelligence, are boosting economic growth and productivity and American families appear to be resilient."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "59b3fb974bf3b877c62ff9169a68b00e2793e31b5afa6bd3838830c11320f5d5",
+      "fetchedAt": "2026-12-17T11:04:48.434Z",
+      "memberId": "bowman",
+      "reused": true
+    },
+    {
+      "id": "speech-waller20261110a",
+      "type": "Speech",
+      "title": "The Economic Outlook and Some Thoughts on Labor Market Dynamism",
+      "speaker": "Governor Christopher J. Waller",
+      "role": "Governor Christopher",
+      "venue": "At the Bank of England Watchers Conference King’s Business School and Money, Macro and Finance Society, London, United Kingdom",
+      "date": "2026-11-10",
+      "url": "https://www.federalreserve.gov/newsevents/speech/waller20261110a.htm",
+      "relevant": true,
+      "score": 0.52,
+      "label": "Mildly hawkish",
+      "macroSentences": 87,
+      "rationale": "3 hawkish and 0 dovish policy signals across 87 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "further tightening",
+          "weight": 1.2,
+          "excerpt": "But inflation remains too high, so I will explain why I believe further tightening of monetary policy will be needed, sooner rather than later, to return inflation to a path that will reach 2 percent in the medium term."
+        },
+        {
+          "phrase": "inflation is too high",
+          "weight": 1.1,
+          "excerpt": "To recap my economic outlook, economic activity is strong, the labor market is stable, but inflation is too high, well above the FOMC's 2 percent goal."
+        },
+        {
+          "phrase": "robust",
+          "weight": 0.25,
+          "excerpt": "The initial estimate was that real gross domestic product (GDP) rose 3.4 percent in the third quarter, supported by strong consumer spending and robust investment."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "647e8a69daa6c6a00198172557568a478fb94562eff785d5c59d57c6cb25f2c9",
+      "fetchedAt": "2026-12-17T11:04:48.440Z",
+      "memberId": "waller",
+      "reused": true
+    },
+    {
+      "id": "fomc-20261028",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-10-28",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+      "relevant": true,
+      "score": 1.95,
+      "label": "Moderately hawkish",
+      "macroSentences": 8,
+      "rationale": "4 hawkish and 0 dovish policy signals across 8 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise the target range",
+          "weight": 1.2,
+          "excerpt": "Hammack, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
+        },
+        {
+          "phrase": "inflation remains elevated",
+          "weight": 1,
+          "excerpt": "Inflation remains elevated."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "The Committee will deliver price stability."
+        },
+        {
+          "phrase": "strong pace",
+          "weight": 0.35,
+          "excerpt": "Economic activity is expanding at a strong pace."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "fc1edfea479ba05745cf9258d37523233884634c17fcdb7639df6c877a467bd8",
+      "fetchedAt": "2026-12-17T11:04:48.736Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "speech-bowman20261014a",
+      "type": "Speech",
+      "title": "Supervisory Modernization After Silicon Valley Bank",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the Bangkok Economic Festival, Reinventing Bretton Woods Committee, Bangkok, Thailand",
+      "date": "2026-10-14",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261014a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 3,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "c930a23918ea2fa356f5fd29f7f2ae2a0628ec13c52e909769f0830634a2a20a",
+      "fetchedAt": "2026-12-17T11:04:48.399Z",
+      "memberId": "bowman",
+      "reused": true
+    },
+    {
+      "id": "speech-waller20261008a",
+      "type": "Speech",
+      "title": "The Signaling Value of the Summary of Economic Projections",
+      "speaker": "Governor Christopher J. Waller",
+      "role": "Governor Christopher",
+      "venue": "At the Istanbul Economic Forum, Central Bank of the Republic of Türkiye, Istanbul, Türkiye",
+      "date": "2026-10-08",
+      "url": "https://www.federalreserve.gov/newsevents/speech/waller20261008a.htm",
+      "relevant": true,
+      "score": 0.08,
+      "label": "Balanced",
+      "macroSentences": 34,
+      "rationale": "2 hawkish and 1 dovish policy signals across 34 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "cut rates",
+          "weight": -1.2,
+          "excerpt": "When the FOMC cut rates from September through December 2025, we did so with inflation fairly close to our 2 percent target, after accounting for tariff effects that research found were passing through measures of inflation."
+        },
+        {
+          "phrase": "inflation is too high",
+          "weight": 1.1,
+          "excerpt": "Overall, the new data reinforce my view that the labor market is stable and inflation is too high."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "Simply put, policymakers could signal where they are likely headed while acknowledging that there is no fixed final destination—except for the achievement of price stability and maximum employment."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "f88d7a15706118642ca6d266ba37383557b516b4a3e83bdc70b94402077f9d6c",
+      "fetchedAt": "2026-12-17T11:50:38.469Z",
+      "memberId": "waller"
+    },
+    {
+      "id": "speech-bowman20261006a",
+      "type": "Speech",
+      "title": "Modernizing the Regulatory and Supervisory Landscape",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the 2026 Community Banking Research Conference, sponsored by the Federal Reserve System, the Conference of State Bank Supervisors, and the Federal Deposit Insurance Corporation, St. Louis, Missouri",
+      "date": "2026-10-06",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261006a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 2,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "b512584a9bbc9e00692dc9b9e1c59da2e31c3ce81ce7a8d3c4271557b6c5dbfd",
+      "fetchedAt": "2026-12-17T11:50:38.478Z",
+      "memberId": "bowman"
+    },
+    {
+      "id": "speech-bowman20261001a",
+      "type": "Speech",
+      "title": "Modernizing Financial Regulation: Initial Observations from eSLR",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the Atlantic Council 2026 CEO & Senior Management Summit, Washington, D.C.",
+      "date": "2026-10-01",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261001a.htm",
+      "relevant": true,
+      "score": 0.3,
+      "label": "Mildly hawkish",
+      "macroSentences": 3,
+      "rationale": "1 hawkish and 0 dovish policy signal across 3 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "We can already see improved market liquidity and functioning across these markets, through narrower bid-ask spreads, reduced intraday volatility during auction cycles, calmer funding conditions, and greater price stability during periods of elevated supply."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "085e1f865e89af86a021a72f4f994aba30d9b68bde5740cbe730966238aba70a",
+      "fetchedAt": "2026-12-17T11:50:38.453Z",
+      "memberId": "bowman"
+    },
+    {
+      "id": "speech-jefferson20261001a",
+      "type": "Speech",
+      "title": "The U.S. Economy and Monetary Policy",
+      "speaker": "Vice Chair Philip N. Jefferson",
+      "role": "Vice Chair Philip",
+      "venue": "At the Darden School of Business, University of Virginia, Charlottesville, Virginia",
+      "date": "2026-10-01",
+      "url": "https://www.federalreserve.gov/newsevents/speech/jefferson20261001a.htm",
+      "relevant": true,
+      "score": 0.76,
+      "label": "Moderately hawkish",
+      "macroSentences": 51,
+      "rationale": "5 hawkish and 2 dovish policy signals across 51 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise the target range",
+          "weight": 1.2,
+          "excerpt": "Monetary Policy Considering the economic conditions that persisted through mid-September, the FOMC voted last month to raise the target range for the federal funds rate by a 1/4 percentage point to 3-3/4 to 4 percent as shown in figure 8 ."
+        },
+        {
+          "phrase": "inflation is too high",
+          "weight": 1.1,
+          "excerpt": "However, inflation is too high and has exceeded the Federal Reserve's 2 percent target for more than five years."
+        },
+        {
+          "phrase": "upside risks to inflation",
+          "weight": 0.9,
+          "excerpt": "While I view the risks to both economic activity and employment as roughly balanced at this point, I see upside risks to inflation."
+        },
+        {
+          "phrase": "inflation has eased",
+          "weight": -0.5,
+          "excerpt": "While inflation has eased from pandemic highs, it has remained above our 2 percent target for more than five years."
+        },
+        {
+          "phrase": "disinflation",
+          "weight": -0.45,
+          "excerpt": "Housing services prices, the dashed-and-dotted orange line, have been a source of disinflation in recent years, though that trend has leveled off this year."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "dfe1d004e97a48664dadc9bbacd1ec044e6d8357bdbbea8a8d7b58290881ae8a",
+      "fetchedAt": "2026-12-17T11:50:38.475Z",
+      "memberId": "jefferson"
+    },
+    {
+      "id": "speech-waller20261001a",
+      "type": "Speech",
+      "title": "The Data Version of Godzilla versus Kong: FRED Takes on AI",
+      "speaker": "Governor Christopher J. Waller",
+      "role": "Governor Christopher",
+      "venue": "At \"Navigating Trust, AI and Storytelling in a World of Data,\" FRED Con 2026, Federal Reserve Bank of St. Louis, St. Louis, Missouri",
+      "date": "2026-10-01",
+      "url": "https://www.federalreserve.gov/newsevents/speech/waller20261001a.htm",
+      "relevant": false,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 1,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "64626ff9def258351062bfb20f8d77b3c07b3faf6efd558e203c3ded346e84bc",
+      "fetchedAt": "2026-12-17T11:50:38.766Z",
+      "memberId": "waller"
+    },
+    {
+      "id": "speech-cook20260930a",
+      "type": "Speech",
+      "title": "The Dual Mandate in Rural America",
+      "speaker": "Governor Lisa D. Cook",
+      "role": "Governor Lisa",
+      "venue": "At the 2026 Investing in Rural America Conference, Federal Reserve Bank of Richmond, Asheville, North Carolina",
+      "date": "2026-09-30",
+      "url": "https://www.federalreserve.gov/newsevents/speech/cook20260930a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 28,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "0da6206f2b92f0b167639aed11b2fca13fe85976cd0bd6411869078119cf42a8",
+      "fetchedAt": "2026-12-17T11:50:38.763Z",
+      "memberId": "cook"
+    },
+    {
+      "id": "speech-waller20260928a",
+      "type": "Speech",
+      "title": "Payments in the Age of AI Agents",
+      "speaker": "Governor Christopher J. Waller",
+      "role": "Governor Christopher",
+      "venue": "At Sibos 2026, Miami, Florida",
+      "date": "2026-09-29",
+      "url": "https://www.federalreserve.gov/newsevents/speech/waller20260928a.htm",
+      "relevant": false,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 1,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "785cd0efc4cafcc653b34877715ae30f56499694750c7f602dd2413d2123fbac",
+      "fetchedAt": "2026-12-17T11:50:38.769Z",
+      "memberId": "waller"
+    },
+    {
+      "id": "speech-barr20260929a",
+      "type": "Speech",
+      "title": "Economic Conditions and Monetary Policy",
+      "speaker": "Governor Michael S. Barr",
+      "role": "Governor Michael",
+      "venue": "At the Detroit Economic Club, Detroit, Michigan",
+      "date": "2026-09-29",
+      "url": "https://www.federalreserve.gov/newsevents/speech/barr20260929a.htm",
+      "relevant": true,
+      "score": 0.61,
+      "label": "Mildly hawkish",
+      "macroSentences": 56,
+      "rationale": "4 hawkish and 0 dovish policy signals across 56 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "inflation is too high",
+          "weight": 1.1,
+          "excerpt": "What is clear right now is that inflation is too high."
+        },
+        {
+          "phrase": "policy tightening",
+          "weight": 0.7,
+          "excerpt": "Significant monetary policy tightening by the FOMC, along with an easing of supply constraints, helped lower inflation, and by early 2025 it was running close to our objective."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "We want to support sustainable, durable growth in support of maximum employment, and price stability is crucial to that."
+        },
+        {
+          "phrase": "resilient",
+          "weight": 0.25,
+          "excerpt": "Labor Market While inflation is significantly above the FOMC's goal, strong business investment and resilient spending by consumers is supporting a solid labor market."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "82f3afb461fa04af9f40ed9507ae2a0cc42ac5406e3b480d53e7c2ce5c749691",
+      "fetchedAt": "2026-12-17T11:50:38.781Z",
+      "memberId": "barr"
+    },
+    {
+      "id": "speech-bowman20260929a",
+      "type": "Speech",
+      "title": "Opening Remarks",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the Community Bank Cyber Workshop, Denver, Colorado (via pre-recorded video)",
+      "date": "2026-09-29",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20260929a.htm",
+      "relevant": false,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 1,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "337554b5c535dc76a203647b4b5f316dad58a0a794470c6e753a3eb7d0470d9c",
+      "fetchedAt": "2026-12-17T11:50:39.160Z",
+      "memberId": "bowman"
+    },
+    {
+      "id": "speech-cook20260928a",
+      "type": "Speech",
+      "title": "An Update on AI and the Economy",
+      "speaker": "Governor Lisa D. Cook",
+      "role": "Governor Lisa",
+      "venue": "At the Oakland Tech Week Opening Keynote, cohosted by the Kapor Center, Oakland, California",
+      "date": "2026-09-28",
+      "url": "https://www.federalreserve.gov/newsevents/speech/cook20260928a.htm",
+      "relevant": true,
+      "score": 0.04,
+      "label": "Balanced",
+      "macroSentences": 65,
+      "rationale": "2 hawkish and 1 dovish policy signals across 65 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "disinflation",
+          "weight": -0.45,
+          "excerpt": "Currently, I anticipate that productivity gains will provide modest disinflation within the next few years."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "Today, I will offer an approach for thinking about AI's economic implications related to our dual mandate of promoting price stability and maximum employment."
+        },
+        {
+          "phrase": "resilient",
+          "weight": 0.25,
+          "excerpt": "So far, I have been heartened to see that the labor market has remained remarkably resilient through the early stages of AI adoption."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "5518644089edaa210fd89e8c8a676b78e05dd48451c037517185a7a70406a9b4",
+      "fetchedAt": "2026-12-17T11:50:39.082Z",
+      "memberId": "cook"
+    },
+    {
+      "id": "fomc-20260916",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-09-16",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "relevant": true,
+      "score": 2.17,
+      "label": "Strongly hawkish",
+      "macroSentences": 5,
+      "rationale": "3 hawkish and 0 dovish policy signals across 5 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise the target range",
+          "weight": 1.2,
+          "excerpt": "EDT Share --> --> --> --> --> --> The Federal Open Market Committee approved the following statement for release by a 12 – 0 vote: The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent, in support of the Federal Reserve's dual mandate."
+        },
+        {
+          "phrase": "inflation remains elevated",
+          "weight": 1,
+          "excerpt": "Inflation remains elevated."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "The Committee will deliver price stability."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "51acc294a3e1b6cfe408383724cace3b1873a1a7879c6d4f49fd9ea92a5cfbf1",
+      "fetchedAt": "2026-12-17T11:04:48.721Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "fomc-20260729",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-07-29",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "relevant": true,
+      "score": 1.83,
+      "label": "Moderately hawkish",
+      "macroSentences": 7,
+      "rationale": "3 hawkish and 0 dovish policy signals across 7 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "raise the target range",
+          "weight": 1.2,
+          "excerpt": "Logan, who preferred to raise the target range for the federal funds rate by 1/4 percentage point at this meeting."
+        },
+        {
+          "phrase": "inflation remains elevated",
+          "weight": 1,
+          "excerpt": "Inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "The Committee will deliver price stability."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "4da05f508e053897ca3c37e98ecb8283b0718bbec644391fca50df3b84d819e6",
+      "fetchedAt": "2026-12-17T11:04:48.750Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "fomc-20260617",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-06-17",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "relevant": true,
+      "score": 1.15,
+      "label": "Moderately hawkish",
+      "macroSentences": 5,
+      "rationale": "2 hawkish and 0 dovish policy signals across 5 macro-relevant sentences.",
+      "evidence": [
+        {
+          "phrase": "inflation remains elevated",
+          "weight": 1,
+          "excerpt": "Inflation remains elevated relative to the Committee's 2 percent goal, in part reflecting supply shocks that have driven price increases in certain sectors, including energy."
+        },
+        {
+          "phrase": "price stability",
+          "weight": 0.35,
+          "excerpt": "The Committee will deliver price stability."
+        }
+      ],
+      "rubricVersion": "rules-v1",
+      "textHash": "7e778f7d3607aa47e1b847989de80371547820cb7226a9f224e15c02183a9544",
+      "fetchedAt": "2026-12-17T11:04:49.063Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "fomc-20260429",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-04-29",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 13,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "4f8130cc99fa274a31eec43caa607e51f03a4d6f7f4746ca1ff532e9b30704fa",
+      "fetchedAt": "2026-12-17T11:04:49.060Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "fomc-20260318",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-03-18",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260318a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 12,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "f95ebed1e54485305d4fe48822f2b817bae7b309ad948db8304ab560f6da894b",
+      "fetchedAt": "2026-12-17T11:04:49.066Z",
+      "memberId": "fomc",
+      "reused": true
+    },
+    {
+      "id": "fomc-20260128",
+      "type": "FOMC statement",
+      "title": "Federal Reserve issues FOMC statement",
+      "speaker": "Federal Open Market Committee",
+      "role": "Committee",
+      "venue": "Scheduled FOMC meeting",
+      "date": "2026-01-28",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260128a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 12,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "063cefff5164a859ffd9c7d39f463e2682971f81a08cb79065da2d13a07e122b",
+      "fetchedAt": "2026-12-17T11:04:49.079Z",
+      "memberId": "fomc",
+      "reused": true
+    }
+  ]
+}

@@ -22,11 +22,12 @@
         <a href="index.html" class="active">Dashboard</a>
         <a href="singapore.html">Singapore</a>
         <a href="us.html">United States</a>
+        <a href="fedspeak.html">FedSpeak</a>
         <a href="sources.html">Sources</a>
         <a href="about.html">About</a>
       </nav>
       <button class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
-        <span class="theme-icon">🌙</span>
+        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
       </button>
     </div>
   </header>
@@ -75,7 +76,7 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2><span class="section-icon">📊</span>At a glance</h2>
+          <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#chart-bar"></use></svg>At a glance</h2>
           <p style="margin:0;color:var(--text-secondary);font-size:0.95rem;">Latest readings across the tracked economies.</p>
         </div>
       </div>
@@ -89,7 +90,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;">
           <div id="ai-summary"></div>
           <button class="ai-settings-btn" id="ai-settings-open" aria-label="AI settings">
-            <span>🔑</span> AI settings
+            <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#key"></use></svg> AI settings
           </button>
         </div>
       </section>
@@ -101,7 +102,7 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2><span class="section-icon">🇸🇬</span><span id="sg-title">Singapore economy</span></h2>
+          <h2><span class="section-icon"><img class="flag-svg" src="assets/flags/singapore.svg" alt="Singapore flag"></span><span id="sg-title">Singapore economy</span></h2>
           <p id="sg-source" style="margin:0;color:var(--text-secondary);font-size:0.9rem;"></p>
         </div>
       </div>
@@ -134,7 +135,7 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2><span class="section-icon">🇺🇸</span><span id="us-title">United States economy</span></h2>
+          <h2><span class="section-icon"><img class="flag-svg" src="assets/flags/united-states.svg" alt="United States flag"></span><span id="us-title">United States economy</span></h2>
           <p id="us-source" style="margin:0;color:var(--text-secondary);font-size:0.9rem;"></p>
         </div>
       </div>
@@ -234,6 +235,7 @@
   <script src="data/sample-data.js"></script>
   <script src="js/data-fetchers.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/ai-summary.js"></script>
   <script src="js/theme.js"></script>

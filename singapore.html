@@ -21,11 +21,12 @@
         <a href="index.html">Dashboard</a>
         <a href="singapore.html" class="active">Singapore</a>
         <a href="us.html">United States</a>
+        <a href="fedspeak.html">FedSpeak</a>
         <a href="sources.html">Sources</a>
         <a href="about.html">About</a>
       </nav>
       <button class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
-        <span class="theme-icon">🌙</span>
+        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
       </button>
     </div>
   </header>
@@ -46,14 +47,14 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2><span class="section-icon">🇸🇬</span>At a glance — Singapore</h2>
+          <h2><span class="section-icon"><img class="flag-svg" src="assets/flags/singapore.svg" alt="Singapore flag"></span>At a glance — Singapore</h2>
         </div>
       </div>
       <div class="cards-grid" id="cards-grid"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;">
         <div id="ai-summary-sg" class="mt-2"></div>
         <button class="ai-settings-btn" id="ai-settings-open" aria-label="AI settings">
-          <span>🔑</span> AI settings
+          <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#key"></use></svg> AI settings
         </button>
       </div>
       <div id="analysis-sg" class="analysis-mount"></div>
@@ -64,7 +65,7 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2><span class="section-icon">📋</span>Key indicators table</h2>
+          <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#clipboard"></use></svg>Key indicators table</h2>
           <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;" id="sg-source"></p>
         </div>
       </div>
@@ -79,7 +80,7 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <h2><span class="section-icon">📈</span>Indicator trends</h2>
+          <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#chart-line"></use></svg>Indicator trends</h2>
         </div>
       </div>
       <div class="region-grid" style="grid-template-columns: 1fr;">
@@ -150,6 +151,7 @@
   <script src="data/sample-data.js"></script>
   <script src="js/data-fetchers.js"></script>
   <script src="js/charts.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/ai-summary.js"></script>
   <script src="js/theme.js"></script>

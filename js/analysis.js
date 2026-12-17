@@ -39,7 +39,7 @@ const EconEkoAnalysis = (() => {
   };
 
   const render = (item) => {
-    const flag = item.region === "singapore" ? "🇸🇬" : "🇺🇸";
+    const flag = EconEkoIcons.flag(item.region);
     const attributions = (item.sources || []).map(renderAttribution).filter(Boolean).join("");
     const ai = String(item.judgement?.origin || "").startsWith("ai:");
     const origin = ai ? "AI-assisted interpretation" : "Rules-based interpretation";
@@ -55,7 +55,7 @@ const EconEkoAnalysis = (() => {
         <header class="analysis-header">
           <div>
             <span class="analysis-eyebrow">Evidence-grounded analysis</span>
-            <h3><span class="section-icon" aria-hidden="true">${flag}</span>${escapeHtml(item.title)}</h3>
+            <h3><span class="section-icon">${flag}</span>${escapeHtml(item.title)}</h3>
           </div>
           <span class="analysis-period">${escapeHtml(item.period)}</span>
         </header>

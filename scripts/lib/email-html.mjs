@@ -26,8 +26,9 @@ const escapeHtml = (value) =>
 const trendColor = (trend) =>
   trend === "up" ? "#15803d" : trend === "down" ? "#b91c1c" : "#64748b";
 
+// Email clients have inconsistent SVG support, so use accessible text labels.
 const trendArrow = (trend) =>
-  trend === "up" ? "▲" : trend === "down" ? "▼" : "▸";
+  trend === "up" ? "Up" : trend === "down" ? "Down" : "Flat";
 
 const formatValue = (item) => {
   const value = String(item.value ?? "");
@@ -77,7 +78,7 @@ export function buildEmailHtml(live, { frequency = "weekly", siteUrl = "" } = {}
   });
 
   const siteLink = siteUrl
-    ? `<a href="${escapeHtml(siteUrl)}" style="color:#0e7490;text-decoration:none;">View the dashboard →</a>`
+    ? `<a href="${escapeHtml(siteUrl)}" style="color:#0e7490;text-decoration:none;">View the dashboard</a>`
     : "";
 
   const summary = summaryText(live);
@@ -105,10 +106,10 @@ export function buildEmailHtml(live, { frequency = "weekly", siteUrl = "" } = {}
 
       ${summary ? `<p style="font-size:15px;line-height:1.7;color:#334155;margin:0 0 22px;">${escapeHtml(summary)}</p>` : ""}
 
-      <h2 style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:800;color:#0e7490;margin:22px 0 4px;">🇸🇬 Singapore</h2>
+      <h2 style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:800;color:#0e7490;margin:22px 0 4px;">Singapore</h2>
       <table role="presentation" style="width:100%;border-collapse:collapse;">${rows(live.singapore, SG_ORDER)}</table>
 
-      <h2 style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:800;color:#1d4ed8;margin:28px 0 4px;">🇺🇸 United States</h2>
+      <h2 style="font-size:13px;letter-spacing:0.06em;text-transform:uppercase;font-weight:800;color:#1d4ed8;margin:28px 0 4px;">United States</h2>
       <table role="presentation" style="width:100%;border-collapse:collapse;">${rows(live.us, US_ORDER)}</table>
 
       <div style="margin-top:22px;font-size:13px;">${siteLink}</div>

@@ -21,6 +21,7 @@ GitHub Actions (every 6 hours)
   ├── scripts/fetch-data.mjs      → data/live.json, data/history.json, data/release.json
   ├── scripts/ai-summary.mjs      → adds ai.singapore / ai.us / ai.both to data/live.json
   ├── scripts/analysis.mjs        → data/analysis.json (verified sources + labelled judgements)
+  ├── scripts/fedspeak.mjs        → data/fedspeak.json + official member portraits
   └── scripts/send-email.mjs      → sends campaigns when a frequency is due
                 │
                 ▼
@@ -69,6 +70,27 @@ the active observation, evidence, sources and judgement. FOMC statements are
 treated as policy context and are never presented as verification of FRED's
 monthly effective-rate average.
 
+### FedSpeak intelligence
+
+`scripts/fedspeak.mjs` downloads official Federal Reserve Board speeches and
+FOMC statements and writes `data/fedspeak.json`. Documents are cached by URL and
+text hash, so subsequent runs only fetch new or changed material. The
+`fedspeak.html` explorer provides:
+
+- A recency-weighted committee composite and change from the preceding set.
+- Current FOMC member cards with official portraits, recent stance,
+  committee-relative score and sparkline history.
+- Search and filters for speaker, document type and stance.
+- Exact supporting excerpts behind every score and a full JSON export.
+
+Scores run from **−3 strongly dovish to +3 strongly hawkish** under a fixed,
+reproducible phrase rubric (`rules-v1`). Non-policy documents are excluded,
+negated phrases are not counted, and members without matching evidence are
+labelled **No recent rated communication** rather than neutral. Coverage is
+limited to Board speeches and FOMC statements; regional-bank speeches only
+appear when present in those indexes. This is a textual indicator, not a
+forecast or an assessment of permanent views.
+
 ---
 
 ## Project layout
@@ -78,6 +100,7 @@ monthly effective-rate average.
 | `index.html` | Dashboard: key indicators, summaries, both charts |
 | `singapore.html` | Singapore detail page |
 | `us.html` | United States detail page |
+| `fedspeak.html` | FOMC scorecard and official speech library |
 | `sources.html` | Sources, methods and configuration |
 | `about.html` | About the project |
 | `config.js` | **Public** config (no secrets) |
@@ -88,15 +111,20 @@ monthly effective-rate average.
 | `js/ai-summary.js` | Uses pre-generated summaries, template fallback |
 | `js/ai-client.js` | Optional visitor-supplied AI provider, session-only key |
 | `js/analysis.js` | Renders verified analysis and separates fact/source/opinion |
+| `js/fedspeak.js` | FedSpeak scorecard, filters, sparklines and exports |
+| `js/icons.js` | Shared local SVG flags and interface icons |
 | `js/theme.js` | Light/dark theme with saved preference |
 | `js/email.js` | MailerLite signup form (hidden iframe submit) |
 | `data/sample-data.js` | Curated fallback figures |
 | `data/live.json` | Generated snapshot (committed by CI) |
 | `data/analysis.json` | Generated evidence and judgement cards (committed by CI) |
+| `data/fedspeak.json` | FedSpeak documents, scores and member scorecards (committed by CI) |
 | `scripts/fetch-data.mjs` | Data pipeline entry point |
 | `scripts/ai-summary.mjs` | Summary generation entry point |
 | `scripts/analysis.mjs` | Evidence retrieval, verification and judgement generation |
 | `scripts/analysis-sources.json` | Allowlisted official sources for analysis pilots |
+| `scripts/fedspeak.mjs` | Official speech ingestion, scoring and portrait downloads |
+| `scripts/fedspeak-members.json` | Current FOMC member registry and profile aliases |
 | `scripts/send-email.mjs` | Newsletter sender |
 | `scripts/lib/*.mjs` | Source clients and helpers |
 | `.github/workflows/*.yml` | Scheduled pipeline and newsletter |
@@ -127,6 +155,9 @@ node scripts/ai-summary.mjs
 
 # Official-source analysis (works without AI; uses rules-based judgements)
 node scripts/analysis.mjs
+
+# FedSpeak scorecards and speech library (no API key required)
+node scripts/fedspeak.mjs
 
 # Preview an email without sending
 node scripts/send-email.mjs --frequency=weekly --dry-run --force
