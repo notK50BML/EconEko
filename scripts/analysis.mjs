@@ -96,7 +96,14 @@ async function fetchAllowed(url, allowedDomains) {
   }
   return fetchText(
     url,
-    { headers: { Accept: "text/html,application/xhtml+xml" } },
+    {
+      headers: {
+        Accept: "text/html,application/xhtml+xml",
+        // A short UA is accepted by both METI and BLS; long fake-browser
+        // strings and bot-identified UAs are rejected by some publishers.
+        "User-Agent": "Mozilla/5.0"
+      }
+    },
     { retries: 1, timeout: 20000 }
   );
 }
@@ -436,8 +443,27 @@ async function main() {
       console.warn(`[analysis] ${id}: official evidence unavailable: ${error.message}`);
     }
 
+    // A transient publisher failure must not erase a previously verified release.
+    // Reuse only when the indicator period AND value are both unchanged.
+    const previousItem = previous?.analysis?.[id];
+    if (
+      !sources.length &&
+      previousItem?.period === observation.period &&
+      previousItem?.value === observation.value &&
+      Array.isArray(previousItem.sources)
+    ) {
+      sources = previousItem.sources
+        .filter((source) => source.periodMatch)
+        .map((source) => ({ ...source, reused: true }));
+      if (sources.length) {
+        console.log(`[analysis] ${id}: reusing ${sources.length} previously verified source(s)`);
+      }
+    }
+
+    const sourceCacheUsed = sources.some((source) => source.reused);
     const officialVerified = sources.some((source) => source.periodMatch && source.valueMatch);
     const fallback = rulesJudgement(observation, officialVerified);
+    if (sourceCacheUsed) fallback.evidence += " (retrieved earlier)";
     const judgementInput = {
       facts: observation.facts,
       context: observation.context,
@@ -460,6 +486,7 @@ async function main() {
         dataLive: true,
         officialPeriodVerified: sources.some((source) => source.periodMatch),
         officialValueVerified: officialVerified,
+        sourceCacheUsed,
         judgementValidated: judgement.origin === "rules" || String(judgement.origin).startsWith("ai:")
       }
     };

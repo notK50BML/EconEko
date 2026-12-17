@@ -44,6 +44,7 @@ const EconEkoAnalysis = (() => {
     const ai = String(item.judgement?.origin || "").startsWith("ai:");
     const origin = ai ? "AI-assisted interpretation" : "Rules-based interpretation";
     const verified = item.verification?.officialValueVerified;
+    const cached = item.verification?.sourceCacheUsed;
     const documents = (item.sources || [])
       .map((source) => `<li>${sourceLink(source)}</li>`)
       .join("");
@@ -86,9 +87,11 @@ const EconEkoAnalysis = (() => {
           </details>` : ""}
 
         <footer class="analysis-footer">
-          ${verified
-            ? "The headline figure and reporting period were verified against the publisher’s release."
-            : "Only the live headline figure was verified; no unverified publisher explanation is shown."}
+          ${cached
+            ? "The matching publisher release was verified earlier and is reused while the publisher is temporarily unavailable."
+            : verified
+              ? "The headline figure and reporting period were verified against the publisher’s release."
+              : "Only the live headline figure was verified; no unverified publisher explanation is shown."}
           EconEko’s interpretation is not investment advice.
         </footer>
       </article>`;
