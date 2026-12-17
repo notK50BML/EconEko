@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:09:25.726Z",
+  "generatedAt": "2026-12-17T05:26:36.881Z",
   "methodology": "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
   "analysis": {
     "singaporeGdp": {
@@ -38,7 +38,7 @@
           "title": "Key Economic Indicators",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:09:25.570Z",
+          "retrievedAt": "2026-12-17T05:26:35.617Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "+6.1% Real GDP, 3Q 2026 (YoY)",
@@ -50,7 +50,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/economic-survey-of-singapore-third-quarter-2026/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:09:25.570Z",
+          "retrievedAt": "2026-12-17T05:26:35.617Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -62,7 +62,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Official press release (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/e37dff42-ee1b-4f51-884e-746da0a0ab2e/PR_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:09:25.570Z",
+          "retrievedAt": "2026-12-17T05:26:35.617Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -74,7 +74,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Full Economic Survey (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/65a17fc0-e2cb-41ba-be32-40f33ca73b1d/FullReport_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:09:25.570Z",
+          "retrievedAt": "2026-12-17T05:26:35.617Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -91,7 +91,7 @@
         ],
         "evidence": "Official data and a matching publisher release",
         "origin": "rules",
-        "generatedAt": "2026-12-17T05:09:25.615Z",
+        "generatedAt": "2026-12-17T05:26:36.567Z",
         "inputHash": "fc02aa1e474b4d00254322ce7e1882ebe1756447df28a17bcc0bf068d03da648"
       },
       "verification": {
@@ -137,7 +137,7 @@
           "title": "CPI for all items decreases 0.1% in November; gasoline falls",
           "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
           "period": "Nov 2026",
-          "retrievedAt": "2026-12-17T05:09:25.726Z",
+          "retrievedAt": "2026-12-17T05:26:36.881Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "In November, the Consumer Price Index for All Urban Consumers fell 0.1 percent, seasonally adjusted (SA), and rose 3.7 percent over the last 12 months, not seasonally adjusted (NSA). The index for all items less food and energy rose 0.2 percent in November (SA), up 2.9 percent over the year (NSA).",
@@ -154,7 +154,7 @@
         ],
         "evidence": "Official data and a matching publisher release",
         "origin": "rules",
-        "generatedAt": "2026-12-17T05:09:25.726Z",
+        "generatedAt": "2026-12-17T05:26:36.881Z",
         "inputHash": "ce893aa3a9addb8cfaf987486ba2f7edc0888422240f5af19b88b0dd722848af"
       },
       "verification": {
