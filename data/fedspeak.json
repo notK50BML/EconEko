@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:50:39.171Z",
+  "generatedAt": "2026-12-17T13:12:31.245Z",
   "sourceCoverage": "Federal Reserve Board speeches and FOMC statements. Regional-bank communications are included only when present in these indexes.",
   "rubric": {
     "version": "rules-v1",
@@ -1108,7 +1108,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "f88d7a15706118642ca6d266ba37383557b516b4a3e83bdc70b94402077f9d6c",
       "fetchedAt": "2026-12-17T11:50:38.469Z",
-      "memberId": "waller"
+      "memberId": "waller",
+      "reused": true
     },
     {
       "id": "speech-bowman20261006a",
@@ -1128,7 +1129,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "b512584a9bbc9e00692dc9b9e1c59da2e31c3ce81ce7a8d3c4271557b6c5dbfd",
       "fetchedAt": "2026-12-17T11:50:38.478Z",
-      "memberId": "bowman"
+      "memberId": "bowman",
+      "reused": true
     },
     {
       "id": "speech-bowman20261001a",
@@ -1154,7 +1156,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "085e1f865e89af86a021a72f4f994aba30d9b68bde5740cbe730966238aba70a",
       "fetchedAt": "2026-12-17T11:50:38.453Z",
-      "memberId": "bowman"
+      "memberId": "bowman",
+      "reused": true
     },
     {
       "id": "speech-jefferson20261001a",
@@ -1200,7 +1203,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "dfe1d004e97a48664dadc9bbacd1ec044e6d8357bdbbea8a8d7b58290881ae8a",
       "fetchedAt": "2026-12-17T11:50:38.475Z",
-      "memberId": "jefferson"
+      "memberId": "jefferson",
+      "reused": true
     },
     {
       "id": "speech-waller20261001a",
@@ -1220,7 +1224,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "64626ff9def258351062bfb20f8d77b3c07b3faf6efd558e203c3ded346e84bc",
       "fetchedAt": "2026-12-17T11:50:38.766Z",
-      "memberId": "waller"
+      "memberId": "waller",
+      "reused": true
     },
     {
       "id": "speech-cook20260930a",
@@ -1240,7 +1245,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "0da6206f2b92f0b167639aed11b2fca13fe85976cd0bd6411869078119cf42a8",
       "fetchedAt": "2026-12-17T11:50:38.763Z",
-      "memberId": "cook"
+      "memberId": "cook",
+      "reused": true
     },
     {
       "id": "speech-waller20260928a",
@@ -1260,7 +1266,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "785cd0efc4cafcc653b34877715ae30f56499694750c7f602dd2413d2123fbac",
       "fetchedAt": "2026-12-17T11:50:38.769Z",
-      "memberId": "waller"
+      "memberId": "waller",
+      "reused": true
     },
     {
       "id": "speech-barr20260929a",
@@ -1301,7 +1308,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "82f3afb461fa04af9f40ed9507ae2a0cc42ac5406e3b480d53e7c2ce5c749691",
       "fetchedAt": "2026-12-17T11:50:38.781Z",
-      "memberId": "barr"
+      "memberId": "barr",
+      "reused": true
     },
     {
       "id": "speech-bowman20260929a",
@@ -1321,7 +1329,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "337554b5c535dc76a203647b4b5f316dad58a0a794470c6e753a3eb7d0470d9c",
       "fetchedAt": "2026-12-17T11:50:39.160Z",
-      "memberId": "bowman"
+      "memberId": "bowman",
+      "reused": true
     },
     {
       "id": "speech-cook20260928a",
@@ -1357,7 +1366,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "5518644089edaa210fd89e8c8a676b78e05dd48451c037517185a7a70406a9b4",
       "fetchedAt": "2026-12-17T11:50:39.082Z",
-      "memberId": "cook"
+      "memberId": "cook",
+      "reused": true
     },
     {
       "id": "fomc-20260916",
