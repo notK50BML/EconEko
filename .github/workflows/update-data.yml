@@ -35,16 +35,27 @@ jobs:
       - name: Generate AI summaries
         run: node scripts/ai-summary.mjs
         env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
           AI_MODEL: ${{ vars.AI_MODEL }}
           AI_MODEL_FALLBACKS: ${{ vars.AI_MODEL_FALLBACKS }}
           SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Build evidence-grounded analysis
+        run: node scripts/analysis.mjs
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_MODEL_FALLBACKS: ${{ vars.AI_MODEL_FALLBACKS }}
 
       - name: Commit updated snapshot
         run: |
           git config user.name "econeko-bot"
           git config user.email "econeko-bot@users.noreply.github.com"
-          git add data/live.json data/history.json data/release.json
+          git add data/live.json data/history.json data/release.json data/analysis.json
           if git diff --staged --quiet; then
             echo "No data changes."
           else

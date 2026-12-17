@@ -20,6 +20,7 @@ GitHub Actions workflow keeps `data/live.json` fresh every six hours.
 GitHub Actions (every 6 hours)
   ├── scripts/fetch-data.mjs      → data/live.json, data/history.json, data/release.json
   ├── scripts/ai-summary.mjs      → adds ai.singapore / ai.us / ai.both to data/live.json
+  ├── scripts/analysis.mjs        → data/analysis.json (verified sources + labelled judgements)
   └── scripts/send-email.mjs      → sends campaigns when a frequency is due
                 │
                 ▼
@@ -28,9 +29,11 @@ GitHub Actions (every 6 hours)
           config.js · js/*.js · data/live.json
 ```
 
-API keys never reach the browser. The browser only reads `data/live.json`.
-If the snapshot is missing or a source fails, the curated fallback in
-`data/sample-data.js` is displayed and labelled as such.
+Server API keys never reach the browser. The browser reads `data/live.json`
+and `data/analysis.json`. A visitor can optionally enter their own AI key in
+**AI settings**; that key is used directly with their chosen provider and kept
+in `sessionStorage` only. If the snapshot is missing or a source fails, the
+curated fallback in `data/sample-data.js` is displayed and labelled as such.
 
 ### Refresh cadence
 
@@ -38,6 +41,28 @@ If the snapshot is missing or a source fails, the curated fallback in
 - Newsletter job: daily at 00:00 UTC (08:00 Singapore), plus immediately after
   each successful data update (release alerts only).
 - Open tabs re-check `data/live.json` every 6 hours.
+
+### Evidence-grounded analysis
+
+`scripts/analysis.mjs` currently covers **Singapore real GDP** and **US CPI**.
+It writes `data/analysis.json`, rendered by `js/analysis.js` in three distinct
+voices:
+
+1. **The data** — deterministic comparisons using the latest value and recent
+   chart history.
+2. **According to official sources** — attributed text from a matching METI or
+   BLS release. Publisher domain, reporting period, and the headline value are
+   verified before an attribution is shown. METI's report index also supplies
+   the matching Economic Survey and PDF links.
+3. **What I believe** — a cautious EconEko judgement beginning with “I believe,”
+   plus a counterpoint and evidence label. With `AI_API_KEY`/`AI_MODEL` this can
+   be model-generated; otherwise a deterministic rules-based interpretation is
+   used. Model output must be valid JSON, start with the required phrase, and
+   contain no new numeric claims. Failures fall back to rules.
+
+Analysis is skipped for curated fallback regions. The source registry lives in
+`scripts/analysis-sources.json`; adding another pilot means adding its registry
+entry, source-specific verifier, and a frontend mount.
 
 ---
 
@@ -56,11 +81,17 @@ If the snapshot is missing or a source fails, the curated fallback in
 | `js/app.js` | Page bootstrap, refresh, charts |
 | `js/charts.js` | Chart.js line chart wrapper |
 | `js/ai-summary.js` | Uses pre-generated summaries, template fallback |
+| `js/ai-client.js` | Optional visitor-supplied AI provider, session-only key |
+| `js/analysis.js` | Renders verified analysis and separates fact/source/opinion |
+| `js/theme.js` | Light/dark theme with saved preference |
 | `js/email.js` | MailerLite signup form (hidden iframe submit) |
 | `data/sample-data.js` | Curated fallback figures |
 | `data/live.json` | Generated snapshot (committed by CI) |
+| `data/analysis.json` | Generated evidence and judgement cards (committed by CI) |
 | `scripts/fetch-data.mjs` | Data pipeline entry point |
 | `scripts/ai-summary.mjs` | Summary generation entry point |
+| `scripts/analysis.mjs` | Evidence retrieval, verification and judgement generation |
+| `scripts/analysis-sources.json` | Allowlisted official sources for analysis pilots |
 | `scripts/send-email.mjs` | Newsletter sender |
 | `scripts/lib/*.mjs` | Source clients and helpers |
 | `.github/workflows/*.yml` | Scheduled pipeline and newsletter |
@@ -83,10 +114,14 @@ Run the pipeline locally:
 $env:FRED_API_KEY = "your-free-fred-key"
 node scripts/fetch-data.mjs
 
-# Optional: AI summaries
-$env:OPENROUTER_API_KEY = "sk-or-..."
-$env:AI_MODEL = "meta-llama/llama-3.3-70b-instruct:free"
+# Optional: AI summaries and judgements (any OpenAI-compatible endpoint)
+$env:AI_API_KEY = "your-provider-key"
+$env:AI_BASE_URL = "https://openrouter.ai/api/v1"
+$env:AI_MODEL = "your-model-id"
 node scripts/ai-summary.mjs
+
+# Official-source analysis (works without AI; uses rules-based judgements)
+node scripts/analysis.mjs
 
 # Preview an email without sending
 node scripts/send-email.mjs --frequency=weekly --dry-run --force
@@ -124,9 +159,11 @@ window.EconEkoConfig = {
 | Type | Name | Notes |
 | --- | --- | --- |
 | Secret | `FRED_API_KEY` | Optional. Free: https://fred.stlouisfed.org/docs/api/api_key.html. Without it the pipeline uses FRED's public CSV export. |
-| Secret | `OPENROUTER_API_KEY` | Free models: https://openrouter.ai/models?max_price=0 |
+| Secret | `AI_API_KEY` | Optional provider key (NVIDIA NIM, DeepSeek, OpenAI, etc.) |
+| Secret | `OPENROUTER_API_KEY` | Alternative to `AI_API_KEY`. Free models: https://openrouter.ai/models?max_price=0 |
 | Secret | `MAILERLITE_API_KEY` | MailerLite → Integrations → API |
-| Variable | `AI_MODEL` | e.g. a currently-free OpenRouter model ID |
+| Variable | `AI_BASE_URL` | OpenAI-compatible base URL; defaults to OpenRouter |
+| Variable | `AI_MODEL` | Model ID supported by that provider |
 | Variable | `AI_MODEL_FALLBACKS` | Comma-separated alternatives |
 | Variable | `SITE_URL` | Public site URL used in emails |
 | Variable | `EMAIL_FROM` | Verified sender address |

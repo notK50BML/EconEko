@@ -1,0 +1,481 @@
+#!/usr/bin/env node
+/* ==========================================================================
+   EconEko — evidence-grounded analysis (pilot: Singapore GDP and US CPI)
+
+   Builds data/analysis.json with three deliberately separated voices:
+     1. calculated facts;
+     2. attributed, verified official-source text;
+     3. an explicitly labelled EconEko judgement (AI when configured, rules
+        otherwise). No judgement is published for curated fallback data.
+
+   Usage: node scripts/analysis.mjs [--force]
+   Environment: AI_API_KEY or OPENROUTER_API_KEY, AI_BASE_URL, AI_MODEL,
+                AI_MODEL_FALLBACKS
+   ========================================================================== */
+
+import fs from "node:fs/promises";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { fetchText, sleep } from "./lib/http.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const FORCE = process.argv.includes("--force");
+const API_KEY = (process.env.AI_API_KEY || process.env.OPENROUTER_API_KEY || "").trim();
+const BASE_URL = (process.env.AI_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/+$/, "");
+const MODELS = [process.env.AI_MODEL, ...(process.env.AI_MODEL_FALLBACKS || "").split(",")]
+  .map((value) => (value || "").trim())
+  .filter(Boolean);
+
+const MONTHS = {
+  jan: "January", feb: "February", mar: "March", apr: "April",
+  may: "May", jun: "June", jul: "July", aug: "August",
+  sep: "September", oct: "October", nov: "November", dec: "December"
+};
+const QUARTER_WORDS = { 1: "First", 2: "Second", 3: "Third", 4: "Fourth" };
+
+async function readJson(file, fallback) {
+  try {
+    return JSON.parse(await fs.readFile(file, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+const asNumber = (value) => {
+  const number = Number(String(value ?? "").replace(/[^0-9.+-]/g, ""));
+  return Number.isFinite(number) ? number : null;
+};
+const fixed = (value, digits = 1) => Number(value).toFixed(digits);
+const flat = (value) => String(value || "").replace(/\s+/g, " ").trim();
+const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
+const median = (values) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+};
+const round = (value, digits = 1) => Number(value.toFixed(digits));
+const hash = (value) => crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+function htmlToText(html) {
+  return String(html)
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(?:p|div|h[1-6]|li|tr|pre|section|article)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;|&#0?39;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .split(/\r?\n/)
+    .map((line) => line.replace(/[\t ]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function anchors(html) {
+  const result = [];
+  for (const match of String(html).matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    result.push({ href: match[1], text: flat(htmlToText(match[2])) });
+  }
+  return result;
+}
+
+const absoluteUrl = (href, base) => new URL(href, base).toString();
+
+async function fetchAllowed(url, allowedDomains) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" || !allowedDomains.includes(parsed.hostname)) {
+    throw new Error(`Source is not allowlisted: ${url}`);
+  }
+  return fetchText(
+    url,
+    { headers: { Accept: "text/html,application/xhtml+xml" } },
+    { retries: 1, timeout: 20000 }
+  );
+}
+
+function parsePeriod(period) {
+  const quarter = String(period).match(/(\d)Q\s*(20\d{2})/i);
+  if (quarter) {
+    return { year: quarter[2], quarter: Number(quarter[1]), quarterWord: QUARTER_WORDS[Number(quarter[1])] };
+  }
+  const month = String(period).match(/([A-Z][a-z]{2})\s+(20\d{2})/);
+  if (month) return { year: month[2], month: MONTHS[month[1].toLowerCase()] };
+  return { year: String(period).match(/20\d{2}/)?.[0] || "" };
+}
+
+function buildObservation(id, config, live) {
+  const region = live[config.region];
+  const item = region.summary?.[config.indicator];
+  const history = (region.chart?.data || []).map(Number).filter(Number.isFinite);
+  const value = asNumber(item.value);
+  const change = asNumber(item.change) ?? 0;
+  const average = history.length ? mean(history) : value;
+  const med = history.length ? median(history) : value;
+  const mad = history.length ? median(history.map((entry) => Math.abs(entry - med))) : 0;
+  const robustZ = mad > 0 ? (0.6745 * (value - med)) / mad : 0;
+  const previous = config.region === "singapore" ? "quarter" : "month";
+  const direction = Math.abs(change) < 0.05 ? "unchanged" : change > 0 ? "up" : "down";
+
+  const first = config.indicator === "gdp"
+    ? `Singapore’s real GDP grew ${fixed(value)}% year on year in ${item.period}.`
+    : `US consumer-price inflation was ${fixed(value)}% year on year in ${item.period}.`;
+  const second = Math.abs(change) < 0.05
+    ? `That was unchanged from the previous ${previous}.`
+    : `That was ${fixed(Math.abs(change))} percentage points ${change > 0 ? "higher" : "lower"} than the previous ${previous}.`;
+  const third = history.length
+    ? `Across the ${history.length} periods shown, the reading averaged ${fixed(average)}% and ranged from ${fixed(Math.min(...history))}% to ${fixed(Math.max(...history))}%.`
+    : "No recent comparison series is available.";
+
+  return {
+    id,
+    region: config.region,
+    indicator: config.indicator,
+    title: config.title,
+    value,
+    unit: item.unit,
+    period: item.period,
+    change,
+    direction,
+    publisher: item.source,
+    periodInfo: parsePeriod(item.period),
+    context: {
+      observations: history.length,
+      average: round(average),
+      median: round(med),
+      minimum: history.length ? Math.min(...history) : value,
+      maximum: history.length ? Math.max(...history) : value,
+      robustZScore: round(robustZ, 2)
+    },
+    facts: [first, second, third]
+  };
+}
+
+function rulesJudgement(observation, officialVerified) {
+  const { average } = observation.context;
+  const { value, change } = observation;
+  let text;
+
+  if (observation.indicator === "gdp") {
+    if (change < -0.05 && value >= average) {
+      text = "I believe Singapore’s economy remains comparatively strong, although growth momentum eased in the latest quarter.";
+    } else if (change > 0.05 && value >= average) {
+      text = "I believe Singapore’s economic momentum is strengthening, with growth running above its recent average.";
+    } else if (value < average) {
+      text = "I believe Singapore’s growth is softer than its recent norm, but the latest reading alone does not establish a downturn.";
+    } else {
+      text = "I believe Singapore’s growth is broadly steady for now; the latest reading does not yet signal a decisive change in direction.";
+    }
+  } else {
+    if (Math.abs(change) < 0.05 && value >= average) {
+      text = "I believe US inflation remains elevated but is currently stable; the latest year-on-year reading does not signal a fresh acceleration.";
+    } else if (change > 0.05 && value >= average) {
+      text = "I believe US price pressures are strengthening, with inflation running above its recent average.";
+    } else if (change < -0.05 && value >= average) {
+      text = "I believe US inflation remains elevated even though price pressures eased in the latest period.";
+    } else if (value < average) {
+      text = "I believe US price pressures are softer than their recent norm, although one release is not enough to confirm a sustained decline.";
+    } else {
+      text = "I believe US inflation is broadly consistent with its recent range, with no clear new direction in the latest release.";
+    }
+  }
+
+  return {
+    text,
+    counterpoint: "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+    basis: observation.facts,
+    evidence: officialVerified
+      ? "Official data and a matching publisher release"
+      : "Official data; no matching publisher release text was verified",
+    origin: "rules",
+    generatedAt: new Date().toISOString()
+  };
+}
+
+async function singaporeEvidence(config, observation) {
+  const html = await fetchAllowed(config.keyIndicatorsUrl, config.allowedDomains);
+  const text = flat(htmlToText(html));
+  const expected = `${observation.value > 0 ? "+" : ""}${fixed(observation.value)}% Real GDP, ${observation.period} (YoY)`;
+  const periodMatch = text.includes(`Real GDP, ${observation.period} (YoY)`);
+  const valueMatch = text.includes(expected);
+  const retrievedAt = new Date().toISOString();
+  const sources = [];
+
+  if (periodMatch && valueMatch) {
+    sources.push({
+      id: "SG-KEI",
+      publisher: config.publisher,
+      title: "Key Economic Indicators",
+      url: config.keyIndicatorsUrl,
+      period: observation.period,
+      retrievedAt,
+      periodMatch,
+      valueMatch,
+      excerpt: expected,
+      attribution: `According to METI’s Key Economic Indicators, Singapore’s real GDP grew ${fixed(observation.value)}% year on year in ${observation.period}.`
+    });
+  }
+
+  try {
+    const indexHtml = await fetchAllowed(config.reportIndexUrl, config.allowedDomains);
+    const { year, quarterWord } = observation.periodInfo;
+    const reportTitle = `Economic Survey of Singapore ${quarterWord} Quarter ${year}`;
+    const wanted = reportTitle.toLowerCase();
+    const match = anchors(indexHtml).find((anchor) => anchor.text.toLowerCase().includes(wanted));
+
+    if (match) {
+      const reportUrl = absoluteUrl(match.href, config.reportIndexUrl);
+      const reportHtml = await fetchAllowed(reportUrl, config.allowedDomains);
+      const reportLinks = anchors(reportHtml);
+      const pressRelease = reportLinks.find((anchor) => /\/PR_[^/]+\.pdf$/i.test(anchor.href));
+      const fullReport = reportLinks.find((anchor) => /\/FullReport_[^/]+\.pdf$/i.test(anchor.href));
+
+      sources.push({
+        id: "SG-ESS",
+        publisher: config.publisher,
+        title: reportTitle,
+        url: reportUrl,
+        period: observation.period,
+        retrievedAt,
+        periodMatch: true,
+        valueMatch: null,
+        excerpt: null,
+        attribution: null
+      });
+
+      for (const [id, link, label] of [
+        ["SG-PR", pressRelease, "Official press release (PDF)"],
+        ["SG-FULL", fullReport, "Full Economic Survey (PDF)"]
+      ]) {
+        if (link) {
+          sources.push({
+            id,
+            publisher: config.publisher,
+            title: `${reportTitle} — ${label}`,
+            url: absoluteUrl(link.href, reportUrl),
+            period: observation.period,
+            retrievedAt,
+            periodMatch: true,
+            valueMatch: null,
+            excerpt: null,
+            attribution: null
+          });
+        }
+      }
+    }
+  } catch (error) {
+    console.warn(`[analysis] Singapore report discovery failed: ${error.message}`);
+  }
+
+  return sources;
+}
+
+function trimExcerpt(text, maximum = 850) {
+  const clean = flat(text);
+  if (clean.length <= maximum) return clean;
+  const shortened = clean.slice(0, maximum);
+  const sentenceEnd = Math.max(shortened.lastIndexOf(". "), shortened.lastIndexOf("? "), shortened.lastIndexOf("! "));
+  return sentenceEnd > maximum * 0.55 ? shortened.slice(0, sentenceEnd + 1) : `${shortened.trim()}…`;
+}
+
+async function usCpiEvidence(config, observation) {
+  const html = await fetchAllowed(config.releaseUrl, config.allowedDomains);
+  const text = htmlToText(html);
+  const { month, year } = observation.periodInfo;
+  if (!month || !year) return [];
+
+  const heading = `CONSUMER PRICE INDEX - ${month.toUpperCase()} ${year}`;
+  const headingIndex = text.indexOf(heading);
+  if (headingIndex < 0) {
+    console.warn(`[analysis] Current BLS CPI release does not match ${observation.period}; no quotation used.`);
+    return [];
+  }
+
+  const section = text.slice(headingIndex, text.indexOf("Table A.", headingIndex) > 0 ? text.indexOf("Table A.", headingIndex) : undefined);
+  const valuePattern = new RegExp(`(?:increased|rose|decreased|fell)\\s+${fixed(observation.value)}\\s+percent`, "i");
+  const valueMatch = valuePattern.test(section) && /12 months/i.test(section);
+  const paragraphs = section
+    .split(/\n\s*\n/)
+    .map(flat)
+    .filter((paragraph) => paragraph.length >= 100 && /index|CPI/i.test(paragraph));
+
+  const driver = paragraphs.find((paragraph) => /largest contributor|energy index|gasoline/i.test(paragraph));
+  const core = paragraphs.find((paragraph) =>
+    paragraph !== driver && /all items less food and energy/i.test(paragraph) && paragraph.length < 1200
+  );
+  const excerpts = [driver, core].filter(Boolean).map((paragraph) => trimExcerpt(paragraph));
+  if (!excerpts.length && paragraphs[0]) excerpts.push(trimExcerpt(paragraphs[0]));
+
+  return [{
+    id: "US-BLS-CPI",
+    publisher: config.publisher,
+    title: `Consumer Price Index Summary — ${month} ${year}`,
+    url: config.releaseUrl,
+    period: observation.period,
+    retrievedAt: new Date().toISOString(),
+    periodMatch: true,
+    valueMatch,
+    excerpt: excerpts.join("\n\n"),
+    attribution: `According to the BLS Consumer Price Index release for ${month} ${year}:`
+  }];
+}
+
+function validateAiJudgement(candidate) {
+  if (!candidate || typeof candidate !== "object") return false;
+  const text = String(candidate.judgement || "").trim();
+  const counterpoint = String(candidate.counterpoint || "").trim();
+  if (!text.startsWith("I believe") || text.length < 40 || text.length > 360) return false;
+  if (!counterpoint || counterpoint.length > 300) return false;
+  if (/according to|invest|buy|sell|guarantee|certain to/i.test(text)) return false;
+  // The judgement should explain, not introduce new numeric claims.
+  const numbers = `${text} ${counterpoint}`.match(/-?\d+(?:\.\d+)?/g) || [];
+  return numbers.every((value) => Number(value) >= 1900 && Number(value) <= 2100);
+}
+
+async function callModel(messages, model) {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch(`${BASE_URL}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${API_KEY}` },
+        body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: 300 })
+      });
+      if (response.status === 429 || response.status >= 500) throw new Error(`HTTP ${response.status}`);
+      if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 160)}`);
+      const json = await response.json();
+      const content = json?.choices?.[0]?.message?.content;
+      return Array.isArray(content) ? content.map((part) => part?.text || "").join(" ") : String(content || "");
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) await sleep(1200 * Math.pow(2, attempt));
+    }
+  }
+  throw lastError;
+}
+
+async function aiJudgement(observation, sources, fallback, previous, inputHash) {
+  if (!FORCE && previous?.inputHash === inputHash && String(previous.origin || "").startsWith("ai:")) {
+    return previous;
+  }
+  if (!API_KEY || !MODELS.length) return fallback;
+
+  const evidence = sources
+    .filter((source) => source.excerpt)
+    .map((source) => ({ id: source.id, publisher: source.publisher, title: source.title, excerpt: source.excerpt }));
+  const messages = [
+    {
+      role: "system",
+      content:
+        "Write a cautious macroeconomic interpretation using only the supplied observation and evidence. " +
+        "Return JSON only with keys judgement, counterpoint, and basis (an array of up to two strings). " +
+        "judgement must begin exactly 'I believe', be 1-2 sentences, and contain no numbers. " +
+        "counterpoint must state what could undermine the judgement and contain no numbers. " +
+        "Do not use 'according to', do not invent causes, do not forecast, and do not give investment advice."
+    },
+    {
+      role: "user",
+      content: JSON.stringify({ observation: { title: observation.title, facts: observation.facts, context: observation.context }, evidence })
+    }
+  ];
+
+  for (const model of MODELS) {
+    try {
+      const raw = await callModel(messages, model);
+      const candidate = JSON.parse(raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
+      if (!validateAiJudgement(candidate)) {
+        console.warn(`[analysis] ${observation.id}: ${model} judgement failed validation`);
+        continue;
+      }
+      return {
+        text: candidate.judgement.trim(),
+        counterpoint: candidate.counterpoint.trim(),
+        // Keep the displayed factual basis deterministic; model prose is confined
+        // to the explicitly labelled judgement and counterpoint.
+        basis: observation.facts,
+        evidence: fallback.evidence,
+        origin: `ai:${model}`,
+        generatedAt: new Date().toISOString(),
+        inputHash
+      };
+    } catch (error) {
+      console.warn(`[analysis] ${observation.id}: ${model} failed: ${error.message}`);
+    }
+  }
+  return fallback;
+}
+
+async function main() {
+  const live = await readJson(path.join(ROOT, "data", "live.json"), null);
+  if (!live) throw new Error("data/live.json is missing; run scripts/fetch-data.mjs first");
+  const registry = await readJson(path.join(ROOT, "scripts", "analysis-sources.json"), {});
+  const previous = await readJson(path.join(ROOT, "data", "analysis.json"), null);
+  const analysis = {};
+
+  for (const [id, config] of Object.entries(registry)) {
+    const region = live[config.region];
+    if (!region || region.live === false || !region.summary?.[config.indicator]) {
+      console.warn(`[analysis] ${id}: skipped because the region is not live`);
+      continue;
+    }
+
+    const observation = buildObservation(id, config, live);
+    let sources = [];
+    try {
+      sources = config.region === "singapore"
+        ? await singaporeEvidence(config, observation)
+        : await usCpiEvidence(config, observation);
+    } catch (error) {
+      console.warn(`[analysis] ${id}: official evidence unavailable: ${error.message}`);
+    }
+
+    const officialVerified = sources.some((source) => source.periodMatch && source.valueMatch);
+    const fallback = rulesJudgement(observation, officialVerified);
+    const judgementInput = {
+      facts: observation.facts,
+      context: observation.context,
+      evidence: sources.map((source) => ({ id: source.id, excerpt: source.excerpt }))
+    };
+    const inputHash = hash(judgementInput);
+    const judgement = await aiJudgement(
+      observation,
+      sources,
+      { ...fallback, inputHash },
+      previous?.analysis?.[id]?.judgement,
+      inputHash
+    );
+
+    analysis[id] = {
+      ...observation,
+      sources,
+      judgement,
+      verification: {
+        dataLive: true,
+        officialPeriodVerified: sources.some((source) => source.periodMatch),
+        officialValueVerified: officialVerified,
+        judgementValidated: judgement.origin === "rules" || String(judgement.origin).startsWith("ai:")
+      }
+    };
+    console.log(`[analysis] ${id}: ${sources.length} source(s), judgement=${judgement.origin}`);
+  }
+
+  const output = {
+    generatedAt: new Date().toISOString(),
+    methodology: "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
+    analysis
+  };
+  await fs.writeFile(path.join(ROOT, "data", "analysis.json"), `${JSON.stringify(output, null, 2)}\n`, "utf8");
+  console.log(`[analysis] Wrote data/analysis.json (${Object.keys(analysis).length} indicators)`);
+}
+
+main().catch((error) => {
+  console.error(`[analysis] Fatal: ${error.stack || error.message}`);
+  process.exit(1);
+});

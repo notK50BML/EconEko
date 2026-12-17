@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-17T04:05:13.709Z",
+  "methodology": "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
+  "analysis": {
+    "singaporeGdp": {
+      "id": "singaporeGdp",
+      "region": "singapore",
+      "indicator": "gdp",
+      "title": "Singapore real GDP",
+      "value": 6.1,
+      "unit": "% y/y",
+      "period": "3Q 2026",
+      "change": -0.3,
+      "direction": "down",
+      "publisher": "METI • Key Economic Indicators / SingStat",
+      "periodInfo": {
+        "year": "2026",
+        "quarter": 3,
+        "quarterWord": "Third"
+      },
+      "context": {
+        "observations": 8,
+        "average": 5.5,
+        "median": 5.6,
+        "minimum": 4.5,
+        "maximum": 6.4,
+        "robustZScore": 0.57
+      },
+      "facts": [
+        "Singapore’s real GDP grew 6.1% year on year in 3Q 2026.",
+        "That was 0.3 percentage points lower than the previous quarter.",
+        "Across the 8 periods shown, the reading averaged 5.5% and ranged from 4.5% to 6.4%."
+      ],
+      "sources": [
+        {
+          "id": "SG-KEI",
+          "publisher": "Singapore Ministry of Energy, Trade and Industry (METI)",
+          "title": "Key Economic Indicators",
+          "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
+          "period": "3Q 2026",
+          "retrievedAt": "2026-12-17T04:05:13.612Z",
+          "periodMatch": true,
+          "valueMatch": true,
+          "excerpt": "+6.1% Real GDP, 3Q 2026 (YoY)",
+          "attribution": "According to METI’s Key Economic Indicators, Singapore’s real GDP grew 6.1% year on year in 3Q 2026."
+        },
+        {
+          "id": "SG-ESS",
+          "publisher": "Singapore Ministry of Energy, Trade and Industry (METI)",
+          "title": "Economic Survey of Singapore Third Quarter 2026",
+          "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/economic-survey-of-singapore-third-quarter-2026/",
+          "period": "3Q 2026",
+          "retrievedAt": "2026-12-17T04:05:13.612Z",
+          "periodMatch": true,
+          "valueMatch": null,
+          "excerpt": null,
+          "attribution": null
+        },
+        {
+          "id": "SG-PR",
+          "publisher": "Singapore Ministry of Energy, Trade and Industry (METI)",
+          "title": "Economic Survey of Singapore Third Quarter 2026 — Official press release (PDF)",
+          "url": "https://isomer-user-content.by.gov.sg/1004/e37dff42-ee1b-4f51-884e-746da0a0ab2e/PR_3Q26.pdf",
+          "period": "3Q 2026",
+          "retrievedAt": "2026-12-17T04:05:13.612Z",
+          "periodMatch": true,
+          "valueMatch": null,
+          "excerpt": null,
+          "attribution": null
+        },
+        {
+          "id": "SG-FULL",
+          "publisher": "Singapore Ministry of Energy, Trade and Industry (METI)",
+          "title": "Economic Survey of Singapore Third Quarter 2026 — Full Economic Survey (PDF)",
+          "url": "https://isomer-user-content.by.gov.sg/1004/65a17fc0-e2cb-41ba-be32-40f33ca73b1d/FullReport_3Q26.pdf",
+          "period": "3Q 2026",
+          "retrievedAt": "2026-12-17T04:05:13.612Z",
+          "periodMatch": true,
+          "valueMatch": null,
+          "excerpt": null,
+          "attribution": null
+        }
+      ],
+      "judgement": {
+        "text": "I believe Singapore’s economy remains comparatively strong, although growth momentum eased in the latest quarter.",
+        "counterpoint": "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+        "basis": [
+          "Singapore’s real GDP grew 6.1% year on year in 3Q 2026.",
+          "That was 0.3 percentage points lower than the previous quarter.",
+          "Across the 8 periods shown, the reading averaged 5.5% and ranged from 4.5% to 6.4%."
+        ],
+        "evidence": "Official data and a matching publisher release",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T04:05:13.659Z",
+        "inputHash": "fc02aa1e474b4d00254322ce7e1882ebe1756447df28a17bcc0bf068d03da648"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": true,
+        "judgementValidated": true
+      }
+    },
+    "usCpi": {
+      "id": "usCpi",
+      "region": "us",
+      "indicator": "cpi",
+      "title": "US consumer-price inflation",
+      "value": 3.7,
+      "unit": "% y/y",
+      "period": "Nov 2026",
+      "change": 0,
+      "direction": "unchanged",
+      "publisher": "FRED / BLS",
+      "periodInfo": {
+        "year": "2026",
+        "month": "November"
+      },
+      "context": {
+        "observations": 7,
+        "average": 3.7,
+        "median": 3.7,
+        "minimum": 3.3,
+        "maximum": 4.2,
+        "robustZScore": 0
+      },
+      "facts": [
+        "US consumer-price inflation was 3.7% year on year in Nov 2026.",
+        "That was unchanged from the previous month.",
+        "Across the 7 periods shown, the reading averaged 3.7% and ranged from 3.3% to 4.2%."
+      ],
+      "sources": [
+        {
+          "id": "US-BLS-CPI",
+          "publisher": "U.S. Bureau of Labor Statistics (BLS)",
+          "title": "Consumer Price Index Summary — November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
+          "period": "Nov 2026",
+          "retrievedAt": "2026-12-17T04:05:13.709Z",
+          "periodMatch": true,
+          "valueMatch": true,
+          "excerpt": "The energy index declined 4.6 percent over the month following a 0.7-percent increase in October. The index for gasoline fell 8.6 percent in November and was the largest contributor to the monthly all items decrease, more than offsetting increases in other major indexes. The food index increased 0.5 percent in November, as the food at home index rose 0.6 percent and the food away from home index increased 0.3 percent.\n\nThe index for all items less food and energy rose 0.2 percent in November after rising 0.3 percent in each of the preceding 3 months. The shelter index rose 0.4 percent over the month. Other indexes that increased in November include household furnishings and operations, motor vehicle insurance, communication, personal care, and new vehicles. Conversely, the index for used cars and trucks and the index for apparel were among the few major indexes that decreased in November.",
+          "attribution": "According to the BLS Consumer Price Index release for November 2026:"
+        }
+      ],
+      "judgement": {
+        "text": "I believe US inflation remains elevated but is currently stable; the latest year-on-year reading does not signal a fresh acceleration.",
+        "counterpoint": "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+        "basis": [
+          "US consumer-price inflation was 3.7% year on year in Nov 2026.",
+          "That was unchanged from the previous month.",
+          "Across the 7 periods shown, the reading averaged 3.7% and ranged from 3.3% to 4.2%."
+        ],
+        "evidence": "Official data and a matching publisher release",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T04:05:13.709Z",
+        "inputHash": "3870cd2ea1fe4295dc5d2785b052cd5a8a109571a7eefb28dec8f248121d7bcd"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": true,
+        "judgementValidated": true
+      }
+    }
+  }
+}
