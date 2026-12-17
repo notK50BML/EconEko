@@ -44,9 +44,10 @@ curated fallback in `data/sample-data.js` is displayed and labelled as such.
 
 ### Evidence-grounded analysis
 
-`scripts/analysis.mjs` currently covers **Singapore real GDP** and **US CPI**.
-It writes `data/analysis.json`, rendered by `js/analysis.js` in three distinct
-voices:
+`scripts/analysis.mjs` covers **Singapore real GDP**, plus **US GDP, CPI, core
+PCE, unemployment, payrolls and the federal funds rate**. Sources include METI,
+BEA, BLS release feeds and the latest FOMC statement. It writes
+`data/analysis.json`, rendered by `js/analysis.js` in three distinct voices:
 
 1. **The data** — deterministic comparisons using the latest value and recent
    chart history.
@@ -61,8 +62,12 @@ voices:
    contain no new numeric claims. Failures fall back to rules.
 
 Analysis is skipped for curated fallback regions. The source registry lives in
-`scripts/analysis-sources.json`; adding another pilot means adding its registry
-entry, source-specific verifier, and a frontend mount.
+`scripts/analysis-sources.json`; adding another indicator means adding its
+registry entry and source-specific verifier. On pages with multiple analyses,
+an accessible tab switcher selects the indicator and **Download JSON** exports
+the active observation, evidence, sources and judgement. FOMC statements are
+treated as policy context and are never presented as verification of FRED's
+monthly effective-rate average.
 
 ---
 

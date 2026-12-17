@@ -33,6 +33,7 @@ const MONTHS = {
   sep: "September", oct: "October", nov: "November", dec: "December"
 };
 const QUARTER_WORDS = { 1: "First", 2: "Second", 3: "Third", 4: "Fourth" };
+const QUARTER_ORDINALS = { 1: "1st", 2: "2nd", 3: "3rd", 4: "4th" };
 
 async function readJson(file, fallback) {
   try {
@@ -111,7 +112,12 @@ async function fetchAllowed(url, allowedDomains) {
 function parsePeriod(period) {
   const quarter = String(period).match(/(\d)Q\s*(20\d{2})/i);
   if (quarter) {
-    return { year: quarter[2], quarter: Number(quarter[1]), quarterWord: QUARTER_WORDS[Number(quarter[1])] };
+    return {
+      year: quarter[2],
+      quarter: Number(quarter[1]),
+      quarterWord: QUARTER_WORDS[Number(quarter[1])],
+      quarterOrdinal: QUARTER_ORDINALS[Number(quarter[1])]
+    };
   }
   const month = String(period).match(/([A-Z][a-z]{2})\s+(20\d{2})/);
   if (month) return { year: month[2], month: MONTHS[month[1].toLowerCase()] };
@@ -121,30 +127,57 @@ function parsePeriod(period) {
 function buildObservation(id, config, live) {
   const region = live[config.region];
   const item = region.summary?.[config.indicator];
-  const history = (region.chart?.data || []).map(Number).filter(Number.isFinite);
+  const history = config.useRegionChart
+    ? (region.chart?.data || []).map(Number).filter(Number.isFinite)
+    : [];
   const value = asNumber(item.value);
   const change = asNumber(item.change) ?? 0;
   const average = history.length ? mean(history) : value;
   const med = history.length ? median(history) : value;
   const mad = history.length ? median(history.map((entry) => Math.abs(entry - med))) : 0;
   const robustZ = mad > 0 ? (0.6745 * (value - med)) / mad : 0;
-  const previous = config.region === "singapore" ? "quarter" : "month";
-  const direction = Math.abs(change) < 0.05 ? "unchanged" : change > 0 ? "up" : "down";
+  const previous = config.region === "singapore" || config.indicator === "gdp" ? "quarter" : "month";
+  const epsilon = config.indicator === "fedFunds" ? 0.005 : 0.05;
+  const direction = Math.abs(change) < epsilon ? "unchanged" : change > 0 ? "up" : "down";
+  const facts = [];
 
-  const first = config.indicator === "gdp"
-    ? `Singapore’s real GDP grew ${fixed(value)}% year on year in ${item.period}.`
-    : `US consumer-price inflation was ${fixed(value)}% year on year in ${item.period}.`;
-  const second = Math.abs(change) < 0.05
-    ? `That was unchanged from the previous ${previous}.`
-    : `That was ${fixed(Math.abs(change))} percentage points ${change > 0 ? "higher" : "lower"} than the previous ${previous}.`;
-  const third = history.length
-    ? `Across the ${history.length} periods shown, the reading averaged ${fixed(average)}% and ranged from ${fixed(Math.min(...history))}% to ${fixed(Math.max(...history))}%.`
-    : "No recent comparison series is available.";
+  if (config.indicator === "gdp" && config.region === "singapore") {
+    facts.push(`Singapore’s real GDP grew ${fixed(value)}% year on year in ${item.period}.`);
+  } else if (config.indicator === "gdp") {
+    facts.push(`US real GDP grew at a ${fixed(value)}% annualised pace in ${item.period}.`);
+  } else if (config.indicator === "cpi" || config.indicator === "pce") {
+    const measure = config.indicator === "pce" ? "core PCE" : "consumer-price";
+    facts.push(`US ${measure} inflation was ${fixed(value)}% year on year in ${item.period}.`);
+  } else if (config.indicator === "unemployment") {
+    facts.push(`The US unemployment rate was ${fixed(value)}% in ${item.period}.`);
+  } else if (config.indicator === "nonfarmPayrolls") {
+    facts.push(Math.abs(value) < 0.5
+      ? `US nonfarm payrolls were essentially unchanged in ${item.period}.`
+      : `US nonfarm payrolls ${value > 0 ? "increased" : "decreased"} by ${fixed(Math.abs(value), 0)}K jobs in ${item.period}.`);
+  } else if (config.indicator === "fedFunds") {
+    facts.push(`The US effective federal funds rate was ${fixed(value, 2)}% in ${item.period}.`);
+  }
+
+  if (config.indicator === "nonfarmPayrolls") {
+    facts.push(Math.abs(change) < 0.5
+      ? "The change in payrolls was unchanged from the previous month."
+      : `The monthly job change was ${fixed(Math.abs(change), 0)}K ${change > 0 ? "larger" : "smaller"} than the previous month.`);
+  } else {
+    const digits = config.indicator === "fedFunds" ? 2 : 1;
+    facts.push(Math.abs(change) < epsilon
+      ? `That was unchanged from the previous ${previous}.`
+      : `That was ${fixed(Math.abs(change), digits)} percentage points ${change > 0 ? "higher" : "lower"} than the previous ${previous}.`);
+  }
+
+  if (history.length) {
+    facts.push(`Across the ${history.length} periods shown, the reading averaged ${fixed(average)}% and ranged from ${fixed(Math.min(...history))}% to ${fixed(Math.max(...history))}%.`);
+  }
 
   return {
     id,
     region: config.region,
     indicator: config.indicator,
+    topic: config.topic,
     title: config.title,
     value,
     unit: item.unit,
@@ -161,45 +194,71 @@ function buildObservation(id, config, live) {
       maximum: history.length ? Math.max(...history) : value,
       robustZScore: round(robustZ, 2)
     },
-    facts: [first, second, third]
+    facts
   };
 }
 
 function rulesJudgement(observation, officialVerified) {
-  const { average } = observation.context;
+  const { average, observations } = observation.context;
   const { value, change } = observation;
+  const hasHistory = observations > 0;
   let text;
+  let counterpoint = "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.";
 
-  if (observation.indicator === "gdp") {
-    if (change < -0.05 && value >= average) {
-      text = "I believe Singapore’s economy remains comparatively strong, although growth momentum eased in the latest quarter.";
-    } else if (change > 0.05 && value >= average) {
-      text = "I believe Singapore’s economic momentum is strengthening, with growth running above its recent average.";
-    } else if (value < average) {
-      text = "I believe Singapore’s growth is softer than its recent norm, but the latest reading alone does not establish a downturn.";
+  if (observation.topic === "growth") {
+    const country = observation.region === "singapore" ? "Singapore’s" : "US";
+    if (change < -0.05 && (!hasHistory || value >= average)) {
+      text = `I believe ${country} economic growth remains comparatively strong, although momentum eased in the latest quarter.`;
+    } else if (change > 0.05 && (!hasHistory || value >= average)) {
+      text = `I believe ${country} economic momentum strengthened in the latest quarter${hasHistory ? ", with growth running above its recent average" : ""}.`;
+    } else if (hasHistory && value < average) {
+      text = `I believe ${country} growth is softer than its recent norm, but the latest reading alone does not establish a downturn.`;
     } else {
-      text = "I believe Singapore’s growth is broadly steady for now; the latest reading does not yet signal a decisive change in direction.";
+      text = `I believe ${country} growth is broadly steady for now; the latest reading does not yet signal a decisive change in direction.`;
+    }
+  } else if (observation.topic === "inflation") {
+    const measure = observation.indicator === "pce" ? "US underlying inflation" : "US inflation";
+    if (Math.abs(change) < 0.05) {
+      text = `I believe ${measure} remains elevated but is currently stable; the latest year-on-year reading does not signal a fresh acceleration.`;
+    } else if (change > 0.05) {
+      text = `I believe US price pressures are strengthening${hasHistory && value >= average ? ", with inflation running above its recent average" : ""}.`;
+    } else {
+      text = `I believe ${measure} remains elevated even though price pressures eased in the latest period.`;
+    }
+  } else if (observation.topic === "labour") {
+    if (change < -0.05) {
+      text = "I believe US labour-market conditions improved modestly in the latest month, although the unemployment rate is only one measure of slack.";
+    } else if (change > 0.05) {
+      text = "I believe US labour-market slack increased in the latest month, but one higher unemployment reading does not establish a trend.";
+    } else {
+      text = "I believe the US labour market is broadly stable for now; the latest unemployment rate does not indicate a clear change in direction.";
+    }
+  } else if (observation.topic === "jobs") {
+    counterpoint = "Payroll estimates can be revised, and one month of hiring does not establish a durable labour-market trend.";
+    if (value < 0) {
+      text = "I believe US hiring was broadly flat rather than clearly contracting, but the latest payroll decline warrants close attention.";
+    } else if (change > 0) {
+      text = "I believe US job creation strengthened in the latest month, although payroll revisions could change the picture.";
+    } else {
+      text = "I believe US job creation continued but lost momentum in the latest month.";
     }
   } else {
-    if (Math.abs(change) < 0.05 && value >= average) {
-      text = "I believe US inflation remains elevated but is currently stable; the latest year-on-year reading does not signal a fresh acceleration.";
-    } else if (change > 0.05 && value >= average) {
-      text = "I believe US price pressures are strengthening, with inflation running above its recent average.";
-    } else if (change < -0.05 && value >= average) {
-      text = "I believe US inflation remains elevated even though price pressures eased in the latest period.";
-    } else if (value < average) {
-      text = "I believe US price pressures are softer than their recent norm, although one release is not enough to confirm a sustained decline.";
+    counterpoint = "The effective rate is a monthly average, while FOMC decisions are dated; later policy moves may not appear in the latest observation.";
+    if (Math.abs(change) < 0.005) {
+      text = "I believe short-term US funding costs were stable in the latest month, but this backward-looking average does not reveal the Fed’s next move.";
+    } else if (change > 0) {
+      text = "I believe US short-term funding costs increased in the latest month, consistent with a firmer interest-rate environment.";
     } else {
-      text = "I believe US inflation is broadly consistent with its recent range, with no clear new direction in the latest release.";
+      text = "I believe US short-term funding costs eased in the latest month, although the policy outlook cannot be inferred from this series alone.";
     }
   }
 
   return {
     text,
-    counterpoint: "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+    counterpoint,
     basis: observation.facts,
     evidence: officialVerified
-      ? "Official data and a matching publisher release"
+      ? "Official data and a matching publisher release or policy statement"
       : "Official data; no matching publisher release text was verified",
     origin: "rules",
     generatedAt: new Date().toISOString()
@@ -389,6 +448,156 @@ async function usCpiEvidence(config, observation) {
   return usCpiFeedEvidence(config, observation);
 }
 
+async function beaEvidence(config, observation) {
+  const indexHtml = await fetchAllowed(config.indexUrl, config.allowedDomains);
+  const { month, year, quarterOrdinal } = observation.periodInfo;
+  const wanted = config.indicator === "gdp"
+    ? `${quarterOrdinal} Quarter ${year}`.toLowerCase()
+    : `Personal Income and Outlays, ${month} ${year}`.toLowerCase();
+  const match = anchors(indexHtml).find((anchor) => {
+    const title = anchor.text.toLowerCase();
+    return config.indicator === "gdp"
+      ? /\bgdp\b/i.test(anchor.text) && title.includes(wanted)
+      : title.includes(wanted);
+  });
+  if (!match) {
+    console.warn(`[analysis] BEA has no current release matching ${observation.period} for ${observation.id}.`);
+    return [];
+  }
+
+  const url = absoluteUrl(match.href, config.indexUrl);
+  const html = await fetchAllowed(url, config.allowedDomains);
+  const text = htmlToText(html);
+  const paragraphs = text.split(/\n\s*\n/).map(flat).filter((paragraph) => paragraph.length > 70);
+  let excerpt = "";
+  let valueMatch = false;
+
+  if (config.indicator === "gdp") {
+    const headline = paragraphs.find((paragraph) =>
+      /real gross domestic product/i.test(paragraph) && /increased at an annual rate/i.test(paragraph)
+    );
+    const drivers = paragraphs.find((paragraph) =>
+      /contributors to the increase in real GDP/i.test(paragraph) && paragraph.length < 1600
+    );
+    excerpt = [headline, drivers].filter(Boolean).join("\n\n");
+    valueMatch = new RegExp(`increased at an annual rate of ${fixed(observation.value)} percent`, "i").test(text);
+  } else {
+    const core = paragraphs.find((paragraph) =>
+      /PCE price index/i.test(paragraph) &&
+      /excluding food and energy/i.test(paragraph) &&
+      paragraph.includes(`${fixed(observation.value)} percent`)
+    );
+    const context = paragraphs.find((paragraph) =>
+      /PCE price index/i.test(paragraph) && /12 months|year ago|one year/i.test(paragraph)
+    );
+    excerpt = [...new Set([core, context].filter(Boolean))].join("\n\n");
+    valueMatch = Boolean(core);
+  }
+
+  return [{
+    id: `US-BEA-${config.indicator.toUpperCase()}`,
+    publisher: config.publisher,
+    title: match.text,
+    url,
+    period: observation.period,
+    retrievedAt: new Date().toISOString(),
+    periodMatch: true,
+    valueMatch,
+    excerpt: trimExcerpt(excerpt, 1100),
+    attribution: `According to BEA’s ${match.text}:`
+  }];
+}
+
+async function blsEmploymentEvidence(config, observation) {
+  const xml = await fetchAllowed(config.feedUrl, config.allowedDomains);
+  const { month, year } = observation.periodInfo;
+  const entries = [...String(xml).matchAll(/<entry>([\s\S]*?)<\/entry>/gi)].map((match) => match[1]);
+
+  for (const entry of entries) {
+    const title = xmlTag(entry, "title");
+    const content = xmlTag(entry, "content");
+    const published = xmlTag(entry, "published");
+    const link = entry.match(/<link[^>]*href=["']([^"']+)["']/i)?.[1] || "";
+    const publishedYear = Number(published.slice(0, 4));
+    const periodYear = Number(year);
+    if (
+      !content.toLowerCase().startsWith("total nonfarm payroll employment") &&
+      !content.toLowerCase().startsWith("both total nonfarm payroll employment")
+    ) {
+      continue;
+    }
+    if (!content.toLowerCase().includes(`in ${month.toLowerCase()}`)) continue;
+    if (![periodYear, periodYear + 1].includes(publishedYear)) continue;
+
+    let valueMatch;
+    if (config.indicator === "unemployment") {
+      valueMatch = new RegExp(`unemployment rate[^.]*${fixed(observation.value)} percent`, "i").test(content);
+    } else {
+      const jobs = Math.round(Math.abs(observation.value) * 1000).toLocaleString("en-US");
+      valueMatch = content.includes(jobs) && (observation.value >= 0 || content.includes(`-${jobs}`) || content.includes(`−${jobs}`));
+    }
+
+    return [{
+      id: `US-BLS-${config.indicator.toUpperCase()}`,
+      publisher: config.publisher,
+      title,
+      url: link,
+      period: observation.period,
+      retrievedAt: new Date().toISOString(),
+      periodMatch: true,
+      valueMatch,
+      excerpt: trimExcerpt(content),
+      attribution: `According to the BLS Employment Situation release for ${month} ${year}:`
+    }];
+  }
+
+  console.warn(`[analysis] BLS Employment Situation feed has no matching ${observation.period} entry.`);
+  return [];
+}
+
+async function fomcEvidence(config, observation) {
+  const year = new Date().getUTCFullYear();
+  const indexUrl = config.indexUrl.replace("{year}", String(year));
+  const indexHtml = await fetchAllowed(indexUrl, config.allowedDomains);
+  const match = anchors(indexHtml).find((anchor) =>
+    anchor.text.toLowerCase().includes("federal reserve issues fomc statement")
+  );
+  if (!match) return [];
+
+  const url = absoluteUrl(match.href, indexUrl);
+  const html = await fetchAllowed(url, config.allowedDomains);
+  const text = htmlToText(html);
+  const paragraphs = text.split(/\n\s*\n/).map(flat).filter((paragraph) => paragraph.length > 50);
+  const decision = paragraphs.find((paragraph) =>
+    /Committee decided to/i.test(paragraph) && /target range for the federal funds rate/i.test(paragraph)
+  );
+  const context = paragraphs.find((paragraph) => /Inflation remains elevated/i.test(paragraph));
+  const date = flat(text).match(/(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+20\d{2}/)?.[0] || "latest meeting";
+
+  return [{
+    id: "US-FOMC-STATEMENT",
+    publisher: config.publisher,
+    title: `Federal Reserve issues FOMC statement — ${date}`,
+    url,
+    period: date,
+    retrievedAt: new Date().toISOString(),
+    periodMatch: true,
+    valueMatch: null,
+    contextVerified: Boolean(decision),
+    excerpt: trimExcerpt([decision, context].filter(Boolean).join("\n\n"), 1000),
+    attribution: "According to the Federal Reserve’s latest FOMC statement:"
+  }];
+}
+
+async function getEvidence(config, observation) {
+  if (config.sourceType === "metiGdp") return singaporeEvidence(config, observation);
+  if (config.sourceType === "blsCpi") return usCpiEvidence(config, observation);
+  if (config.sourceType === "beaGdp" || config.sourceType === "beaPce") return beaEvidence(config, observation);
+  if (config.sourceType === "blsEmployment") return blsEmploymentEvidence(config, observation);
+  if (config.sourceType === "fomc") return fomcEvidence(config, observation);
+  throw new Error(`Unknown analysis source type: ${config.sourceType}`);
+}
+
 function validateAiJudgement(candidate) {
   if (!candidate || typeof candidate !== "object") return false;
   const text = String(candidate.judgement || "").trim();
@@ -491,9 +700,7 @@ async function main() {
     const observation = buildObservation(id, config, live);
     let sources = [];
     try {
-      sources = config.region === "singapore"
-        ? await singaporeEvidence(config, observation)
-        : await usCpiEvidence(config, observation);
+      sources = await getEvidence(config, observation);
     } catch (error) {
       console.warn(`[analysis] ${id}: official evidence unavailable: ${error.message}`);
     }
@@ -516,8 +723,9 @@ async function main() {
     }
 
     const sourceCacheUsed = sources.some((source) => source.reused);
-    const officialVerified = sources.some((source) => source.periodMatch && source.valueMatch);
-    const fallback = rulesJudgement(observation, officialVerified);
+    const officialValueVerified = sources.some((source) => source.periodMatch && source.valueMatch);
+    const officialContextVerified = sources.some((source) => source.periodMatch && source.contextVerified);
+    const fallback = rulesJudgement(observation, officialValueVerified || officialContextVerified);
     if (sourceCacheUsed) fallback.evidence += " (retrieved earlier)";
     const judgementInput = {
       facts: observation.facts,
@@ -540,7 +748,8 @@ async function main() {
       verification: {
         dataLive: true,
         officialPeriodVerified: sources.some((source) => source.periodMatch),
-        officialValueVerified: officialVerified,
+        officialValueVerified,
+        officialContextVerified,
         sourceCacheUsed,
         judgementValidated: judgement.origin === "rules" || String(judgement.origin).startsWith("ai:")
       }

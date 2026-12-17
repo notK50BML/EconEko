@@ -1420,6 +1420,52 @@ html.dark .summary-foot { border-top-color: var(--border-soft); color: var(--mut
 
 .analysis-documents ul { margin-top: 0.65rem; }
 
+.analysis-explorer-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.analysis-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.analysis-tab,
+.analysis-export {
+  padding: 0.45rem 0.75rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.analysis-tab:hover,
+.analysis-export:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.analysis-tab[aria-selected="true"] {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.analysis-export {
+  flex: none;
+  margin-left: auto;
+  color: var(--primary);
+}
+
 .analysis-footer {
   margin-top: 1.25rem;
   padding: 1rem 1.5rem;

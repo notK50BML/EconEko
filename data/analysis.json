@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-17T05:26:36.881Z",
+  "generatedAt": "2026-12-17T10:34:18.970Z",
   "methodology": "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
   "analysis": {
     "singaporeGdp": {
       "id": "singaporeGdp",
       "region": "singapore",
       "indicator": "gdp",
+      "topic": "growth",
       "title": "Singapore real GDP",
       "value": 6.1,
       "unit": "% y/y",
@@ -16,7 +17,8 @@
       "periodInfo": {
         "year": "2026",
         "quarter": 3,
-        "quarterWord": "Third"
+        "quarterWord": "Third",
+        "quarterOrdinal": "3rd"
       },
       "context": {
         "observations": 8,
@@ -38,7 +40,7 @@
           "title": "Key Economic Indicators",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:26:35.617Z",
+          "retrievedAt": "2026-12-17T10:34:13.920Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "+6.1% Real GDP, 3Q 2026 (YoY)",
@@ -50,7 +52,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/economic-survey-of-singapore-third-quarter-2026/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:26:35.617Z",
+          "retrievedAt": "2026-12-17T10:34:13.920Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -62,7 +64,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Official press release (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/e37dff42-ee1b-4f51-884e-746da0a0ab2e/PR_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:26:35.617Z",
+          "retrievedAt": "2026-12-17T10:34:13.920Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -74,7 +76,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Full Economic Survey (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/65a17fc0-e2cb-41ba-be32-40f33ca73b1d/FullReport_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:26:35.617Z",
+          "retrievedAt": "2026-12-17T10:34:13.920Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -82,22 +84,88 @@
         }
       ],
       "judgement": {
-        "text": "I believe Singapore’s economy remains comparatively strong, although growth momentum eased in the latest quarter.",
+        "text": "I believe Singapore’s economic growth remains comparatively strong, although momentum eased in the latest quarter.",
         "counterpoint": "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
         "basis": [
           "Singapore’s real GDP grew 6.1% year on year in 3Q 2026.",
           "That was 0.3 percentage points lower than the previous quarter.",
           "Across the 8 periods shown, the reading averaged 5.5% and ranged from 4.5% to 6.4%."
         ],
-        "evidence": "Official data and a matching publisher release",
+        "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-17T05:26:36.567Z",
+        "generatedAt": "2026-12-17T10:34:14.126Z",
         "inputHash": "fc02aa1e474b4d00254322ce7e1882ebe1756447df28a17bcc0bf068d03da648"
       },
       "verification": {
         "dataLive": true,
         "officialPeriodVerified": true,
         "officialValueVerified": true,
+        "officialContextVerified": false,
+        "sourceCacheUsed": false,
+        "judgementValidated": true
+      }
+    },
+    "usGdp": {
+      "id": "usGdp",
+      "region": "us",
+      "indicator": "gdp",
+      "topic": "growth",
+      "title": "US real GDP",
+      "value": 4.3,
+      "unit": "% q/q annualized",
+      "period": "3Q 2026",
+      "change": 2.1,
+      "direction": "up",
+      "publisher": "FRED / BEA",
+      "periodInfo": {
+        "year": "2026",
+        "quarter": 3,
+        "quarterWord": "Third",
+        "quarterOrdinal": "3rd"
+      },
+      "context": {
+        "observations": 0,
+        "average": 4.3,
+        "median": 4.3,
+        "minimum": 4.3,
+        "maximum": 4.3,
+        "robustZScore": 0
+      },
+      "facts": [
+        "US real GDP grew at a 4.3% annualised pace in 3Q 2026.",
+        "That was 2.1 percentage points higher than the previous quarter."
+      ],
+      "sources": [
+        {
+          "id": "US-BEA-GDP",
+          "publisher": "U.S. Bureau of Economic Analysis (BEA)",
+          "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+          "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+          "period": "3Q 2026",
+          "retrievedAt": "2026-12-17T10:34:16.777Z",
+          "periodMatch": true,
+          "valueMatch": true,
+          "excerpt": "Real gross domestic product (GDP ) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending, and government spending that were partly offset by a decrease in exports. Imports, which are a subtraction in the calculation of GDP, increased.",
+          "attribution": "According to BEA’s GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026:"
+        }
+      ],
+      "judgement": {
+        "text": "I believe US economic momentum strengthened in the latest quarter.",
+        "counterpoint": "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+        "basis": [
+          "US real GDP grew at a 4.3% annualised pace in 3Q 2026.",
+          "That was 2.1 percentage points higher than the previous quarter."
+        ],
+        "evidence": "Official data and a matching publisher release or policy statement",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T10:34:16.778Z",
+        "inputHash": "0b7631b6c34b771ad39b0ccad9eaf66271d4fbacb9163f517386c628a753e86b"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": true,
+        "officialContextVerified": false,
         "sourceCacheUsed": false,
         "judgementValidated": true
       }
@@ -106,6 +174,7 @@
       "id": "usCpi",
       "region": "us",
       "indicator": "cpi",
+      "topic": "inflation",
       "title": "US consumer-price inflation",
       "value": 3.7,
       "unit": "% y/y",
@@ -132,15 +201,15 @@
       ],
       "sources": [
         {
-          "id": "US-BLS-CPI-FEED",
+          "id": "US-BLS-CPI",
           "publisher": "U.S. Bureau of Labor Statistics (BLS)",
-          "title": "CPI for all items decreases 0.1% in November; gasoline falls",
-          "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+          "title": "Consumer Price Index Summary — November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
           "period": "Nov 2026",
-          "retrievedAt": "2026-12-17T05:26:36.881Z",
+          "retrievedAt": "2026-12-17T10:34:17.416Z",
           "periodMatch": true,
           "valueMatch": true,
-          "excerpt": "In November, the Consumer Price Index for All Urban Consumers fell 0.1 percent, seasonally adjusted (SA), and rose 3.7 percent over the last 12 months, not seasonally adjusted (NSA). The index for all items less food and energy rose 0.2 percent in November (SA), up 2.9 percent over the year (NSA).",
+          "excerpt": "The energy index declined 4.6 percent over the month following a 0.7-percent increase in October. The index for gasoline fell 8.6 percent in November and was the largest contributor to the monthly all items decrease, more than offsetting increases in other major indexes. The food index increased 0.5 percent in November, as the food at home index rose 0.6 percent and the food away from home index increased 0.3 percent.\n\nThe index for all items less food and energy rose 0.2 percent in November after rising 0.3 percent in each of the preceding 3 months. The shelter index rose 0.4 percent over the month. Other indexes that increased in November include household furnishings and operations, motor vehicle insurance, communication, personal care, and new vehicles. Conversely, the index for used cars and trucks and the index for apparel were among the few major indexes that decreased in November.",
           "attribution": "According to the BLS Consumer Price Index release for November 2026:"
         }
       ],
@@ -152,15 +221,269 @@
           "That was unchanged from the previous month.",
           "Across the 7 periods shown, the reading averaged 3.7% and ranged from 3.3% to 4.2%."
         ],
-        "evidence": "Official data and a matching publisher release",
+        "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-17T05:26:36.881Z",
-        "inputHash": "ce893aa3a9addb8cfaf987486ba2f7edc0888422240f5af19b88b0dd722848af"
+        "generatedAt": "2026-12-17T10:34:17.417Z",
+        "inputHash": "3870cd2ea1fe4295dc5d2785b052cd5a8a109571a7eefb28dec8f248121d7bcd"
       },
       "verification": {
         "dataLive": true,
         "officialPeriodVerified": true,
         "officialValueVerified": true,
+        "officialContextVerified": false,
+        "sourceCacheUsed": false,
+        "judgementValidated": true
+      }
+    },
+    "usPce": {
+      "id": "usPce",
+      "region": "us",
+      "indicator": "pce",
+      "topic": "inflation",
+      "title": "US core PCE inflation",
+      "value": 3.3,
+      "unit": "% y/y",
+      "period": "Oct 2026",
+      "change": 0.1,
+      "direction": "up",
+      "publisher": "FRED / BEA",
+      "periodInfo": {
+        "year": "2026",
+        "month": "October"
+      },
+      "context": {
+        "observations": 0,
+        "average": 3.3,
+        "median": 3.3,
+        "minimum": 3.3,
+        "maximum": 3.3,
+        "robustZScore": 0
+      },
+      "facts": [
+        "US core PCE inflation was 3.3% year on year in Oct 2026.",
+        "That was 0.1 percentage points higher than the previous month."
+      ],
+      "sources": [
+        {
+          "id": "US-BEA-PCE",
+          "publisher": "U.S. Bureau of Economic Analysis (BEA)",
+          "title": "Personal Income and Outlays, October 2026",
+          "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+          "period": "Oct 2026",
+          "retrievedAt": "2026-12-17T10:34:18.162Z",
+          "periodMatch": true,
+          "valueMatch": true,
+          "excerpt": "Real PCE decreased $5.8 billion (less than 0.1 percent at a monthly rate) in October. From the preceding month, the PCE price index for October increased 0.3 percent . Excluding food and energy, the PCE price index also increased 0.3 percent. From the same month one year ago, the PCE price index for October increased 3.8 percent . Excluding food and energy, the PCE price index increased 3.3 percent from one year ago.",
+          "attribution": "According to BEA’s Personal Income and Outlays, October 2026:"
+        }
+      ],
+      "judgement": {
+        "text": "I believe US price pressures are strengthening.",
+        "counterpoint": "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+        "basis": [
+          "US core PCE inflation was 3.3% year on year in Oct 2026.",
+          "That was 0.1 percentage points higher than the previous month."
+        ],
+        "evidence": "Official data and a matching publisher release or policy statement",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T10:34:18.162Z",
+        "inputHash": "21f7eb72e0c6f9175a386842ea92029f2d636de0d587998c028bc19d6f41e42a"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": true,
+        "officialContextVerified": false,
+        "sourceCacheUsed": false,
+        "judgementValidated": true
+      }
+    },
+    "usUnemployment": {
+      "id": "usUnemployment",
+      "region": "us",
+      "indicator": "unemployment",
+      "topic": "labour",
+      "title": "US unemployment rate",
+      "value": 4,
+      "unit": "%",
+      "period": "Nov 2026",
+      "change": -0.1,
+      "direction": "down",
+      "publisher": "FRED / BLS",
+      "periodInfo": {
+        "year": "2026",
+        "month": "November"
+      },
+      "context": {
+        "observations": 0,
+        "average": 4,
+        "median": 4,
+        "minimum": 4,
+        "maximum": 4,
+        "robustZScore": 0
+      },
+      "facts": [
+        "The US unemployment rate was 4.0% in Nov 2026.",
+        "That was 0.1 percentage points lower than the previous month."
+      ],
+      "sources": [
+        {
+          "id": "US-BLS-UNEMPLOYMENT",
+          "publisher": "U.S. Bureau of Labor Statistics (BLS)",
+          "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+          "period": "Nov 2026",
+          "retrievedAt": "2026-12-17T10:34:18.223Z",
+          "periodMatch": true,
+          "valueMatch": true,
+          "excerpt": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent. Employment in all major industries showed little or no change over the month.",
+          "attribution": "According to the BLS Employment Situation release for November 2026:"
+        }
+      ],
+      "judgement": {
+        "text": "I believe US labour-market conditions improved modestly in the latest month, although the unemployment rate is only one measure of slack.",
+        "counterpoint": "This judgement uses the latest release and a short recent series; subsequent releases, revisions, or base effects could change it.",
+        "basis": [
+          "The US unemployment rate was 4.0% in Nov 2026.",
+          "That was 0.1 percentage points lower than the previous month."
+        ],
+        "evidence": "Official data and a matching publisher release or policy statement",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T10:34:18.223Z",
+        "inputHash": "6384fae4cb90faeb48e548dedaa6072bc102f46377d384c006d4579381e2c510"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": true,
+        "officialContextVerified": false,
+        "sourceCacheUsed": false,
+        "judgementValidated": true
+      }
+    },
+    "usPayrolls": {
+      "id": "usPayrolls",
+      "region": "us",
+      "indicator": "nonfarmPayrolls",
+      "topic": "jobs",
+      "title": "US nonfarm payrolls",
+      "value": -6,
+      "unit": "K jobs",
+      "period": "Nov 2026",
+      "change": -150,
+      "direction": "down",
+      "publisher": "FRED / BLS",
+      "periodInfo": {
+        "year": "2026",
+        "month": "November"
+      },
+      "context": {
+        "observations": 0,
+        "average": -6,
+        "median": -6,
+        "minimum": -6,
+        "maximum": -6,
+        "robustZScore": 0
+      },
+      "facts": [
+        "US nonfarm payrolls decreased by 6K jobs in Nov 2026.",
+        "The monthly job change was 150K smaller than the previous month."
+      ],
+      "sources": [
+        {
+          "id": "US-BLS-NONFARMPAYROLLS",
+          "publisher": "U.S. Bureau of Labor Statistics (BLS)",
+          "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
+          "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
+          "period": "Nov 2026",
+          "retrievedAt": "2026-12-17T10:34:18.335Z",
+          "periodMatch": true,
+          "valueMatch": true,
+          "excerpt": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent. Employment in all major industries showed little or no change over the month.",
+          "attribution": "According to the BLS Employment Situation release for November 2026:"
+        }
+      ],
+      "judgement": {
+        "text": "I believe US hiring was broadly flat rather than clearly contracting, but the latest payroll decline warrants close attention.",
+        "counterpoint": "Payroll estimates can be revised, and one month of hiring does not establish a durable labour-market trend.",
+        "basis": [
+          "US nonfarm payrolls decreased by 6K jobs in Nov 2026.",
+          "The monthly job change was 150K smaller than the previous month."
+        ],
+        "evidence": "Official data and a matching publisher release or policy statement",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T10:34:18.335Z",
+        "inputHash": "b93e05dfa9188442b6e530d23ac70bd97797df0f0809b9945da2ed32b420e813"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": true,
+        "officialContextVerified": false,
+        "sourceCacheUsed": false,
+        "judgementValidated": true
+      }
+    },
+    "usFedFunds": {
+      "id": "usFedFunds",
+      "region": "us",
+      "indicator": "fedFunds",
+      "topic": "rates",
+      "title": "US federal funds rate",
+      "value": 3.88,
+      "unit": "%",
+      "period": "Nov 2026",
+      "change": 0,
+      "direction": "unchanged",
+      "publisher": "FRED / Federal Reserve",
+      "periodInfo": {
+        "year": "2026",
+        "month": "November"
+      },
+      "context": {
+        "observations": 0,
+        "average": 3.9,
+        "median": 3.9,
+        "minimum": 3.88,
+        "maximum": 3.88,
+        "robustZScore": 0
+      },
+      "facts": [
+        "The US effective federal funds rate was 3.88% in Nov 2026.",
+        "That was unchanged from the previous month."
+      ],
+      "sources": [
+        {
+          "id": "US-FOMC-STATEMENT",
+          "publisher": "Board of Governors of the Federal Reserve System",
+          "title": "Federal Reserve issues FOMC statement — December 09, 2026",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "period": "December 09, 2026",
+          "retrievedAt": "2026-12-17T10:34:18.970Z",
+          "periodMatch": true,
+          "valueMatch": null,
+          "contextVerified": true,
+          "excerpt": "The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate. The Committee is continuing its policy of maintaining ample reserves in the banking system. Inflation remains elevated. Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal. The Committee will deliver price stability.",
+          "attribution": "According to the Federal Reserve’s latest FOMC statement:"
+        }
+      ],
+      "judgement": {
+        "text": "I believe short-term US funding costs were stable in the latest month, but this backward-looking average does not reveal the Fed’s next move.",
+        "counterpoint": "The effective rate is a monthly average, while FOMC decisions are dated; later policy moves may not appear in the latest observation.",
+        "basis": [
+          "The US effective federal funds rate was 3.88% in Nov 2026.",
+          "That was unchanged from the previous month."
+        ],
+        "evidence": "Official data and a matching publisher release or policy statement",
+        "origin": "rules",
+        "generatedAt": "2026-12-17T10:34:18.970Z",
+        "inputHash": "4a51b59a3336deab56ed0295c39781188b1d00d98f27647c93647b92190ed0a8"
+      },
+      "verification": {
+        "dataLive": true,
+        "officialPeriodVerified": true,
+        "officialValueVerified": false,
+        "officialContextVerified": true,
         "sourceCacheUsed": false,
         "judgementValidated": true
       }

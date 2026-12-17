@@ -2,21 +2,75 @@
   "singaporeGdp": {
     "region": "singapore",
     "indicator": "gdp",
+    "topic": "growth",
+    "sourceType": "metiGdp",
     "title": "Singapore real GDP",
     "allowedDomains": ["www.meti.gov.sg", "isomer-user-content.by.gov.sg"],
     "keyIndicatorsUrl": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
     "reportIndexUrl": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/",
     "publisher": "Singapore Ministry of Energy, Trade and Industry (METI)",
-    "reportPublisher": "METI"
+    "useRegionChart": true
+  },
+  "usGdp": {
+    "region": "us",
+    "indicator": "gdp",
+    "topic": "growth",
+    "sourceType": "beaGdp",
+    "title": "US real GDP",
+    "allowedDomains": ["www.bea.gov"],
+    "indexUrl": "https://www.bea.gov/news/current-releases",
+    "publisher": "U.S. Bureau of Economic Analysis (BEA)"
   },
   "usCpi": {
     "region": "us",
     "indicator": "cpi",
+    "topic": "inflation",
+    "sourceType": "blsCpi",
     "title": "US consumer-price inflation",
     "allowedDomains": ["www.bls.gov"],
     "releaseUrl": "https://www.bls.gov/news.release/cpi.nr0.htm",
     "feedUrl": "https://www.bls.gov/feed/cpi.rss",
     "publisher": "U.S. Bureau of Labor Statistics (BLS)",
-    "reportPublisher": "BLS"
+    "useRegionChart": true
+  },
+  "usPce": {
+    "region": "us",
+    "indicator": "pce",
+    "topic": "inflation",
+    "sourceType": "beaPce",
+    "title": "US core PCE inflation",
+    "allowedDomains": ["www.bea.gov"],
+    "indexUrl": "https://www.bea.gov/news/current-releases",
+    "publisher": "U.S. Bureau of Economic Analysis (BEA)"
+  },
+  "usUnemployment": {
+    "region": "us",
+    "indicator": "unemployment",
+    "topic": "labour",
+    "sourceType": "blsEmployment",
+    "title": "US unemployment rate",
+    "allowedDomains": ["www.bls.gov"],
+    "feedUrl": "https://www.bls.gov/feed/empsit.rss",
+    "publisher": "U.S. Bureau of Labor Statistics (BLS)"
+  },
+  "usPayrolls": {
+    "region": "us",
+    "indicator": "nonfarmPayrolls",
+    "topic": "jobs",
+    "sourceType": "blsEmployment",
+    "title": "US nonfarm payrolls",
+    "allowedDomains": ["www.bls.gov"],
+    "feedUrl": "https://www.bls.gov/feed/empsit.rss",
+    "publisher": "U.S. Bureau of Labor Statistics (BLS)"
+  },
+  "usFedFunds": {
+    "region": "us",
+    "indicator": "fedFunds",
+    "topic": "rates",
+    "sourceType": "fomc",
+    "title": "US federal funds rate",
+    "allowedDomains": ["www.federalreserve.gov"],
+    "indexUrl": "https://www.federalreserve.gov/newsevents/pressreleases/{year}-press-fomc.htm",
+    "publisher": "Board of Governors of the Federal Reserve System"
   }
 }

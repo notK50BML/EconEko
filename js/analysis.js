@@ -26,7 +26,7 @@ const EconEkoAnalysis = (() => {
   };
 
   const renderAttribution = (source) => {
-    if (!source.attribution || !source.excerpt) return "";
+    if ((!source.valueMatch && !source.contextVerified) || !source.attribution || !source.excerpt) return "";
     const quote = source.attribution.trim().endsWith(":")
       ? `<blockquote>${escapeHtml(source.excerpt).replace(/\n{2}/g, "</blockquote><blockquote>")}</blockquote>`
       : "";
@@ -44,6 +44,7 @@ const EconEkoAnalysis = (() => {
     const ai = String(item.judgement?.origin || "").startsWith("ai:");
     const origin = ai ? "AI-assisted interpretation" : "Rules-based interpretation";
     const verified = item.verification?.officialValueVerified;
+    const contextVerified = item.verification?.officialContextVerified;
     const cached = item.verification?.sourceCacheUsed;
     const documents = (item.sources || [])
       .map((source) => `<li>${sourceLink(source)}</li>`)
@@ -91,16 +92,88 @@ const EconEkoAnalysis = (() => {
             ? "The matching publisher release was verified earlier and is reused while the publisher is temporarily unavailable."
             : verified
               ? "The headline figure and reporting period were verified against the publisher’s release."
-              : "Only the live headline figure was verified; no unverified publisher explanation is shown."}
+              : contextVerified
+                ? "The policy statement was verified separately; the effective monthly rate comes from FRED."
+                : "Only the live headline figure was verified; no unverified publisher explanation is shown."}
           EconEko’s interpretation is not investment advice.
         </footer>
       </article>`;
   };
 
+  const downloadItem = (payload, item) => {
+    const exportPayload = {
+      generatedAt: payload.generatedAt,
+      methodology: payload.methodology,
+      analysis: { [item.id]: item }
+    };
+    const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `econeko-${item.id}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const renderExplorer = (mount, region, payload) => {
+    const preferred = [
+      "singaporeGdp", "usCpi", "usGdp", "usPce",
+      "usUnemployment", "usPayrolls", "usFedFunds"
+    ];
+    const items = Object.values(payload.analysis || {})
+      .filter((item) => item.region === region && item.judgement?.text && Array.isArray(item.facts))
+      .sort((a, b) => preferred.indexOf(a.id) - preferred.indexOf(b.id));
+    if (!items.length) return;
+
+    let activeId;
+    try {
+      activeId = sessionStorage.getItem(`econeko_analysis_${region}`);
+    } catch {}
+    if (!items.some((item) => item.id === activeId)) activeId = items[0].id;
+
+    mount.innerHTML = `
+      <div class="analysis-explorer">
+        <div class="analysis-explorer-toolbar">
+          ${items.length > 1 ? `
+            <div class="analysis-tabs" role="tablist" aria-label="Choose an indicator">
+              ${items.map((item) => `
+                <button type="button" role="tab" class="analysis-tab" data-analysis-id="${escapeHtml(item.id)}"
+                  aria-selected="${item.id === activeId}">${escapeHtml(item.title.replace(/^US |^Singapore /, ""))}</button>`).join("")}
+            </div>` : ""}
+          <button type="button" class="analysis-export" aria-label="Download this analysis as JSON">Download JSON</button>
+        </div>
+        <div class="analysis-panel" role="tabpanel"></div>
+      </div>`;
+
+    const panel = mount.querySelector(".analysis-panel");
+    const select = (id) => {
+      const item = items.find((candidate) => candidate.id === id) || items[0];
+      activeId = item.id;
+      panel.innerHTML = render(item);
+      mount.querySelectorAll(".analysis-tab").forEach((button) => {
+        button.setAttribute("aria-selected", String(button.dataset.analysisId === activeId));
+      });
+      try {
+        sessionStorage.setItem(`econeko_analysis_${region}`, activeId);
+      } catch {}
+    };
+
+    mount.querySelectorAll(".analysis-tab").forEach((button) => {
+      button.addEventListener("click", () => select(button.dataset.analysisId));
+    });
+    mount.querySelector(".analysis-export").addEventListener("click", () => {
+      const item = items.find((candidate) => candidate.id === activeId) || items[0];
+      downloadItem(payload, item);
+    });
+    select(activeId);
+  };
+
   const load = async () => {
     const mounts = [
-      ["analysis-sg", "singaporeGdp"],
-      ["analysis-us", "usCpi"]
+      ["analysis-sg", "singapore"],
+      ["analysis-us", "us"]
     ].filter(([id]) => document.getElementById(id));
     if (!mounts.length) return;
 
@@ -112,10 +185,8 @@ const EconEkoAnalysis = (() => {
       if (!response.ok) return;
       const payload = await response.json();
 
-      for (const [mountId, analysisId] of mounts) {
-        const item = payload.analysis?.[analysisId];
-        if (!item?.judgement?.text || !Array.isArray(item.facts)) continue;
-        document.getElementById(mountId).innerHTML = render(item);
+      for (const [mountId, region] of mounts) {
+        renderExplorer(document.getElementById(mountId), region, payload);
       }
     } catch (error) {
       console.info("[EconEko] Analysis unavailable:", error.message);
