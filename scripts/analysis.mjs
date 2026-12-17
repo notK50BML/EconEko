@@ -292,7 +292,7 @@ function trimExcerpt(text, maximum = 850) {
   return sentenceEnd > maximum * 0.55 ? shortened.slice(0, sentenceEnd + 1) : `${shortened.trim()}…`;
 }
 
-async function usCpiEvidence(config, observation) {
+async function usCpiReleaseEvidence(config, observation) {
   const html = await fetchAllowed(config.releaseUrl, config.allowedDomains);
   const text = htmlToText(html);
   const { month, year } = observation.periodInfo;
@@ -332,6 +332,61 @@ async function usCpiEvidence(config, observation) {
     excerpt: excerpts.join("\n\n"),
     attribution: `According to the BLS Consumer Price Index release for ${month} ${year}:`
   }];
+}
+
+function xmlTag(xml, tag) {
+  const match = String(xml).match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "i"));
+  return match ? flat(htmlToText(match[1])) : "";
+}
+
+async function usCpiFeedEvidence(config, observation) {
+  const xml = await fetchAllowed(config.feedUrl, config.allowedDomains);
+  const { month, year } = observation.periodInfo;
+  const entries = [...String(xml).matchAll(/<entry>([\s\S]*?)<\/entry>/gi)].map((match) => match[1]);
+
+  for (const entry of entries) {
+    const title = xmlTag(entry, "title");
+    const content = xmlTag(entry, "content");
+    const published = xmlTag(entry, "published");
+    const link = entry.match(/<link[^>]*href=["']([^"']+)["']/i)?.[1] || config.releaseUrl;
+    const publishedYear = Number(published.slice(0, 4));
+    const periodYear = Number(year);
+
+    if (
+      !title.toLowerCase().includes(month.toLowerCase()) ||
+      !content.toLowerCase().startsWith(`in ${month.toLowerCase()}`) ||
+      ![periodYear, periodYear + 1].includes(publishedYear)
+    ) {
+      continue;
+    }
+
+    const valuePattern = new RegExp(`(?:increased|rose|decreased|fell|up)\\s+${fixed(observation.value)}\\s+percent`, "i");
+    return [{
+      id: "US-BLS-CPI-FEED",
+      publisher: config.publisher,
+      title,
+      url: link,
+      period: observation.period,
+      retrievedAt: new Date().toISOString(),
+      periodMatch: true,
+      valueMatch: valuePattern.test(content) && /12 months|over the year/i.test(content),
+      excerpt: trimExcerpt(content),
+      attribution: `According to the BLS Consumer Price Index release for ${month} ${year}:`
+    }];
+  }
+
+  console.warn(`[analysis] BLS CPI feed has no matching ${observation.period} entry.`);
+  return [];
+}
+
+async function usCpiEvidence(config, observation) {
+  try {
+    const release = await usCpiReleaseEvidence(config, observation);
+    if (release.length) return release;
+  } catch (error) {
+    console.warn(`[analysis] Full BLS release unavailable (${error.message}); trying the official feed.`);
+  }
+  return usCpiFeedEvidence(config, observation);
 }
 
 function validateAiJudgement(candidate) {

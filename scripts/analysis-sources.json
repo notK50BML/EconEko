@@ -15,6 +15,7 @@
     "title": "US consumer-price inflation",
     "allowedDomains": ["www.bls.gov"],
     "releaseUrl": "https://www.bls.gov/news.release/cpi.nr0.htm",
+    "feedUrl": "https://www.bls.gov/feed/cpi.rss",
     "publisher": "U.S. Bureau of Labor Statistics (BLS)",
     "reportPublisher": "BLS"
   }

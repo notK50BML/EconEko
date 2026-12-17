@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:01:52.013Z",
+  "generatedAt": "2026-12-17T05:08:22.031Z",
   "methodology": "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
   "analysis": {
     "singaporeGdp": {
@@ -38,7 +38,7 @@
           "title": "Key Economic Indicators",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:01:51.882Z",
+          "retrievedAt": "2026-12-17T05:08:21.790Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "+6.1% Real GDP, 3Q 2026 (YoY)",
@@ -50,7 +50,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/economic-survey-of-singapore-third-quarter-2026/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:01:51.882Z",
+          "retrievedAt": "2026-12-17T05:08:21.790Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -62,7 +62,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Official press release (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/e37dff42-ee1b-4f51-884e-746da0a0ab2e/PR_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:01:51.882Z",
+          "retrievedAt": "2026-12-17T05:08:21.790Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -74,7 +74,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Full Economic Survey (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/65a17fc0-e2cb-41ba-be32-40f33ca73b1d/FullReport_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T05:01:51.882Z",
+          "retrievedAt": "2026-12-17T05:08:21.790Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -91,7 +91,7 @@
         ],
         "evidence": "Official data and a matching publisher release",
         "origin": "rules",
-        "generatedAt": "2026-12-17T05:01:51.926Z",
+        "generatedAt": "2026-12-17T05:08:21.927Z",
         "inputHash": "fc02aa1e474b4d00254322ce7e1882ebe1756447df28a17bcc0bf068d03da648"
       },
       "verification": {
@@ -137,12 +137,11 @@
           "title": "Consumer Price Index Summary — November 2026",
           "url": "https://www.bls.gov/news.release/cpi.nr0.htm",
           "period": "Nov 2026",
-          "retrievedAt": "2026-12-17T04:45:10.329Z",
+          "retrievedAt": "2026-12-17T05:08:22.031Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "The energy index declined 4.6 percent over the month following a 0.7-percent increase in October. The index for gasoline fell 8.6 percent in November and was the largest contributor to the monthly all items decrease, more than offsetting increases in other major indexes. The food index increased 0.5 percent in November, as the food at home index rose 0.6 percent and the food away from home index increased 0.3 percent.\n\nThe index for all items less food and energy rose 0.2 percent in November after rising 0.3 percent in each of the preceding 3 months. The shelter index rose 0.4 percent over the month. Other indexes that increased in November include household furnishings and operations, motor vehicle insurance, communication, personal care, and new vehicles. Conversely, the index for used cars and trucks and the index for apparel were among the few major indexes that decreased in November.",
-          "attribution": "According to the BLS Consumer Price Index release for November 2026:",
-          "reused": true
+          "attribution": "According to the BLS Consumer Price Index release for November 2026:"
         }
       ],
       "judgement": {
@@ -153,16 +152,16 @@
           "That was unchanged from the previous month.",
           "Across the 7 periods shown, the reading averaged 3.7% and ranged from 3.3% to 4.2%."
         ],
-        "evidence": "Official data and a matching publisher release (retrieved earlier)",
+        "evidence": "Official data and a matching publisher release",
         "origin": "rules",
-        "generatedAt": "2026-12-17T05:01:52.013Z",
+        "generatedAt": "2026-12-17T05:08:22.031Z",
         "inputHash": "3870cd2ea1fe4295dc5d2785b052cd5a8a109571a7eefb28dec8f248121d7bcd"
       },
       "verification": {
         "dataLive": true,
         "officialPeriodVerified": true,
         "officialValueVerified": true,
-        "sourceCacheUsed": true,
+        "sourceCacheUsed": false,
         "judgementValidated": true
       }
     }
