@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:46:10.485Z",
+  "generatedAt": "2026-12-17T05:01:52.013Z",
   "methodology": "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
   "analysis": {
     "singaporeGdp": {
@@ -38,7 +38,7 @@
           "title": "Key Economic Indicators",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T04:46:08.525Z",
+          "retrievedAt": "2026-12-17T05:01:51.882Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "+6.1% Real GDP, 3Q 2026 (YoY)",
@@ -50,7 +50,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/economic-survey-of-singapore-third-quarter-2026/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T04:46:08.525Z",
+          "retrievedAt": "2026-12-17T05:01:51.882Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -62,7 +62,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Official press release (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/e37dff42-ee1b-4f51-884e-746da0a0ab2e/PR_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T04:46:08.525Z",
+          "retrievedAt": "2026-12-17T05:01:51.882Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -74,7 +74,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Full Economic Survey (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/65a17fc0-e2cb-41ba-be32-40f33ca73b1d/FullReport_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-17T04:46:08.525Z",
+          "retrievedAt": "2026-12-17T05:01:51.882Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -91,7 +91,7 @@
         ],
         "evidence": "Official data and a matching publisher release",
         "origin": "rules",
-        "generatedAt": "2026-12-17T04:46:10.084Z",
+        "generatedAt": "2026-12-17T05:01:51.926Z",
         "inputHash": "fc02aa1e474b4d00254322ce7e1882ebe1756447df28a17bcc0bf068d03da648"
       },
       "verification": {
@@ -155,7 +155,7 @@
         ],
         "evidence": "Official data and a matching publisher release (retrieved earlier)",
         "origin": "rules",
-        "generatedAt": "2026-12-17T04:46:10.485Z",
+        "generatedAt": "2026-12-17T05:01:52.013Z",
         "inputHash": "3870cd2ea1fe4295dc5d2785b052cd5a8a109571a7eefb28dec8f248121d7bcd"
       },
       "verification": {
