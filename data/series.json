@@ -1,0 +1,1538 @@
+{
+  "generatedAt": "2026-12-18T08:57:05.324Z",
+  "singapore": {
+    "unemployment": {
+      "table": "M182342",
+      "row": "1",
+      "label": "Singapore unemployment rate",
+      "unit": "%",
+      "frequency": "quarterly",
+      "valueKind": "percent",
+      "transform": "level",
+      "limit": 12,
+      "points": [
+        {
+          "label": "4Q 2023",
+          "date": "2023-12-01",
+          "value": 2
+        },
+        {
+          "label": "1Q 2024",
+          "date": "2024-03-01",
+          "value": 2
+        },
+        {
+          "label": "2Q 2024",
+          "date": "2024-06-01",
+          "value": 2
+        },
+        {
+          "label": "3Q 2024",
+          "date": "2024-09-01",
+          "value": 1.9
+        },
+        {
+          "label": "4Q 2024",
+          "date": "2024-12-01",
+          "value": 1.9
+        },
+        {
+          "label": "1Q 2025",
+          "date": "2025-03-01",
+          "value": 2
+        },
+        {
+          "label": "2Q 2025",
+          "date": "2025-06-01",
+          "value": 2
+        },
+        {
+          "label": "3Q 2025",
+          "date": "2025-09-01",
+          "value": 2
+        },
+        {
+          "label": "4Q 2025",
+          "date": "2025-12-01",
+          "value": 2
+        },
+        {
+          "label": "1Q 2026",
+          "date": "2026-03-01",
+          "value": 2
+        },
+        {
+          "label": "2Q 2026",
+          "date": "2026-06-01",
+          "value": 1.9
+        },
+        {
+          "label": "3Q 2026",
+          "date": "2026-09-01",
+          "value": 2
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M182342"
+    },
+    "industrialProduction": {
+      "table": "M355411",
+      "row": "1",
+      "label": "Singapore industrial production",
+      "unit": "% y/y",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "transform": "level",
+      "limit": 24,
+      "points": [
+        {
+          "label": "Nov 2024",
+          "date": "2024-11-01",
+          "value": 10.8
+        },
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 5
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 10.2
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 4.2
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 11.1
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 9.2
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 8.1
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 14.1
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 12.8
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": -4.9
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 6
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 15
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 8.2
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 10.9
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 9.7
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 7.4
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 9.7
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 13.9
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 18.2
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 8.6
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 7.7
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 16.4
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 5
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 6.1
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M355411"
+    },
+    "gdp": {
+      "table": "M015631",
+      "row": "2",
+      "label": "Singapore real GDP growth",
+      "unit": "% y/y",
+      "frequency": "quarterly",
+      "valueKind": "percent",
+      "transform": "level",
+      "limit": 12,
+      "points": [
+        {
+          "label": "4Q 2023",
+          "date": "2023-12-01",
+          "value": 3.1
+        },
+        {
+          "label": "1Q 2024",
+          "date": "2024-03-01",
+          "value": 4.3
+        },
+        {
+          "label": "2Q 2024",
+          "date": "2024-06-01",
+          "value": 4.8
+        },
+        {
+          "label": "3Q 2024",
+          "date": "2024-09-01",
+          "value": 7
+        },
+        {
+          "label": "4Q 2024",
+          "date": "2024-12-01",
+          "value": 5.3
+        },
+        {
+          "label": "1Q 2025",
+          "date": "2025-03-01",
+          "value": 4.5
+        },
+        {
+          "label": "2Q 2025",
+          "date": "2025-06-01",
+          "value": 5.4
+        },
+        {
+          "label": "3Q 2025",
+          "date": "2025-09-01",
+          "value": 4.5
+        },
+        {
+          "label": "4Q 2025",
+          "date": "2025-12-01",
+          "value": 5.7
+        },
+        {
+          "label": "1Q 2026",
+          "date": "2026-03-01",
+          "value": 6.3
+        },
+        {
+          "label": "2Q 2026",
+          "date": "2026-06-01",
+          "value": 6.4
+        },
+        {
+          "label": "3Q 2026",
+          "date": "2026-09-01",
+          "value": 6.1
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M015631"
+    },
+    "retailSales": {
+      "table": "M602201",
+      "row": "1",
+      "label": "Singapore retail sales",
+      "unit": "% y/y",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "transform": "yoy",
+      "limit": 24,
+      "points": [
+        {
+          "label": "Nov 2024",
+          "date": "2024-11-01",
+          "value": -0.6
+        },
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": -3.3
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 3.2
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": -5.5
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 0.4
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": -0.3
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 1.2
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 1.4
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 4.8
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 4.2
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 1.9
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 3.1
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 4.2
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 2.1
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 0
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 7.9
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 1.8
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 3
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": -0.2
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 1.1
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": -1.3
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": -2.7
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": -2.5
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": -2.1
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M602201"
+    },
+    "merchandiseExports": {
+      "table": "M451031",
+      "row": "1",
+      "label": "Singapore merchandise exports",
+      "unit": "% y/y",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "transform": "yoy",
+      "limit": 24,
+      "points": [
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 14.6
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 3.1
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 5.6
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 2.3
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 22
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 2.4
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 10.3
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 8.4
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 1.8
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 14.5
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 24.9
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 9.9
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 10.6
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 30.3
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 11
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 41
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 31.7
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 36
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 48.9
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 40.5
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 49.1
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 51.5
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 55.8
+        },
+        {
+          "label": "Nov 2026",
+          "date": "2026-11-01",
+          "value": 50.8
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M451031"
+    },
+    "totalTrade": {
+      "table": "M451001",
+      "row": "1",
+      "label": "Singapore total merchandise trade",
+      "unit": "S$B",
+      "frequency": "monthly",
+      "valueKind": "currency",
+      "transform": "trade",
+      "limit": 24,
+      "points": [
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 116.3
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 113.8
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 100.4
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 111.7
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 124.5
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 110.5
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 105.9
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 121.2
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 108.6
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 118.6
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 132.2
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 119.7
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 130.6
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 140.6
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 113.9
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 154.3
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 165.4
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 154
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 157.9
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 167.6
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 156.8
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 178.8
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 199.1
+        },
+        {
+          "label": "Nov 2026",
+          "date": "2026-11-01",
+          "value": 183.1
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M451001"
+    },
+    "cpi": {
+      "table": "M213751",
+      "row": "1",
+      "label": "Singapore CPI inflation",
+      "unit": "% y/y",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "transform": "yoy",
+      "limit": 24,
+      "points": [
+        {
+          "label": "Nov 2024",
+          "date": "2024-11-01",
+          "value": 1.6
+        },
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 1.5
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 1.2
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 0.9
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 0.9
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 0.9
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 0.8
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 0.8
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 0.6
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 0.5
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 0.7
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 1.2
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 1.2
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 1.2
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 1.4
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 1.2
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 1.8
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 1.8
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 1.8
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 1.9
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 2.2
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 2.3
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 2.2
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 1.9
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M213751"
+    }
+  },
+  "us": {
+    "gdp": {
+      "series": "GDPC1",
+      "label": "US real GDP growth",
+      "unit": "% q/q annualised",
+      "frequency": "quarterly",
+      "valueKind": "percent",
+      "points": [
+        {
+          "label": "Oct 2023",
+          "date": "2023-10-01",
+          "value": 3.6
+        },
+        {
+          "label": "Jan 2024",
+          "date": "2024-01-01",
+          "value": 1.4
+        },
+        {
+          "label": "Apr 2024",
+          "date": "2024-04-01",
+          "value": 3.6
+        },
+        {
+          "label": "Jul 2024",
+          "date": "2024-07-01",
+          "value": 3.2
+        },
+        {
+          "label": "Oct 2024",
+          "date": "2024-10-01",
+          "value": 2.4
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 0.1
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 4
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 3.9
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 0.2
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 2.5
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 2.2
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 4.3
+        }
+      ],
+      "sourceUrl": "https://fred.stlouisfed.org/series/GDPC1"
+    },
+    "fedFunds": {
+      "series": "FEDFUNDS",
+      "label": "US effective federal funds rate",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "points": [
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 4.48
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 4.33
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 4.33
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 4.33
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 4.33
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 4.33
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 4.33
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 4.33
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 4.33
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 4.22
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 4.09
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 3.88
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 3.72
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 3.64
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 3.64
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 3.64
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 3.64
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 3.63
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 3.63
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 3.63
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 3.63
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 3.75
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 3.88
+        },
+        {
+          "label": "Nov 2026",
+          "date": "2026-11-01",
+          "value": 3.88
+        }
+      ],
+      "sourceUrl": "https://fred.stlouisfed.org/series/FEDFUNDS"
+    },
+    "unemployment": {
+      "series": "UNRATE",
+      "label": "US unemployment rate",
+      "unit": "%",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "points": [
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 4.1
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 4
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 4.2
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 4.2
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 4.2
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 4.3
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 4.1
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 4.3
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 4.3
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 4.4
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 0
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 4.5
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 4.4
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 4.3
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 4.4
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 4.3
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 4.3
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 4.3
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 4.2
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 4.1
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 4.1
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 4.2
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 4.1
+        },
+        {
+          "label": "Nov 2026",
+          "date": "2026-11-01",
+          "value": 4
+        }
+      ],
+      "sourceUrl": "https://fred.stlouisfed.org/series/UNRATE"
+    },
+    "nonfarmPayrolls": {
+      "series": "PAYEMS",
+      "label": "US nonfarm payroll change",
+      "unit": "K jobs",
+      "frequency": "monthly",
+      "valueKind": "jobs",
+      "points": [
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 237
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": -48
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 42
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 67
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 108
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 13
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": -20
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 64
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": -70
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 76
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": -140
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 41
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": -17
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 160
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": -156
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 214
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 148
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 63
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 31
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": -10
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 186
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 3
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 144
+        },
+        {
+          "label": "Nov 2026",
+          "date": "2026-11-01",
+          "value": -6
+        }
+      ],
+      "sourceUrl": "https://fred.stlouisfed.org/series/PAYEMS"
+    },
+    "cpi": {
+      "series": "CPIAUCSL",
+      "label": "US CPI inflation",
+      "unit": "% y/y",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "points": [
+        {
+          "label": "Nov 2024",
+          "date": "2024-11-01",
+          "value": 2.7
+        },
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 2.9
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 3
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 2.8
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 2.4
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 2.3
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 2.4
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 2.7
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 2.7
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 2.9
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 3
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": -100
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 2.7
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 2.7
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 2.4
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 2.4
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 3.3
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 3.8
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 4.2
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 3.5
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 3.3
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 3.4
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 3.7
+        },
+        {
+          "label": "Nov 2026",
+          "date": "2026-11-01",
+          "value": 3.7
+        }
+      ],
+      "sourceUrl": "https://fred.stlouisfed.org/series/CPIAUCSL"
+    },
+    "pce": {
+      "series": "PCEPILFE",
+      "label": "US core PCE inflation",
+      "unit": "% y/y",
+      "frequency": "monthly",
+      "valueKind": "percent",
+      "points": [
+        {
+          "label": "Nov 2024",
+          "date": "2024-11-01",
+          "value": 2.9
+        },
+        {
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": 2.9
+        },
+        {
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 2.8
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": 2.8
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 2.6
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": 2.7
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 2.8
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 2.8
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
+          "value": 2.8
+        },
+        {
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 2.9
+        },
+        {
+          "label": "Sep 2025",
+          "date": "2025-09-01",
+          "value": 2.8
+        },
+        {
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 2.7
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 2.7
+        },
+        {
+          "label": "Dec 2025",
+          "date": "2025-12-01",
+          "value": 2.9
+        },
+        {
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 2.9
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 3
+        },
+        {
+          "label": "Mar 2026",
+          "date": "2026-03-01",
+          "value": 3.1
+        },
+        {
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 3.1
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": 3.2
+        },
+        {
+          "label": "Jun 2026",
+          "date": "2026-06-01",
+          "value": 3
+        },
+        {
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": 3
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": 3
+        },
+        {
+          "label": "Sep 2026",
+          "date": "2026-09-01",
+          "value": 3.1
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": 3.3
+        }
+      ],
+      "sourceUrl": "https://fred.stlouisfed.org/series/PCEPILFE"
+    }
+  }
+}

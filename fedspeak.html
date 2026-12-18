@@ -24,8 +24,8 @@
         <a href="sources.html">Sources</a>
         <a href="about.html">About</a>
       </nav>
-      <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
-        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+      <button class="btn btn-outline btn-sm theme-toggle" id="settings-open" aria-label="Display settings" title="Display settings">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#settings"></use></svg>
       </button>
     </div>
   </header>
@@ -45,6 +45,29 @@
     <section class="section section-compact">
       <div class="container">
         <div id="fedspeak-overview" class="fedspeak-overview" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Historical stance</span>
+            <h2><svg class="icon-svg section-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#chart-line"></use></svg>How the committee’s language has changed</h2>
+            <p>Weekly recency-weighted scores from the official record. Positive values are hawkish; negative values are dovish.</p>
+          </div>
+          <div class="fedspeak-chart-controls">
+            <label><span class="sr-only">History range</span><select id="fedspeak-range"><option value="1">Past year</option><option value="3" selected>Past 3 years</option><option value="all">All available history</option></select></label>
+            <label><span class="sr-only">Member or committee</span><select id="fedspeak-member-chart"><option value="fomc">Full committee</option></select></label>
+          </div>
+        </div>
+        <div class="fedspeak-history-panel">
+          <div class="fedspeak-chart-container"><canvas id="fedspeak-timeline" aria-label="FedSpeak score history" role="img"></canvas></div>
+          <details class="score-anatomy" id="fedspeak-anatomy">
+            <summary>How the current composite is calculated</summary>
+            <div id="fedspeak-anatomy-body"></div>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -81,6 +104,7 @@
         </div>
         <div class="fedspeak-result-count" id="fedspeak-result-count"></div>
         <div id="fedspeak-documents" class="fedspeak-documents"></div>
+        <button class="btn btn-outline fedspeak-more" id="fedspeak-more" type="button" hidden>Show more documents</button>
       </div>
     </section>
 
@@ -112,8 +136,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="js/icons.js"></script>
-  <script src="js/theme.js"></script>
+  <script src="js/settings.js"></script>
   <script src="js/fedspeak.js"></script>
 </body>
 </html>

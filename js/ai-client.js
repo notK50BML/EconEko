@@ -96,13 +96,14 @@ const EconEkoAIClient = (() => {
       content:
         "You are an economic analyst writing for a general audience. Use ONLY the figures in the supplied JSON. " +
         "Never invent, estimate, or extrapolate numbers. Keep the tone neutral and factual. Do not give investment advice. " +
-        "Return plain text only: 3 to 4 sentences, 70 to 110 words, no headings, no bullet points, no markdown."
+        "Return plain text only: 6 to 8 sentences, 180 to 240 words, no headings, no bullet points, no markdown."
     },
     {
       role: "user",
       content:
-        `Write a short update on ${regionLabel} using the data below. Mention the period for each figure you cite. ` +
-        `If a figure is unchanged, say so plainly.\n\nDATA:\n${JSON.stringify(
+        `Write an explanatory update on ${regionLabel} using the data below. Explain what changed, how the readings relate, ` +
+        `why the indicator matters, and one meaningful caveat. Distinguish facts from interpretation and mention the period ` +
+        `for every figure. Do not infer causes that are not in the data. If a figure is unchanged, say so plainly.\n\nDATA:\n${JSON.stringify(
           { asOf: live.generatedAt, region: regionLabel, indicators },
           null,
           2
@@ -132,7 +133,7 @@ const EconEkoAIClient = (() => {
         model,
         messages,
         temperature: 0.4,
-        max_tokens: 420
+        max_tokens: 700
       })
     });
 
@@ -145,7 +146,7 @@ const EconEkoAIClient = (() => {
     const text = String(json?.choices?.[0]?.message?.content || "").trim();
 
     const clean = text.trim();
-    if (clean.length < 60 || clean.length > 1500) {
+    if (clean.length < 300 || clean.length > 2400) {
       throw new Error("Summary length failed validation.");
     }
     if (/\bas an ai\b|\bi cannot\b|\bi'm sorry\b/i.test(clean)) {

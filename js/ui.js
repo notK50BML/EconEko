@@ -13,6 +13,45 @@ const EconEkoUI = (() => {
   const changeClass = (t) => (t === "up" ? "up" : t === "down" ? "down" : "neutral");
 
   const fmtNum = (v) => (v == null ? "—" : String(v));
+  const verboseUnits = () => window.EconEkoSettings?.get().units === "verbose";
+
+  const formatUnit = (unit) => {
+    if (!verboseUnits()) return unit || "";
+    return String(unit || "")
+      .replace(/% q\/q annualized/gi, "% quarter-on-quarter annualised")
+      .replace(/% annualized/gi, "% annualised")
+      .replace(/% y\/y/gi, "% year on year")
+      .replace(/% m\/m/gi, "% month on month")
+      .replace(/^S\$B$/i, "S$ billion")
+      .replace(/^K jobs$/i, "thousand jobs");
+  };
+
+  const formatChangeLabel = (label) => {
+    if (!verboseUnits()) return label || "";
+    return String(label || "")
+      .replace(/prev\. qtr/gi, "previous quarter")
+      .replace(/prev\. mth/gi, "previous month")
+      .replace(/% y\/y/gi, "% year on year");
+  };
+
+  const formatIndicatorLabel = (label) => {
+    if (!verboseUnits()) return label;
+    return String(label || "")
+      .replace(/\(y\/y\)/gi, "(year on year)")
+      .replace(/\(q\/q annualized\)/gi, "(quarter-on-quarter annualised)");
+  };
+
+  const displayValue = (item) => {
+    const value = fmtNum(item.value);
+    if (item.unit === "S$B") {
+      const converted = window.EconEkoFX?.convertSgdBillions(Number(item.value));
+      if (converted) return converted;
+      return verboseUnits()
+        ? { value: `S$${value}`, unit: "billion" }
+        : { value, unit: "S$B" };
+    }
+    return { value, unit: formatUnit(item.unit) };
+  };
 
   // One "at a glance" card — econvitals style: big value, label beneath
   const colorClass = (label) => {
@@ -25,20 +64,22 @@ const EconEkoUI = (() => {
     return "general";
   };
 
-  const card = (item) => `
-    <article class="card ${colorClass(item.label)}">
+  const card = (item) => {
+    const display = displayValue(item);
+    return `
+    <article class="card ${colorClass(item.label)} indicator-card" data-indicator-key="${item.indicatorKey || ""}" data-region-id="${item.regionId || ""}" tabindex="0" role="button" aria-label="Detailed analysis of ${item.label}">
       <div class="card-body">
-        <span class="card-value">${fmtNum(item.value)}</span>
-        <span class="card-unit">${item.unit}</span>
+        <span class="card-value">${display.value}</span>
+        <span class="card-unit">${display.unit}</span>
       </div>
       <div class="card-kicker">${item.label}</div>
       <div class="card-period">${item.regionLabel || ""} • ${item.period}</div>
       ${item.change != null
-        ? `<div class="card-change ${changeClass(item.trend)}">${trendIcon(item.trend)} ${fmtNum(item.change)} ${item.changeLabel}</div>`
+        ? `<div class="card-change ${changeClass(item.trend)}">${trendIcon(item.trend)} ${fmtNum(item.change)} ${formatChangeLabel(item.changeLabel)}</div>`
         : ``}
       <div class="card-source">${item.source}</div>
-    </article>
-  `;
+    </article>`;
+  };
 
   const renderCards = (containerId, items) => {
     const el = document.getElementById(containerId);
@@ -64,7 +105,12 @@ const EconEkoUI = (() => {
     const s = region.summary || {};
     return CARD_ORDER.filter((key) => s[key])
       .slice(0, 6)
-      .map((key) => ({ ...s[key], regionLabel: region.regionLabel }));
+      .map((key) => ({
+        ...s[key],
+        regionLabel: region.regionLabel,
+        regionId: region.regionLabel === "SG" ? "singapore" : "us",
+        indicatorKey: key
+      }));
   };
 
   const trendRow = (t, change) => {
@@ -74,6 +120,18 @@ const EconEkoUI = (() => {
     const label =
       change != null && String(change).trim() !== "" ? String(change) : fallback;
     return `<td class="td-change ${cls}">${icon} ${label}</td>`;
+  };
+
+  const formatTableValue = (value) => {
+    const text = String(value || "");
+    const money = text.match(/^S\$([\d.]+)B$/i);
+    if (money) {
+      const converted = window.EconEkoFX?.convertSgdBillions(Number(money[1]));
+      if (converted) return `${converted.value} ${converted.unit}`;
+      return verboseUnits() ? `S$${money[1]} billion` : text;
+    }
+    if (verboseUnits()) return text.replace(/K$/i, " thousand jobs");
+    return text;
   };
 
   const renderTable = (containerId, rows) => {
@@ -92,8 +150,8 @@ const EconEkoUI = (() => {
     `;
     const tbody = rows.map((r) => `
       <tr>
-        <td>${r.indicator}</td>
-        <td class="td-value">${r.value}</td>
+        <td>${formatIndicatorLabel(r.indicator)}</td>
+        <td class="td-value">${formatTableValue(r.value)}</td>
         <td>${r.period}</td>
         ${trendRow(r.trend, r.change)}
         <td class="td-source">${r.source}</td>
@@ -132,11 +190,28 @@ const EconEkoUI = (() => {
     fred: "FRED"
   };
 
+  const NOTICE_KEY = "econeko_dismissed_notice";
+  const getDismissedNotice = () => {
+    try { return localStorage.getItem(NOTICE_KEY); } catch { return null; }
+  };
+
+  const dismissSampleNotice = (containerId, snapshot) => {
+    try { localStorage.setItem(NOTICE_KEY, snapshot || ""); } catch {}
+    const el = document.getElementById(containerId);
+    if (el) { el.innerHTML = ""; el.hidden = true; }
+  };
+
   const setSampleNotice = (containerId, usingSample) => {
     const el = document.getElementById(containerId);
     if (!el) return;
 
     const status = window.EconEkoData ? window.EconEkoData.getStatus() : {};
+    el.hidden = false;
+    if (!usingSample && status.generatedAt && getDismissedNotice() === status.generatedAt) {
+      el.innerHTML = "";
+      el.hidden = true;
+      return;
+    }
     const refreshButton =
       '<button class="btn btn-outline btn-sm" id="refresh-data" type="button">Refresh data</button>';
 
@@ -219,6 +294,9 @@ const EconEkoUI = (() => {
         ${sourceSentence}
         Last pipeline run ${updated}.${fallbackNote}${staleNote}
         ${refreshButton}
+        <button class="alert-close" id="dismiss-data-notice" data-snapshot="${status.generatedAt || ""}" type="button" aria-label="Dismiss live data banner" title="Dismiss">
+          ${EconEkoIcons.svg("close")}
+        </button>
       </div>
     `;
   };
@@ -280,6 +358,7 @@ const EconEkoUI = (() => {
     renderUpdated,
     showToast,
     setSampleNotice,
+    dismissSampleNotice,
     renderSummary
   };
 })();

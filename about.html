@@ -25,13 +25,13 @@
         <a href="sources.html">Sources</a>
         <a href="about.html" class="active">About</a>
       </nav>
-      <button class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
-        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+      <button class="btn btn-outline btn-sm" id="settings-open" aria-label="Display settings" title="Display settings">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#settings"></use></svg>
       </button>
     </div>
   </header>
 
-  <section class="hero" style="background:linear-gradient(135deg,#ffffff 0%,#f1f5f9 100%);border-bottom:1px solid var(--border);padding:3rem 0 2rem;">
+  <section class="hero hero-subpage" style="border-bottom:1px solid var(--border);padding:3rem 0 2rem;">
     <div class="container" style="max-width:720px;">
       <h1 style="font-size:2.5rem;">About EconEko</h1>
       <p class="lead" style="font-size:1.1rem;">Economic data should be easy to read. EconEko pulls the latest figures from Singapore’s METI and SingStat, the U.S. Federal Reserve (FRED), and data.gov.sg — and presents them in one clear dashboard.</p>
@@ -54,9 +54,10 @@
 
       <h2 style="font-size:1.5rem;margin-top:2.5rem;margin-bottom:1rem;">Available now</h2>
       <ul style="color:var(--text-secondary);margin:0.5rem 0 0;padding-left:1.25rem;line-height:1.8;">
-        <li>Plain-language summaries generated from the latest figures, with a free OpenRouter model and a template fallback.</li>
+        <li>Longer plain-language summaries with any OpenAI-compatible model and a template fallback.</li>
+        <li>Evidence-grounded indicator analysis with official sources and clearly labelled judgements.</li>
+        <li>FedSpeak scorecards, historical policy charts and a searchable official speech library.</li>
         <li>Automated email updates when new figures are published — sign up below.</li>
-        <li>More economies and indicators coming soon.</li>
       </ul>
 
       <div id="email-signup"></div>
@@ -82,7 +83,7 @@
   <script src="js/icons.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/email.js"></script>
-  <script src="js/theme.js"></script>
+  <script src="js/settings.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const state = EconEkoData.get();

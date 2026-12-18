@@ -134,7 +134,7 @@ const EconEkoAI = (() => {
 
     return {
       text: item.text,
-      source: String(item.source || "").startsWith("openrouter:") ? "ai" : "template",
+      source: /^(?:openrouter:|ai:)/.test(String(item.source || "")) ? "ai" : "template",
       model: item.model || null,
       generatedAt: item.generatedAt || null
     };

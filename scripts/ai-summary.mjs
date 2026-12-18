@@ -32,6 +32,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LIVE_PATH = path.join(ROOT, "data", "live.json");
 
 const FORCE = process.argv.includes("--force");
+const PROMPT_VERSION = "explanatory-v2";
 const API_KEY = (process.env.OPENROUTER_API_KEY || process.env.AI_API_KEY || "").trim();
 const BASE_URL = (process.env.AI_BASE_URL || "https://openrouter.ai/api/v1").replace(/\/+$/, "");
 const MODELS = [
@@ -195,13 +196,15 @@ function buildMessages(live, key) {
       content:
         "You are an economic analyst writing for a general audience. Use ONLY the figures in the supplied JSON. " +
         "Never invent, estimate, or extrapolate numbers. Keep the tone neutral and factual. Do not give investment advice. " +
-        "Return plain text only: 3 to 4 sentences, 70 to 110 words, no headings, no bullet points, no markdown."
+        "Return plain text only: 6 to 8 sentences, 180 to 240 words, no headings, no bullet points, no markdown."
     },
     {
       role: "user",
       content:
-        `Write a short update on ${regionLabel} using the data below. Mention the period for each figure you cite. ` +
-        `If a figure is unchanged, say so plainly.\n\nDATA:\n${JSON.stringify(promptData(live, key), null, 2)}`
+        `Write an explanatory update on ${regionLabel} using the data below. Start with the most important developments, ` +
+        `then explain how the readings moved and how the indicators relate to one another. Distinguish measured facts from ` +
+        `interpretation, and finish with one meaningful caveat about what the current figures do not prove. Mention the period ` +
+        `for each figure you cite. Do not infer causes that are not present in the data. If a figure is unchanged, say so plainly.\n\nDATA:\n${JSON.stringify(promptData(live, key), null, 2)}`
     }
   ];
 }
@@ -265,7 +268,7 @@ function numbersAreGrounded(text, live, key) {
 
 function validate(text, live, key) {
   const clean = String(text || "").trim();
-  if (clean.length < 60 || clean.length > 1500) return false;
+  if (clean.length < 300 || clean.length > 2400) return false;
   if (/\bas an ai\b|\bi cannot\b|\bi'm sorry\b/i.test(clean)) return false;
   return numbersAreGrounded(clean, live, key);
 }
@@ -287,7 +290,7 @@ async function callModel(messages, model) {
           model,
           messages,
           temperature: 0.4,
-          max_tokens: 420
+          max_tokens: 700
         })
       });
 
@@ -318,12 +321,12 @@ async function generateFor(live, key) {
   const data = promptData(live, key);
   const inputHash = crypto
     .createHash("sha256")
-    .update(JSON.stringify(data))
+    .update(JSON.stringify({ promptVersion: PROMPT_VERSION, data }))
     .digest("hex");
 
   const existing = live.ai?.[key];
 
-  if (!FORCE && existing?.text && existing.inputHash === inputHash && String(existing.source || "").startsWith("openrouter:")) {
+  if (!FORCE && existing?.text && existing.inputHash === inputHash && /^(?:openrouter:|ai:)/.test(String(existing.source || ""))) {
     console.log(`[ai-summary] ${key}: cached (${existing.model || "model"})`);
     return existing;
   }
@@ -340,7 +343,7 @@ async function generateFor(live, key) {
           console.log(`[ai-summary] ${key}: accepted (${model}, ${text.length} chars)`);
           return {
             text,
-            source: `openrouter:${model}`,
+            source: `ai:${model}`,
             model,
             generatedAt: new Date().toISOString(),
             inputHash

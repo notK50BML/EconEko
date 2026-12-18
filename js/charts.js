@@ -72,6 +72,13 @@ const EconEkoCharts = (() => {
     return inst;
   };
 
+  const renderAuto = ({ id, labels, data, color, label, type = "auto" }) => {
+    const chosen = type === "auto" ? (data.length <= 12 ? "bar" : "line") : type;
+    return chosen === "bar"
+      ? renderBar({ id, labels, data, color, label })
+      : renderLine({ id, labels, data, color, label });
+  };
+
   const renderSparkline = (canvas, data, color = "#0e7490") => {
     const ctx = canvas.getContext("2d");
     const width = canvas.width || 300;
@@ -108,7 +115,7 @@ const EconEkoCharts = (() => {
     ctx.fill();
   };
 
-  return { renderLine, renderBar, renderSparkline, destroyAll };
+  return { renderLine, renderBar, renderAuto, renderSparkline, destroyAll };
 })();
 
 window.EconEkoCharts = EconEkoCharts;

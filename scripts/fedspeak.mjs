@@ -19,9 +19,10 @@ const OUT = path.join(ROOT, "data", "fedspeak.json");
 const MEMBERS_FILE = path.join(ROOT, "scripts", "fedspeak-members.json");
 const IMAGE_DIR = path.join(ROOT, "assets", "fedspeak");
 const RUBRIC_VERSION = "rules-v1";
-const SPEECH_LIMIT = 26;
+const SPEECH_LIMIT = 150;
 const STATEMENT_LIMIT = 8;
-const DOCUMENT_LIMIT = 64;
+const DOCUMENT_LIMIT = 2500;
+const START_YEAR = Math.max(2011, Number(process.env.FEDSPEAK_START_YEAR || 2022));
 
 const PHRASES = [
   ["inflation remains elevated", 1.0], ["inflation is too high", 1.1],
@@ -269,6 +270,33 @@ function buildScorecard(documents, members) {
   };
 }
 
+function buildTimeline(documents) {
+  const rated = documents
+    .filter((document) => document.relevant && Number.isFinite(document.score))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (!rated.length) return [];
+
+  const first = new Date(`${rated[0].date}T12:00:00Z`);
+  const last = new Date(`${rated[rated.length - 1].date}T12:00:00Z`);
+  // Normalize to Fridays, the same weekly rhythm used by the current composite.
+  first.setUTCDate(first.getUTCDate() + ((5 - first.getUTCDay() + 7) % 7));
+  const timeline = [];
+
+  for (let time = first.getTime(); time <= last.getTime(); time += 7 * 86400000) {
+    const prior = rated.filter((document) => {
+      const timestamp = new Date(`${document.date}T12:00:00Z`).getTime();
+      return timestamp <= time && time - timestamp <= 120 * 86400000;
+    });
+    if (!prior.length) continue;
+    timeline.push({
+      date: new Date(time).toISOString().slice(0, 10),
+      score: weightedAverage(prior, time),
+      documents: prior.length
+    });
+  }
+  return timeline;
+}
+
 async function ensurePortrait(member) {
   const fallback = "assets/fed-mark.svg";
   if (!member.boardProfile) return fallback;
@@ -295,20 +323,31 @@ async function ensurePortrait(member) {
 }
 
 async function main() {
-  const year = new Date().getUTCFullYear();
-  const speechIndexUrl = `https://www.federalreserve.gov/newsevents/${year}-speeches.htm`;
-  const statementIndexUrl = `https://www.federalreserve.gov/newsevents/pressreleases/${year}-press-fomc.htm`;
-  const [speechHtml, statementHtml, members, previous] = await Promise.all([
-    fetchText(speechIndexUrl, { headers: { "User-Agent": "Mozilla/5.0" } }),
-    fetchText(statementIndexUrl, { headers: { "User-Agent": "Mozilla/5.0" } }),
+  const currentYear = new Date().getUTCFullYear();
+  const years = Array.from({ length: currentYear - START_YEAR + 1 }, (_, index) => START_YEAR + index);
+  const [members, previous] = await Promise.all([
     readJson(MEMBERS_FILE, []),
     readJson(OUT, { documents: [] })
   ]);
 
-  const indexDocuments = [
-    ...parseSpeechIndex(speechHtml, speechIndexUrl),
-    ...parseStatements(statementHtml, statementIndexUrl)
-  ];
+  const indexes = await mapLimit(years, 3, async (year) => {
+    const speechIndexUrl = `https://www.federalreserve.gov/newsevents/${year}-speeches.htm`;
+    const statementIndexUrl = `https://www.federalreserve.gov/newsevents/pressreleases/${year}-press-fomc.htm`;
+    try {
+      const [speechHtml, statementHtml] = await Promise.all([
+        fetchText(speechIndexUrl, { headers: { "User-Agent": "Mozilla/5.0" } }),
+        fetchText(statementIndexUrl, { headers: { "User-Agent": "Mozilla/5.0" } })
+      ]);
+      return [
+        ...parseSpeechIndex(speechHtml, speechIndexUrl),
+        ...parseStatements(statementHtml, statementIndexUrl)
+      ];
+    } catch (error) {
+      console.warn(`[fedspeak] ${year} indexes failed: ${error.message}`);
+      return [];
+    }
+  });
+  const indexDocuments = indexes.flat();
   const previousByUrl = new Map((previous.documents || []).map((document) => [document.url, document]));
   let documents = await mapLimit(indexDocuments, 4, async (document) => {
     try {
@@ -335,14 +374,14 @@ async function main() {
 
   const output = {
     generatedAt: new Date().toISOString(),
-    sourceCoverage: "Federal Reserve Board speeches and FOMC statements. Regional-bank communications are included only when present in these indexes.",
+    sourceCoverage: `Federal Reserve Board speeches and FOMC statements, ${START_YEAR}–${currentYear}. Regional-bank communications are included only when present in these indexes.`,
     rubric: {
       version: RUBRIC_VERSION,
       scale: "-3 strongly dovish to +3 strongly hawkish",
       method: "Directional policy phrases are counted once per document, weighted, normalized by macro-relevant sentence count, and clamped to the scale. Negated phrases are excluded. Non-policy documents are not scored.",
       limitation: "This is a reproducible textual indicator, not a forecast or an assessment of a policymaker's permanent views."
     },
-    committee: scorecard.committee,
+    committee: { ...scorecard.committee, timeline: buildTimeline(documents) },
     members: membersWithImages,
     documents
   };

@@ -158,6 +158,9 @@ const EconEkoAnalysis = (() => {
       try {
         sessionStorage.setItem(`econeko_analysis_${region}`, activeId);
       } catch {}
+      window.dispatchEvent(new CustomEvent("econeko:indicator", {
+        detail: { region, indicator: item.indicator }
+      }));
     };
 
     mount.querySelectorAll(".analysis-tab").forEach((button) => {

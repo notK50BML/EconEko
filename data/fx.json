@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-18T03:17:15.386Z",
+  "publishedDate": "2026-12-17",
+  "base": "USD",
+  "rates": {
+    "USD": 1,
+    "SGD": 1.3017,
+    "EUR": 0.93362,
+    "GBP": 0.78282,
+    "JPY": 161.19
+  },
+  "source": "Frankfurter / European Central Bank reference rates",
+  "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD",
+  "note": "Display conversion only. These are reference rates, not transaction prices or investment advice."
+}

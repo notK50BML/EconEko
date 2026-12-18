@@ -25,8 +25,8 @@
         <a href="sources.html" class="active">Sources</a>
         <a href="about.html">About</a>
       </nav>
-      <button class="btn btn-outline btn-sm" id="theme-toggle" aria-label="Toggle dark mode" title="Dark mode">
-        <svg class="icon-svg theme-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+      <button class="btn btn-outline btn-sm" id="settings-open" aria-label="Display settings" title="Display settings">
+        <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#settings"></use></svg>
       </button>
     </div>
   </header>
@@ -135,7 +135,7 @@ window.EconEkoConfig = {
 
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);">
           <h3 style="margin-top:0;font-size:1.1rem;">FedSpeak methodology</h3>
-          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">The <a href="fedspeak.html">FedSpeak intelligence page</a> uses official Federal Reserve Board speeches and FOMC statements. A fixed <code>rules-v1</code> rubric scores directional policy phrases from −3 (strongly dovish) to +3 (strongly hawkish), normalizes them by macro-relevant sentence count, excludes negations, and stores supporting excerpts.</p>
+          <p style="margin:0.5rem 0 0;color:var(--text-secondary);">The <a href="fedspeak.html">FedSpeak intelligence page</a> uses official Federal Reserve Board speeches and FOMC statements, with a default archive from 2022 onward. A fixed <code>rules-v1</code> rubric scores directional policy phrases from −3 (strongly dovish) to +3 (strongly hawkish), normalizes them by macro-relevant sentence count, excludes negations, and stores supporting excerpts. Weekly historical charts show changes over 1Y, 3Y, or the full archive.</p>
           <p style="margin:0.5rem 0 0;color:var(--text-secondary);">Non-policy documents are not scored. Missing regional-bank evidence is labelled “No recent rated communication,” never treated as neutral. Scores describe a document’s language, not a policymaker’s permanent views or a prediction of future decisions.</p>
         </div>
 
@@ -165,7 +165,7 @@ window.EconEkoConfig = {
   <script src="js/data-fetchers.js"></script>
   <script src="js/icons.js"></script>
   <script src="js/ui.js"></script>
-  <script src="js/theme.js"></script>
+  <script src="js/settings.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const state = EconEkoData.get();
