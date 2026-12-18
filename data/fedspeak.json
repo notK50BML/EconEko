@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T12:23:11.857Z",
+  "generatedAt": "2026-12-18T21:47:54.837Z",
   "sourceCoverage": "Federal Reserve Board speeches and FOMC statements, 2022–2026. Regional-bank communications are included only when present in these indexes.",
   "rubric": {
     "version": "rules-v1",
@@ -8,9 +8,9 @@
     "limitation": "This is a reproducible textual indicator, not a forecast or an assessment of a policymaker's permanent views."
   },
   "committee": {
-    "score": 0.4,
+    "score": 0.37,
     "label": "Mildly hawkish",
-    "change": 0.03,
+    "change": 0.01,
     "documentsConsidered": 12,
     "timeline": [
       {
@@ -1287,6 +1287,11 @@
         "date": "2026-12-11",
         "score": 0.38,
         "documents": 30
+      },
+      {
+        "date": "2026-12-18",
+        "score": 0.36,
+        "documents": 33
       }
     ]
   },
@@ -1326,7 +1331,7 @@
       },
       "averageScore": 0.03,
       "label": "Balanced",
-      "relativeScore": -0.37,
+      "relativeScore": -0.34,
       "change": null,
       "history": [
         {
@@ -1412,7 +1417,7 @@
       },
       "averageScore": 0.32,
       "label": "Mildly hawkish",
-      "relativeScore": -0.08,
+      "relativeScore": -0.05,
       "change": 0,
       "history": [
         {
@@ -1462,63 +1467,32 @@
         "michelle bowman"
       ],
       "boardProfile": true,
-      "documentCount": 110,
+      "documentCount": 111,
       "latest": {
-        "id": "speech-bowman20261216a",
+        "id": "speech-bowman20261218a",
         "type": "Speech",
-        "title": "Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
+        "title": "Opening Remarks",
         "speaker": "Vice Chair for Supervision Michelle W. Bowman",
         "role": "Vice Chair for Supervision Michelle",
-        "venue": "At \"Balancing Innovation with Ideals and Integrity: Evolution and Revolution with Lessons from Legacies\" Yale CEO Summit hosted by the Chief Executive Leadership Institute, Yale School of Management, New York, New York",
-        "date": "2026-12-16",
-        "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+        "venue": "At the Policy Roundtable: A Discussion with Federal and State Financial Regulators and Industry Leaders, Little Rock, Arkansas",
+        "date": "2026-12-18",
+        "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm",
         "relevant": true,
-        "score": 0.85,
-        "label": "Moderately hawkish",
-        "macroSentences": 68,
-        "rationale": "5 hawkish and 0 dovish policy signals across 68 macro-relevant sentences.",
-        "evidence": [
-          {
-            "phrase": "raise the target range",
-            "weight": 1.2,
-            "excerpt": "Update on the Most Recent FOMC Meeting Beginning with the decision at last week's FOMC meeting, the Committee voted to raise the target range for the federal funds rate by 1/4 percentage point, bringing it to 4 to 4-1/4 percent, which I supported."
-          },
-          {
-            "phrase": "inflation remains elevated",
-            "weight": 1,
-            "excerpt": "As I mentioned at the outset of my remarks, the labor market has improved since last year, but inflation remains elevated and more persistent than I expected."
-          },
-          {
-            "phrase": "upside risks to inflation",
-            "weight": 0.9,
-            "excerpt": "On risks to the outlook, with an improved labor market since last year, I am more focused on upside risks to inflation."
-          },
-          {
-            "phrase": "price stability",
-            "weight": 0.35,
-            "excerpt": "But I am also watching developments on energy prices and super intelligence—which I will refer to as SI—and how each will influence the risks to achieving the Federal Reserve's maximum employment and price stability mandates."
-          },
-          {
-            "phrase": "robust",
-            "weight": 0.25,
-            "excerpt": "economic growth has strengthened this year, driven by robust investment demand, largely related to SI, and solid consumer spending."
-          }
-        ],
+        "score": 0,
+        "label": "Balanced",
+        "macroSentences": 5,
+        "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+        "evidence": [],
         "rubricVersion": "rules-v1",
-        "textHash": "f120f61c762f43d98f4fc8cf3e5d91f0d28e5801bc1a7651d237906833699128",
-        "fetchedAt": "2026-12-17T11:04:47.433Z",
-        "memberId": "bowman",
-        "reused": true
+        "textHash": "c1f673082b47d3920b03bd66bb0f8c4ab0d512242905769792d01fc46eb106b7",
+        "fetchedAt": "2026-12-18T21:47:54.822Z",
+        "memberId": "bowman"
       },
-      "averageScore": 0.24,
+      "averageScore": 0.2,
       "label": "Balanced",
-      "relativeScore": -0.16,
-      "change": 0.16,
+      "relativeScore": -0.17,
+      "change": 0.14,
       "history": [
-        {
-          "date": "2026-09-18",
-          "score": 0
-        },
         {
           "date": "2026-10-01",
           "score": 0.3
@@ -1546,6 +1520,10 @@
         {
           "date": "2026-12-16",
           "score": 0.85
+        },
+        {
+          "date": "2026-12-18",
+          "score": 0
         }
       ],
       "imageUrl": "assets/fedspeak/bowman.png"
@@ -1586,7 +1564,7 @@
       },
       "averageScore": 0.11,
       "label": "Balanced",
-      "relativeScore": -0.29,
+      "relativeScore": -0.26,
       "change": 0.01,
       "history": [
         {
@@ -1691,7 +1669,7 @@
       },
       "averageScore": 0.1,
       "label": "Balanced",
-      "relativeScore": -0.3,
+      "relativeScore": -0.27,
       "change": -0.23,
       "history": [
         {
@@ -1823,7 +1801,7 @@
       },
       "averageScore": 0.08,
       "label": "Balanced",
-      "relativeScore": -0.32,
+      "relativeScore": -0.29,
       "change": 0.27,
       "history": [
         {
@@ -1897,7 +1875,7 @@
       },
       "averageScore": 0.21,
       "label": "Balanced",
-      "relativeScore": -0.19,
+      "relativeScore": -0.16,
       "change": 0.11,
       "history": [
         {
@@ -1937,6 +1915,26 @@
     }
   ],
   "documents": [
+    {
+      "id": "speech-bowman20261218a",
+      "type": "Speech",
+      "title": "Opening Remarks",
+      "speaker": "Vice Chair for Supervision Michelle W. Bowman",
+      "role": "Vice Chair for Supervision Michelle",
+      "venue": "At the Policy Roundtable: A Discussion with Federal and State Financial Regulators and Industry Leaders, Little Rock, Arkansas",
+      "date": "2026-12-18",
+      "url": "https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm",
+      "relevant": true,
+      "score": 0,
+      "label": "Balanced",
+      "macroSentences": 5,
+      "rationale": "No directional policy phrase was detected; the document is balanced or non-committal under the rubric.",
+      "evidence": [],
+      "rubricVersion": "rules-v1",
+      "textHash": "c1f673082b47d3920b03bd66bb0f8c4ab0d512242905769792d01fc46eb106b7",
+      "fetchedAt": "2026-12-18T21:47:54.822Z",
+      "memberId": "bowman"
+    },
     {
       "id": "speech-bowman20261216a",
       "type": "Speech",
