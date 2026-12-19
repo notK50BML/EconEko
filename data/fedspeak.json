@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:47:54.837Z",
+  "generatedAt": "2026-12-19T04:43:34.310Z",
   "sourceCoverage": "Federal Reserve Board speeches and FOMC statements, 2022–2026. Regional-bank communications are included only when present in these indexes.",
   "rubric": {
     "version": "rules-v1",
@@ -1486,7 +1486,8 @@
         "rubricVersion": "rules-v1",
         "textHash": "c1f673082b47d3920b03bd66bb0f8c4ab0d512242905769792d01fc46eb106b7",
         "fetchedAt": "2026-12-18T21:47:54.822Z",
-        "memberId": "bowman"
+        "memberId": "bowman",
+        "reused": true
       },
       "averageScore": 0.2,
       "label": "Balanced",
@@ -1933,7 +1934,8 @@
       "rubricVersion": "rules-v1",
       "textHash": "c1f673082b47d3920b03bd66bb0f8c4ab0d512242905769792d01fc46eb106b7",
       "fetchedAt": "2026-12-18T21:47:54.822Z",
-      "memberId": "bowman"
+      "memberId": "bowman",
+      "reused": true
     },
     {
       "id": "speech-bowman20261216a",
