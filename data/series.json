@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T21:05:03.442Z",
+  "generatedAt": "2026-12-20T04:32:20.330Z",
   "singapore": {
     "unemployment": {
       "table": "M182342",
@@ -74,78 +74,138 @@
       ],
       "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M182342"
     },
-    "gdp": {
-      "table": "M015631",
-      "row": "2",
-      "label": "Singapore real GDP growth",
+    "retailSales": {
+      "table": "M602201",
+      "row": "1",
+      "label": "Singapore retail sales",
       "unit": "% y/y",
-      "frequency": "quarterly",
+      "frequency": "monthly",
       "valueKind": "percent",
-      "transform": "level",
-      "limit": 12,
+      "transform": "yoy",
+      "limit": 24,
       "points": [
         {
-          "label": "4Q 2023",
-          "date": "2023-12-01",
-          "value": 3.1
+          "label": "Nov 2024",
+          "date": "2024-11-01",
+          "value": -0.6
         },
         {
-          "label": "1Q 2024",
-          "date": "2024-03-01",
-          "value": 4.3
+          "label": "Dec 2024",
+          "date": "2024-12-01",
+          "value": -3.3
         },
         {
-          "label": "2Q 2024",
-          "date": "2024-06-01",
+          "label": "Jan 2025",
+          "date": "2025-01-01",
+          "value": 3.2
+        },
+        {
+          "label": "Feb 2025",
+          "date": "2025-02-01",
+          "value": -5.5
+        },
+        {
+          "label": "Mar 2025",
+          "date": "2025-03-01",
+          "value": 0.4
+        },
+        {
+          "label": "Apr 2025",
+          "date": "2025-04-01",
+          "value": -0.3
+        },
+        {
+          "label": "May 2025",
+          "date": "2025-05-01",
+          "value": 1.2
+        },
+        {
+          "label": "Jun 2025",
+          "date": "2025-06-01",
+          "value": 1.4
+        },
+        {
+          "label": "Jul 2025",
+          "date": "2025-07-01",
           "value": 4.8
         },
         {
-          "label": "3Q 2024",
-          "date": "2024-09-01",
-          "value": 7
+          "label": "Aug 2025",
+          "date": "2025-08-01",
+          "value": 4.2
         },
         {
-          "label": "4Q 2024",
-          "date": "2024-12-01",
-          "value": 5.3
-        },
-        {
-          "label": "1Q 2025",
-          "date": "2025-03-01",
-          "value": 4.5
-        },
-        {
-          "label": "2Q 2025",
-          "date": "2025-06-01",
-          "value": 5.4
-        },
-        {
-          "label": "3Q 2025",
+          "label": "Sep 2025",
           "date": "2025-09-01",
-          "value": 4.5
+          "value": 1.9
         },
         {
-          "label": "4Q 2025",
+          "label": "Oct 2025",
+          "date": "2025-10-01",
+          "value": 3.1
+        },
+        {
+          "label": "Nov 2025",
+          "date": "2025-11-01",
+          "value": 4.2
+        },
+        {
+          "label": "Dec 2025",
           "date": "2025-12-01",
-          "value": 5.7
+          "value": 2.1
         },
         {
-          "label": "1Q 2026",
+          "label": "Jan 2026",
+          "date": "2026-01-01",
+          "value": 0
+        },
+        {
+          "label": "Feb 2026",
+          "date": "2026-02-01",
+          "value": 7.9
+        },
+        {
+          "label": "Mar 2026",
           "date": "2026-03-01",
-          "value": 6.3
+          "value": 1.8
         },
         {
-          "label": "2Q 2026",
+          "label": "Apr 2026",
+          "date": "2026-04-01",
+          "value": 3
+        },
+        {
+          "label": "May 2026",
+          "date": "2026-05-01",
+          "value": -0.2
+        },
+        {
+          "label": "Jun 2026",
           "date": "2026-06-01",
-          "value": 6.4
+          "value": 1.1
         },
         {
-          "label": "3Q 2026",
+          "label": "Jul 2026",
+          "date": "2026-07-01",
+          "value": -1.3
+        },
+        {
+          "label": "Aug 2026",
+          "date": "2026-08-01",
+          "value": -2.7
+        },
+        {
+          "label": "Sep 2026",
           "date": "2026-09-01",
-          "value": 6.1
+          "value": -2.5
+        },
+        {
+          "label": "Oct 2026",
+          "date": "2026-10-01",
+          "value": -2.1
         }
       ],
-      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M015631"
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M602201"
     },
     "industrialProduction": {
       "table": "M355411",
@@ -280,138 +340,78 @@
       ],
       "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M355411"
     },
-    "retailSales": {
-      "table": "M602201",
-      "row": "1",
-      "label": "Singapore retail sales",
+    "gdp": {
+      "table": "M015631",
+      "row": "2",
+      "label": "Singapore real GDP growth",
       "unit": "% y/y",
-      "frequency": "monthly",
+      "frequency": "quarterly",
       "valueKind": "percent",
-      "transform": "yoy",
-      "limit": 24,
+      "transform": "level",
+      "limit": 12,
       "points": [
         {
-          "label": "Nov 2024",
-          "date": "2024-11-01",
-          "value": -0.6
-        },
-        {
-          "label": "Dec 2024",
-          "date": "2024-12-01",
-          "value": -3.3
-        },
-        {
-          "label": "Jan 2025",
-          "date": "2025-01-01",
-          "value": 3.2
-        },
-        {
-          "label": "Feb 2025",
-          "date": "2025-02-01",
-          "value": -5.5
-        },
-        {
-          "label": "Mar 2025",
-          "date": "2025-03-01",
-          "value": 0.4
-        },
-        {
-          "label": "Apr 2025",
-          "date": "2025-04-01",
-          "value": -0.3
-        },
-        {
-          "label": "May 2025",
-          "date": "2025-05-01",
-          "value": 1.2
-        },
-        {
-          "label": "Jun 2025",
-          "date": "2025-06-01",
-          "value": 1.4
-        },
-        {
-          "label": "Jul 2025",
-          "date": "2025-07-01",
-          "value": 4.8
-        },
-        {
-          "label": "Aug 2025",
-          "date": "2025-08-01",
-          "value": 4.2
-        },
-        {
-          "label": "Sep 2025",
-          "date": "2025-09-01",
-          "value": 1.9
-        },
-        {
-          "label": "Oct 2025",
-          "date": "2025-10-01",
+          "label": "4Q 2023",
+          "date": "2023-12-01",
           "value": 3.1
         },
         {
-          "label": "Nov 2025",
-          "date": "2025-11-01",
-          "value": 4.2
+          "label": "1Q 2024",
+          "date": "2024-03-01",
+          "value": 4.3
         },
         {
-          "label": "Dec 2025",
+          "label": "2Q 2024",
+          "date": "2024-06-01",
+          "value": 4.8
+        },
+        {
+          "label": "3Q 2024",
+          "date": "2024-09-01",
+          "value": 7
+        },
+        {
+          "label": "4Q 2024",
+          "date": "2024-12-01",
+          "value": 5.3
+        },
+        {
+          "label": "1Q 2025",
+          "date": "2025-03-01",
+          "value": 4.5
+        },
+        {
+          "label": "2Q 2025",
+          "date": "2025-06-01",
+          "value": 5.4
+        },
+        {
+          "label": "3Q 2025",
+          "date": "2025-09-01",
+          "value": 4.5
+        },
+        {
+          "label": "4Q 2025",
           "date": "2025-12-01",
-          "value": 2.1
+          "value": 5.7
         },
         {
-          "label": "Jan 2026",
-          "date": "2026-01-01",
-          "value": 0
-        },
-        {
-          "label": "Feb 2026",
-          "date": "2026-02-01",
-          "value": 7.9
-        },
-        {
-          "label": "Mar 2026",
+          "label": "1Q 2026",
           "date": "2026-03-01",
-          "value": 1.8
+          "value": 6.3
         },
         {
-          "label": "Apr 2026",
-          "date": "2026-04-01",
-          "value": 3
-        },
-        {
-          "label": "May 2026",
-          "date": "2026-05-01",
-          "value": -0.2
-        },
-        {
-          "label": "Jun 2026",
+          "label": "2Q 2026",
           "date": "2026-06-01",
-          "value": 1.1
+          "value": 6.4
         },
         {
-          "label": "Jul 2026",
-          "date": "2026-07-01",
-          "value": -1.3
-        },
-        {
-          "label": "Aug 2026",
-          "date": "2026-08-01",
-          "value": -2.7
-        },
-        {
-          "label": "Sep 2026",
+          "label": "3Q 2026",
           "date": "2026-09-01",
-          "value": -2.5
-        },
-        {
-          "label": "Oct 2026",
-          "date": "2026-10-01",
-          "value": -2.1
+          "value": 6.1
         }
       ],
-      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M602201"
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M015631"
     },
     "merchandiseExports": {
       "table": "M451031",
