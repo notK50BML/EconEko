@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:54:04.925Z",
+  "generatedAt": "2026-12-20T17:05:41.986Z",
   "singapore": {
     "unemployment": {
       "table": "M182342",
@@ -340,6 +340,79 @@
       ],
       "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M355411"
     },
+    "gdp": {
+      "table": "M015631",
+      "row": "2",
+      "label": "Singapore real GDP growth",
+      "unit": "% y/y",
+      "frequency": "quarterly",
+      "valueKind": "percent",
+      "transform": "level",
+      "limit": 12,
+      "points": [
+        {
+          "label": "4Q 2023",
+          "date": "2023-12-01",
+          "value": 3.1
+        },
+        {
+          "label": "1Q 2024",
+          "date": "2024-03-01",
+          "value": 4.3
+        },
+        {
+          "label": "2Q 2024",
+          "date": "2024-06-01",
+          "value": 4.8
+        },
+        {
+          "label": "3Q 2024",
+          "date": "2024-09-01",
+          "value": 7
+        },
+        {
+          "label": "4Q 2024",
+          "date": "2024-12-01",
+          "value": 5.3
+        },
+        {
+          "label": "1Q 2025",
+          "date": "2025-03-01",
+          "value": 4.5
+        },
+        {
+          "label": "2Q 2025",
+          "date": "2025-06-01",
+          "value": 5.4
+        },
+        {
+          "label": "3Q 2025",
+          "date": "2025-09-01",
+          "value": 4.5
+        },
+        {
+          "label": "4Q 2025",
+          "date": "2025-12-01",
+          "value": 5.7
+        },
+        {
+          "label": "1Q 2026",
+          "date": "2026-03-01",
+          "value": 6.3
+        },
+        {
+          "label": "2Q 2026",
+          "date": "2026-06-01",
+          "value": 6.4
+        },
+        {
+          "label": "3Q 2026",
+          "date": "2026-09-01",
+          "value": 6.1
+        }
+      ],
+      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M015631"
+    },
     "merchandiseExports": {
       "table": "M451031",
       "row": "1",
@@ -472,79 +545,6 @@
         }
       ],
       "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M451031"
-    },
-    "gdp": {
-      "table": "M015631",
-      "row": "2",
-      "label": "Singapore real GDP growth",
-      "unit": "% y/y",
-      "frequency": "quarterly",
-      "valueKind": "percent",
-      "transform": "level",
-      "limit": 12,
-      "points": [
-        {
-          "label": "4Q 2023",
-          "date": "2023-12-01",
-          "value": 3.1
-        },
-        {
-          "label": "1Q 2024",
-          "date": "2024-03-01",
-          "value": 4.3
-        },
-        {
-          "label": "2Q 2024",
-          "date": "2024-06-01",
-          "value": 4.8
-        },
-        {
-          "label": "3Q 2024",
-          "date": "2024-09-01",
-          "value": 7
-        },
-        {
-          "label": "4Q 2024",
-          "date": "2024-12-01",
-          "value": 5.3
-        },
-        {
-          "label": "1Q 2025",
-          "date": "2025-03-01",
-          "value": 4.5
-        },
-        {
-          "label": "2Q 2025",
-          "date": "2025-06-01",
-          "value": 5.4
-        },
-        {
-          "label": "3Q 2025",
-          "date": "2025-09-01",
-          "value": 4.5
-        },
-        {
-          "label": "4Q 2025",
-          "date": "2025-12-01",
-          "value": 5.7
-        },
-        {
-          "label": "1Q 2026",
-          "date": "2026-03-01",
-          "value": 6.3
-        },
-        {
-          "label": "2Q 2026",
-          "date": "2026-06-01",
-          "value": 6.4
-        },
-        {
-          "label": "3Q 2026",
-          "date": "2026-09-01",
-          "value": 6.1
-        }
-      ],
-      "sourceUrl": "https://tablebuilder.singstat.gov.sg/table/TS/M015631"
     },
     "totalTrade": {
       "table": "M451001",
