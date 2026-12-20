@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T17:05:41.728Z",
+  "generatedAt": "2026-12-20T21:21:51.460Z",
   "methodology": "Calculated facts, verified official-source attributions, and clearly separated EconEko judgements.",
   "analysis": {
     "singaporeGdp": {
@@ -40,7 +40,7 @@
           "title": "Key Economic Indicators",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/key-economic-indicators/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-20T17:05:40.744Z",
+          "retrievedAt": "2026-12-20T21:21:49.545Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "+6.1% Real GDP, 3Q 2026 (YoY)",
@@ -52,7 +52,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026",
           "url": "https://www.meti.gov.sg/resources/economic-survey-of-singapore/economic-survey-of-singapore-and-feature-articles/economic-survey-of-singapore-third-quarter-2026/",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-20T17:05:40.744Z",
+          "retrievedAt": "2026-12-20T21:21:49.545Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -64,7 +64,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Official press release (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/e37dff42-ee1b-4f51-884e-746da0a0ab2e/PR_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-20T17:05:40.744Z",
+          "retrievedAt": "2026-12-20T21:21:49.545Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -76,7 +76,7 @@
           "title": "Economic Survey of Singapore Third Quarter 2026 — Full Economic Survey (PDF)",
           "url": "https://isomer-user-content.by.gov.sg/1004/65a17fc0-e2cb-41ba-be32-40f33ca73b1d/FullReport_3Q26.pdf",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-20T17:05:40.744Z",
+          "retrievedAt": "2026-12-20T21:21:49.545Z",
           "periodMatch": true,
           "valueMatch": null,
           "excerpt": null,
@@ -93,7 +93,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.033Z",
+        "generatedAt": "2026-12-20T21:21:50.526Z",
         "inputHash": "fc02aa1e474b4d00254322ce7e1882ebe1756447df28a17bcc0bf068d03da648"
       },
       "verification": {
@@ -142,7 +142,7 @@
           "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
           "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
           "period": "3Q 2026",
-          "retrievedAt": "2026-12-20T17:05:41.142Z",
+          "retrievedAt": "2026-12-20T21:21:50.821Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "Real gross domestic product (GDP ) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending, and government spending that were partly offset by a decrease in exports. Imports, which are a subtraction in the calculation of GDP, increased.",
@@ -158,7 +158,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.143Z",
+        "generatedAt": "2026-12-20T21:21:50.821Z",
         "inputHash": "0b7631b6c34b771ad39b0ccad9eaf66271d4fbacb9163f517386c628a753e86b"
       },
       "verification": {
@@ -206,7 +206,7 @@
           "title": "CPI for all items decreases 0.1% in November; gasoline falls",
           "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
           "period": "Nov 2026",
-          "retrievedAt": "2026-12-20T17:05:41.207Z",
+          "retrievedAt": "2026-12-20T21:21:50.891Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "In November, the Consumer Price Index for All Urban Consumers fell 0.1 percent, seasonally adjusted (SA), and rose 3.7 percent over the last 12 months, not seasonally adjusted (NSA). The index for all items less food and energy rose 0.2 percent in November (SA), up 2.9 percent over the year (NSA).",
@@ -223,7 +223,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.207Z",
+        "generatedAt": "2026-12-20T21:21:50.891Z",
         "inputHash": "ce893aa3a9addb8cfaf987486ba2f7edc0888422240f5af19b88b0dd722848af"
       },
       "verification": {
@@ -270,7 +270,7 @@
           "title": "Personal Income and Outlays, October 2026",
           "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
           "period": "Oct 2026",
-          "retrievedAt": "2026-12-20T17:05:41.268Z",
+          "retrievedAt": "2026-12-20T21:21:50.970Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "Real PCE decreased $5.8 billion (less than 0.1 percent at a monthly rate) in October. From the preceding month, the PCE price index for October increased 0.3 percent . Excluding food and energy, the PCE price index also increased 0.3 percent. From the same month one year ago, the PCE price index for October increased 3.8 percent . Excluding food and energy, the PCE price index increased 3.3 percent from one year ago.",
@@ -286,7 +286,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.268Z",
+        "generatedAt": "2026-12-20T21:21:50.970Z",
         "inputHash": "21f7eb72e0c6f9175a386842ea92029f2d636de0d587998c028bc19d6f41e42a"
       },
       "verification": {
@@ -333,7 +333,7 @@
           "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
           "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
           "period": "Nov 2026",
-          "retrievedAt": "2026-12-20T17:05:41.355Z",
+          "retrievedAt": "2026-12-20T21:21:50.982Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent. Employment in all major industries showed little or no change over the month.",
@@ -349,7 +349,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.355Z",
+        "generatedAt": "2026-12-20T21:21:50.982Z",
         "inputHash": "6384fae4cb90faeb48e548dedaa6072bc102f46377d384c006d4579381e2c510"
       },
       "verification": {
@@ -396,7 +396,7 @@
           "title": "Nov. payroll employment (-6,000) essentially unchanged; jobless rate (4.0%) changes little",
           "url": "https://www.bls.gov/news.release/archives/empsit_12042026.htm",
           "period": "Nov 2026",
-          "retrievedAt": "2026-12-20T17:05:41.645Z",
+          "retrievedAt": "2026-12-20T21:21:51.312Z",
           "periodMatch": true,
           "valueMatch": true,
           "excerpt": "Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the unemployment rate changed little at 4.0 percent. Employment in all major industries showed little or no change over the month.",
@@ -412,7 +412,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.645Z",
+        "generatedAt": "2026-12-20T21:21:51.312Z",
         "inputHash": "b93e05dfa9188442b6e530d23ac70bd97797df0f0809b9945da2ed32b420e813"
       },
       "verification": {
@@ -459,7 +459,7 @@
           "title": "Federal Reserve issues FOMC statement — December 09, 2026",
           "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
           "period": "December 09, 2026",
-          "retrievedAt": "2026-12-20T17:05:41.727Z",
+          "retrievedAt": "2026-12-20T21:21:51.459Z",
           "periodMatch": true,
           "valueMatch": null,
           "contextVerified": true,
@@ -476,7 +476,7 @@
         ],
         "evidence": "Official data and a matching publisher release or policy statement",
         "origin": "rules",
-        "generatedAt": "2026-12-20T17:05:41.727Z",
+        "generatedAt": "2026-12-20T21:21:51.460Z",
         "inputHash": "4a51b59a3336deab56ed0295c39781188b1d00d98f27647c93647b92190ed0a8"
       },
       "verification": {

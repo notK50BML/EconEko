@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T17:05:38.490Z",
+  "generatedAt": "2026-12-20T21:21:47.337Z",
   "lastUpdated": "2026-12-20",
   "live": true,
   "usingSample": false,
@@ -361,23 +361,23 @@
       "text": "Real GDP growth was 6.1% year on year in 3Q 2026. Consumer-price inflation was 1.9% year on year in Oct 2026. The unemployment rate was 2.0% in 3Q 2026. Merchandise exports rose 50.8% year on year in Nov 2026. Services exports rose 14.9% year on year in 3Q 2026. Retail sales fell 2.1% year on year in Oct 2026. Industrial production rose 6.1% year on year in Oct 2026. Total merchandise trade was S$183.1 billion in Nov 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-20T17:05:40.609Z",
+      "generatedAt": "2026-12-20T21:21:49.412Z",
       "inputHash": "28651f4331b302d59f6bc53ee9ac2d6c9301da4884ed20b0b696649b2fa83b50"
     },
     "us": {
       "text": "U.S. real GDP grew at a 4.3% annualised pace in 3Q 2026. U.S. consumer-price inflation was 3.7% year on year in Nov 2026. Core PCE inflation was 3.3% year on year in Oct 2026. The unemployment rate was 4.0% in Nov 2026. Nonfarm payrolls changed by -6K jobs in Nov 2026. The federal funds rate was 3.88% in Nov 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-20T17:05:40.609Z",
+      "generatedAt": "2026-12-20T21:21:49.412Z",
       "inputHash": "afe33127ab2f9e1f540ca83d58f7bfa2d8b60b7c81a1061c8bd5df9a0fd4ce12"
     },
     "both": {
       "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 1.9% in Oct 2026, merchandise exports rose 50.8%, unemployment was 2.0%. In the United States, real GDP grew at a 4.3% annualised pace in 3Q 2026, consumer-price inflation was 3.7% in Nov 2026, unemployment was 4.0%, the federal funds rate was 3.88%.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-20T17:05:40.610Z",
+      "generatedAt": "2026-12-20T21:21:49.412Z",
       "inputHash": "e6c1f1333c659c342bbe670467baca801ad603da73e1b368c8d867d8c6ebc5e8"
     },
-    "generatedAt": "2026-12-20T17:05:40.610Z"
+    "generatedAt": "2026-12-20T21:21:49.412Z"
   }
 }
