@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:28:39.207Z",
+  "generatedAt": "2026-12-23T22:44:57.487Z",
   "lastUpdated": "2026-12-23",
   "live": true,
   "usingSample": false,
@@ -219,7 +219,7 @@
         "value": "4.3",
         "unit": "% q/q annualized",
         "label": "Real GDP",
-        "change": "+2.1",
+        "change": "+2.0",
         "changeLabel": "pp vs prev. qtr",
         "trend": "up",
         "source": "FRED / BEA",
@@ -271,14 +271,14 @@
         "live": true
       },
       "pce": {
-        "value": "3.3",
+        "value": "3.4",
         "unit": "% y/y",
         "label": "Core PCE",
         "change": "+0.1",
         "changeLabel": "pp vs prev. mth",
         "trend": "up",
         "source": "FRED / BEA",
-        "period": "Oct 2026",
+        "period": "Nov 2026",
         "live": true
       }
     },
@@ -287,7 +287,7 @@
         "indicator": "Real GDP (q/q annualized)",
         "value": "4.3%",
         "period": "3Q 2026",
-        "change": "+2.1",
+        "change": "+2.0",
         "trend": "up",
         "source": "FRED / BEA"
       },
@@ -301,8 +301,8 @@
       },
       {
         "indicator": "Core PCE (y/y)",
-        "value": "3.3%",
-        "period": "Oct 2026",
+        "value": "3.4%",
+        "period": "Nov 2026",
         "change": "+0.1",
         "trend": "up",
         "source": "FRED / BEA"
@@ -360,23 +360,23 @@
       "text": "Real GDP growth was 6.1% year on year in 3Q 2026. Consumer-price inflation was 2.3% year on year in Nov 2026. The unemployment rate was 2.0% in 3Q 2026. Merchandise exports rose 50.8% year on year in Nov 2026. Services exports rose 14.9% year on year in 3Q 2026. Retail sales fell 2.1% year on year in Oct 2026. Industrial production rose 6.1% year on year in Oct 2026. Total merchandise trade was S$183.1 billion in Nov 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-23T13:28:39.273Z",
+      "generatedAt": "2026-12-23T22:44:57.630Z",
       "inputHash": "18695a2c299f2f9a7781387c17600296cd806ce4b469854604e7bb972b8c76a7"
     },
     "us": {
-      "text": "U.S. real GDP grew at a 4.3% annualised pace in 3Q 2026. U.S. consumer-price inflation was 3.7% year on year in Nov 2026. Core PCE inflation was 3.3% year on year in Oct 2026. The unemployment rate was 4.0% in Nov 2026. Nonfarm payrolls changed by -6K jobs in Nov 2026. The federal funds rate was 3.88% in Nov 2026.",
+      "text": "U.S. real GDP grew at a 4.3% annualised pace in 3Q 2026. U.S. consumer-price inflation was 3.7% year on year in Nov 2026. Core PCE inflation was 3.4% year on year in Nov 2026. The unemployment rate was 4.0% in Nov 2026. Nonfarm payrolls changed by -6K jobs in Nov 2026. The federal funds rate was 3.88% in Nov 2026.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-23T13:28:39.273Z",
-      "inputHash": "afe33127ab2f9e1f540ca83d58f7bfa2d8b60b7c81a1061c8bd5df9a0fd4ce12"
+      "generatedAt": "2026-12-23T22:44:57.631Z",
+      "inputHash": "c26f35a811c666792f9331c51942a5b99da5b381fb50608eec7f1edd4b67b568"
     },
     "both": {
       "text": "In Singapore, real GDP growth was 6.1% year on year in 3Q 2026, consumer-price inflation was 2.3% in Nov 2026, merchandise exports rose 50.8%, unemployment was 2.0%. In the United States, real GDP grew at a 4.3% annualised pace in 3Q 2026, consumer-price inflation was 3.7% in Nov 2026, unemployment was 4.0%, the federal funds rate was 3.88%.",
       "source": "template",
       "model": null,
-      "generatedAt": "2026-12-23T13:28:39.274Z",
-      "inputHash": "f03a603fbc92f7edf0ed8b814eda1cbec9198f4ea7eb8634f8235d46cee95882"
+      "generatedAt": "2026-12-23T22:44:57.631Z",
+      "inputHash": "bf1df68125b0773b92fb654414fc64865531db756b3d30950ebe96936cf9479d"
     },
-    "generatedAt": "2026-12-23T13:28:39.274Z"
+    "generatedAt": "2026-12-23T22:44:57.631Z"
   }
 }
