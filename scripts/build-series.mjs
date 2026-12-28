@@ -23,8 +23,11 @@ async function fred(seriesId) {
   const observations = [];
   for (const line of text.trim().split(/\r?\n/).slice(1)) {
     const [date, raw] = line.split(",");
+    // FRED uses an empty field or "." for an unavailable observation.
+    // Do not let Number("") turn a shutdown-era gap into a real zero.
+    if (!date || raw == null || !raw.trim() || raw.trim() === ".") continue;
     const value = Number(raw);
-    if (date && Number.isFinite(value)) observations.push({ date, value });
+    if (Number.isFinite(value)) observations.push({ date, value });
   }
   return observations;
 }

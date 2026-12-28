@@ -164,7 +164,64 @@ const EconEkoAIClient = (() => {
     };
   };
 
-  return { getConfig, setConfig, clearConfig, generate };
+  // Lightweight reachability check. Sends the smallest possible completion so
+  // the result is a real "can the model be queried" answer without exposing the
+  // API key in the UI.
+  const testConnection = async (config) => {
+    const apiKey = (config.apiKey || "").trim();
+    const baseUrl = (config.baseUrl || DEFAULT_BASE_URL).replace(/\/+$/, "");
+    const model = (config.model || "").trim();
+
+    if (!apiKey || !baseUrl || !model) {
+      return { ok: false, status: "unconfigured", message: "API key, base URL and model are required." };
+    }
+
+    try {
+      const res = await fetch(`${baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: "user", content: "ping" }],
+          temperature: 0,
+          max_tokens: 1
+        })
+      });
+
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        return {
+          ok: false,
+          status: "error",
+          message: `Provider responded HTTP ${res.status}${body ? `: ${body.slice(0, 120)}` : ""}`
+        };
+      }
+
+      const json = await res.json();
+      const hasChoice = Array.isArray(json?.choices) && json.choices.length > 0;
+      const hasContent = typeof json?.choices?.[0]?.message?.content === "string";
+      if (!hasChoice || !hasContent) {
+        return { ok: false, status: "error", message: "Provider responded but returned no usable completion." };
+      }
+
+      return { ok: true, status: "reachable", message: `Provider reachable (model: ${escapeHtml(model)}).` };
+    } catch (error) {
+      return {
+        ok: false,
+        status: "error",
+        message: `Could not reach provider: ${error.message}`
+      };
+    }
+  };
+
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
+
+  return { getConfig, setConfig, clearConfig, generate, testConnection };
 })();
 
 window.EconEkoAIClient = EconEkoAIClient;

@@ -261,6 +261,25 @@ ul, ol { margin: 0 0 1rem 1.25rem; }
 
 .btn-sm { padding: 0.4rem 0.9rem; font-size: 0.85rem; }
 
+.settings-ai-status { margin-top: 0.55rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+}
+.status-configured { color: var(--muted); border-color: var(--border); }
+.status-reachable { color: var(--positive); border-color: var(--positive); background: var(--positive-bg); }
+.status-error { color: var(--negative); border-color: var(--negative); background: var(--negative-bg); }
+.status-unconfigured { color: var(--muted); border-color: var(--border); }
+.status-note { font-size: 0.7rem; color: var(--muted); }
+
 /* ---- Hero ---- */
 .hero {
   padding: 3rem 0 2rem;

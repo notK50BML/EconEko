@@ -168,18 +168,8 @@
   };
 
   const init = async () => {
-    try {
-      const [state] = await Promise.all([
-        EconEkoData.load(),
-        window.EconEkoFX ? EconEkoFX.load() : Promise.resolve(null),
-        window.EconEkoSeries ? EconEkoSeries.load() : Promise.resolve(null)
-      ]);
-      renderPage(state);
-    } catch (err) {
-      console.error("[EconEko] Initialization failed:", err);
-      EconEkoUI.showToast("Failed to load economic data. Please refresh.", "error");
-    }
-
+    // Register before awaiting data: analysis.js can restore its selected tab
+    // while these requests are in flight.
     window.addEventListener("econeko:indicator", (event) => {
       const { region, indicator } = event.detail || {};
       for (const [canvasId, pref] of Object.entries(chartPrefs)) {
@@ -193,6 +183,18 @@
       }
       if (EconEkoData.get().loaded) initCharts(EconEkoData.get());
     });
+
+    try {
+      const [state] = await Promise.all([
+        EconEkoData.load(),
+        window.EconEkoFX ? EconEkoFX.load() : Promise.resolve(null),
+        window.EconEkoSeries ? EconEkoSeries.load() : Promise.resolve(null)
+      ]);
+      renderPage(state);
+    } catch (err) {
+      console.error("[EconEko] Initialization failed:", err);
+      EconEkoUI.showToast("Failed to load economic data. Please refresh.", "error");
+    }
 
     document.addEventListener("change", (event) => {
       const typeControl = event.target.closest("[data-chart-type]");

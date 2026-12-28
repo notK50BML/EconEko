@@ -37,7 +37,11 @@ export function rowByLabel(data, regex) {
 export function seriesPoints(row) {
   return (row?.columns || [])
     .map((column) => {
-      const value = Number(column.value);
+      const raw = String(column.value ?? "").trim();
+      // SingStat uses blanks and placeholders such as "na" for missing data.
+      // Number("") would otherwise create a false zero observation.
+      if (!raw || /^(?:na|n\.a\.|nil|-|\.\.)$/i.test(raw)) return null;
+      const value = Number(raw.replace(/,/g, ""));
       if (!Number.isFinite(value)) return null;
       return { key: column.key, value, ...periodInfo(column.key) };
     })

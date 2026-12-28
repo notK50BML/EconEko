@@ -15,6 +15,7 @@ const EconEkoSettings = (() => {
     currency: "original"
   };
   let settings = { ...DEFAULTS };
+  let aiStatus = { status: "unconfigured", message: "" };
   const html = document.documentElement;
 
   const read = () => {
@@ -78,7 +79,29 @@ const EconEkoSettings = (() => {
       const input = document.getElementById(id);
       if (input) input.value = value;
     }
+    renderAiStatus();
   };
+
+  const renderAiStatus = () => {
+    const badge = document.getElementById("settings-ai-status");
+    if (!badge || !window.EconEkoAIClient) return;
+    const config = EconEkoAIClient.getConfig();
+    const configured = Boolean(config.apiKey && config.baseUrl && config.model);
+    if (!configured) {
+      aiStatus = { status: "unconfigured", message: "Enter API key, base URL and model ID to test." };
+    }
+    const label = {
+      unconfigured: "Not configured",
+      configured: "Configured — not tested",
+      reachable: "Provider reachable",
+      error: "Provider error"
+    }[aiStatus.status];
+    badge.innerHTML = `<span class="status-badge status-${aiStatus.status}">${escapeHtml(label)}</span>${aiStatus.message ? ` <span class="status-note">${escapeHtml(aiStatus.message)}</span>` : ""}`;
+  };
+
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[character]);
 
   const buildDialog = () => {
     const dialog = document.createElement("dialog");
@@ -109,6 +132,10 @@ const EconEkoSettings = (() => {
               <label><span>API base URL</span><input id="setting-ai-base" type="url" placeholder="https://openrouter.ai/api/v1"></label>
               <label><span>Model ID</span><input id="setting-ai-model" type="text" placeholder="meta-llama/llama-3.1-8b-instruct:free"></label>
             </div>
+            <div class="settings-ai-status" id="settings-ai-status">
+              <span class="status-badge status-unconfigured">Not configured</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="settings-ai-test">Test connection</button>
           </section>` : ""}
         <div class="settings-actions">
           <button type="button" class="btn btn-outline" id="settings-reset">Reset defaults</button>
@@ -127,12 +154,23 @@ const EconEkoSettings = (() => {
     });
 
     if (window.EconEkoAIClient) {
+      const testButton = document.getElementById("settings-ai-test");
       for (const [id, key] of [["setting-ai-key", "apiKey"], ["setting-ai-base", "baseUrl"], ["setting-ai-model", "model"]]) {
         dialog.querySelector(`#${id}`).addEventListener("input", (event) => {
           const config = EconEkoAIClient.getConfig();
           EconEkoAIClient.setConfig({ ...config, [key]: event.target.value });
+          aiStatus = { status: "configured", message: "" };
+          renderAiStatus();
         });
       }
+      testButton.addEventListener("click", async () => {
+        const config = EconEkoAIClient.getConfig();
+        aiStatus = { status: "configured", message: "Testing…" };
+        renderAiStatus();
+        const result = await EconEkoAIClient.testConnection(config);
+        aiStatus = { status: result.status, message: result.message };
+        renderAiStatus();
+      });
     }
     syncForm();
     syncAiForm();
