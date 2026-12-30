@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-30T13:57:03.318Z",
-  "publishedDate": "2026-12-29",
+  "generatedAt": "2026-12-30T23:27:20.991Z",
+  "publishedDate": "2026-12-30",
   "base": "USD",
   "rates": {
     "USD": 1,
-    "SGD": 1.3003,
-    "EUR": 0.93791,
-    "GBP": 0.78236,
-    "JPY": 162.79
+    "SGD": 1.3023,
+    "EUR": 0.94366,
+    "GBP": 0.78747,
+    "JPY": 162.53
   },
   "source": "Frankfurter / European Central Bank reference rates",
   "sourceUrl": "https://api.frankfurter.dev/v1/latest?base=USD",
